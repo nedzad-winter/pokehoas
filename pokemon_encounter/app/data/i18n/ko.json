@@ -1459,6 +1459,8 @@
   "status.poison": "독",
   "status.sleep": "잠듦",
   "status.toxic": "맹독",
+  "sticky_header.setting": "스크롤해도 헤더를 계속 표시",
+  "sticky_header.setting_hint": "이름과 돈이 표시되는 빨간 헤더가 화면 위쪽에 고정되고, 탭은 그 바로 아래에 고정됩니다. 이 기기에만 저장됩니다.",
   "team.auto_heal": "자동 회복",
   "team.auto_heal_needs": "사용 예정: {items}",
   "team.auto_heal_nothing": "상처약으로 회복할 것이 없습니다",

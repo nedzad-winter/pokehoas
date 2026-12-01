@@ -1459,6 +1459,8 @@
   "status.poison": "Trucizna",
   "status.sleep": "Sen",
   "status.toxic": "Ciężka trucizna",
+  "sticky_header.setting": "Zawsze pokazuj nagłówek podczas przewijania",
+  "sticky_header.setting_hint": "Czerwony nagłówek z nazwą i pieniędzmi pozostaje u góry ekranu, a zakładki przyklejają się tuż pod nim. Zapisywane tylko na tym urządzeniu.",
   "team.auto_heal": "Auto-leczenie",
   "team.auto_heal_needs": "Użyłoby: {items}",
   "team.auto_heal_nothing": "Nie ma czym leczyć miksturami",
