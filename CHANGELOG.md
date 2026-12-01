@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.2-beta
+
+Interface improvements, all by **@vicdilou** – thank you!
+
+- Box: a search field filters by name, and the yes/no filters (shiny, favorites, locked,
+  duplicates, can evolve) are grouped in one "Filters" menu that shows how many are active.
+  The same menu is used when picking a battle team.
+- Box: new sort orders "Newest first" and "Oldest first" (order of arrival in your collection).
+- Battle team screens: the "Fight" and "Use this team" buttons sit in the header row, so you no
+  longer have to scroll down to start the battle, also on phones.
+- League list: trainers no longer repeat the title their group heading already shows
+  (e.g. "Gym Leader"), and the group headings are bold.
+- French: shorter filter labels and further translation fixes.
+
 ## 1.5.1-beta
 
 - Gym difficulty "Generation limit" and "Same generation" no longer lock you out of rematches:
