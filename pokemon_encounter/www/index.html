@@ -6280,13 +6280,22 @@ document.addEventListener('click', e => {
   document.querySelectorAll('details.filter-menu[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
 });
 // The box is redrawn on every change: keep the search field focused (and its caret) while typing.
+// The redraw goes through the server, so it must not run on every keystroke: the caret saved before it would be
+// stale once the new field is in place and fast typing came out scrambled. It waits for a short pause in typing,
+// ignores redraws that a newer one has overtaken, and puts the caret back at the end of the field.
+let boxSearchTimer = null;
+let boxSearchToken = 0;
 function keepBoxSearchFocus() {
-  const active = document.activeElement;
-  const keep = active && active.id === 'boxFQuery' ? [active.selectionStart, active.selectionEnd] : null;
-  Promise.resolve(renderTeam()).then(() => {
+  clearTimeout(boxSearchTimer);
+  boxSearchTimer = setTimeout(async () => {
+    const token = ++boxSearchToken;
+    const active = document.activeElement;
+    const focused = !!active && active.id === 'boxFQuery';
+    await renderTeam();
+    if (token !== boxSearchToken) return;
     const field = $('#boxFQuery');
-    if (keep && field) { field.focus(); field.setSelectionRange(keep[0], keep[1]); }
-  });
+    if (focused && field) { field.focus(); const end = field.value.length; field.setSelectionRange(end, end); }
+  }, 150);
 }
 function boxGridHtml(box, locked) {
   if (!box.length) return `<div class="card muted">${tr('team.box_empty')}</div>`;
