@@ -1459,6 +1459,8 @@
   "status.poison": "Empoisonnement",
   "status.sleep": "Sommeil",
   "status.toxic": "Empoisonnement grave",
+  "sticky_header.setting": "Garder l'en-tête visible en faisant défiler la page",
+  "sticky_header.setting_hint": "Le bandeau rouge avec votre nom et votre argent reste en haut de l'écran, et les onglets se collent juste dessous. Enregistré sur cet appareil uniquement.",
   "team.auto_heal": "Soin automatique",
   "team.auto_heal_needs": "Utiliserait : {items}",
   "team.auto_heal_nothing": "Rien à soigner avec des potions",

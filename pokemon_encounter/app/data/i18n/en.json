@@ -1459,6 +1459,8 @@
   "status.poison": "Poison",
   "status.sleep": "Sleep",
   "status.toxic": "Bad poison",
+  "sticky_header.setting": "Keep the header visible when scrolling",
+  "sticky_header.setting_hint": "The red header with your name and money stays at the top of the screen, and the tabs stick right below it. Saved on this device only.",
   "team.auto_heal": "Auto heal",
   "team.auto_heal_needs": "Would use: {items}",
   "team.auto_heal_nothing": "Nothing to heal with potions",

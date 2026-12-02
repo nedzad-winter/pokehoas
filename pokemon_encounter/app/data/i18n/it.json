@@ -1459,6 +1459,8 @@
   "status.poison": "Avvelenamento",
   "status.sleep": "Sonno",
   "status.toxic": "Avvelenamento grave",
+  "sticky_header.setting": "Mantieni visibile l'intestazione durante lo scorrimento",
+  "sticky_header.setting_hint": "L'intestazione rossa con il tuo nome e il tuo denaro resta in alto sullo schermo e le schede si fissano subito sotto. Salvato solo su questo dispositivo.",
   "team.auto_heal": "Cura automatica",
   "team.auto_heal_needs": "Userebbe: {items}",
   "team.auto_heal_nothing": "Niente da curare con le pozioni",

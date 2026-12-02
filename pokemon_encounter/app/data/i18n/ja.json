@@ -1459,6 +1459,8 @@
   "status.poison": "どく",
   "status.sleep": "ねむり",
   "status.toxic": "もうどく",
+  "sticky_header.setting": "スクロール中もヘッダーを表示したままにする",
+  "sticky_header.setting_hint": "名前と所持金を表示する赤いヘッダーが画面上部に固定され、タブはその直下に固定されます。この端末にのみ保存されます。",
   "team.auto_heal": "自動回復",
   "team.auto_heal_needs": "使用予定：{items}",
   "team.auto_heal_nothing": "傷薬で回復するものはありません",
