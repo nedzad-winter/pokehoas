@@ -1348,6 +1348,7 @@
   "queue.source": "desde {source}",
   "queue.source_event": "Evento (Pokédex viva gen {gen})",
   "queue.throw_ball": "Lanzar ball",
+  "queue.wild_trainer_avg": "Nivel medio: {level}",
   "rare_candy.bag.none_can_use": "Ninguno de tus Pokémon puede usar esto: todos están ya en el nivel máximo.",
   "rare_candy.result": "¡{name} se comió el Caramelo Raro y ahora está en el nivel {level}!",
   "rare_candy.result_multi": "¡{name} se comió {count} Caramelos Raros y ahora está en el nivel {level}!",

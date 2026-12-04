@@ -99,6 +99,8 @@ check("Règles auto : la rencontre sauvage reste", W in open_ids)
 rows = {r["id"]: r for r in encounters_api.list_encounters(status="waiting", limit=100, current_user=CUR)}
 check("Liste : le dresseur porte le champ trainer",
       rows.get(T, {}).get("trainer") is not None and rows[T]["trainer"]["kind"] == "wild")
+check("Liste : le dresseur liste ses membres avec types",
+      bool(rows[T]["trainer"]["members"]) and "type1" in rows[T]["trainer"]["members"][0])
 check("Liste : la rencontre sauvage n'a pas de trainer",
       rows.get(W, {}).get("trainer") is None)
 

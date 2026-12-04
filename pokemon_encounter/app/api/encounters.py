@@ -36,6 +36,32 @@ def _now() -> str:
     return datetime.now().astimezone().isoformat()
 
 
+def _wild_trainer_view(encounter: dict[str, Any], user_id: str) -> dict[str, Any] | None:
+    """Dresseur de rencontre pour la file : nom, classe, types et sprites de toute l'équipe."""
+    if not encounter.get("trainer_json"):
+        return None
+    from .. import trainers  # local : évite les imports circulaires
+    raw = json.loads(encounter["trainer_json"])
+    lang = db.user_language(user_id)
+    members = []
+    for m in raw["team"]:
+        sp = db.query_one("SELECT * FROM species WHERE id = ?", (m["species_id"],))
+        if sp is not None:
+            members.append({**sp, "level": int(m["level"])})
+    levels = [m["level"] for m in members]
+    trainer = trainer_battle.as_trainer(raw)
+    return {
+        "kind": "wild",
+        "id": raw["id"],
+        "name": trainers.display_name(trainer, lang),
+        "title": trainers.title_for(trainer, lang),
+        "favored_type": raw.get("favored_type"),
+        "average_level": round(sum(levels) / len(levels)) if levels else None,
+        "members": members,
+        "team": members,
+    }
+
+
 def _decorate(
     encounter: dict[str, Any], user_id: str, source_labels: dict[str, str] | None = None
 ) -> dict[str, Any]:
@@ -54,7 +80,7 @@ def _decorate(
         encounter["source_label"] = i18n.t(db.user_language(user_id), "queue.source_event",
                                            gen=event_gen)
     encounter["ivs"] = json.loads(encounter["ivs"])
-    encounter["trainer"] = json.loads(encounter["trainer_json"]) if encounter.get("trainer_json") else None
+    encounter["trainer"] = _wild_trainer_view(encounter, user_id)
     encounter["shiny"] = bool(encounter["shiny"])
     encounter["known_species"] = battle.species_is_known(encounter["species_id"], user_id)
 

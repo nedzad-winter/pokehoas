@@ -1348,6 +1348,7 @@
   "queue.source": "from {source}",
   "queue.source_event": "Event (living Pokédex gen {gen})",
   "queue.throw_ball": "Throw ball",
+  "queue.wild_trainer_avg": "Average level: {level}",
   "rare_candy.bag.none_can_use": "None of your Pokémon can use this – they're all already at the maximum level.",
   "rare_candy.result": "{name} ate the Rare Candy and is now level {level}!",
   "rare_candy.result_multi": "{name} ate {count} Rare Candies and is now level {level}!",

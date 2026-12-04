@@ -1348,6 +1348,7 @@
   "queue.source": "od {source}",
   "queue.source_event": "Wydarzenie (żywy Pokédex, gen. {gen})",
   "queue.throw_ball": "Rzuć kulę",
+  "queue.wild_trainer_avg": "Średni poziom: {level}",
   "rare_candy.bag.none_can_use": "Żaden z Twoich Pokémonów tego nie może użyć – wszystkie są już na maksymalnym poziomie.",
   "rare_candy.result": "{name} zjadł Rare Candy i ma teraz poziom {level}!",
   "rare_candy.result_multi": "{name} zjadł {count} Rare Candy i ma teraz poziom {level}!",

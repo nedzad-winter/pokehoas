@@ -1348,6 +1348,7 @@
   "queue.source": "depuis {source}",
   "queue.source_event": "Événement (Pokédex vivant gén. {gen})",
   "queue.throw_ball": "Lancer une ball",
+  "queue.wild_trainer_avg": "Niveau moyen : {level}",
   "rare_candy.bag.none_can_use": "Aucun de vos Pokémon ne peut l'utiliser – ils sont tous déjà au niveau maximum.",
   "rare_candy.result": "{name} a mangé le Bonbon Rare et est maintenant au niveau {level} !",
   "rare_candy.result_multi": "{name} a mangé {count} Bonbons Rares et est maintenant au niveau {level} !",

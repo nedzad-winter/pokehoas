@@ -1348,6 +1348,7 @@
   "queue.source": "da {source}",
   "queue.source_event": "Evento (Pokédex vivente gen. {gen})",
   "queue.throw_ball": "Lancia ball",
+  "queue.wild_trainer_avg": "Livello medio: {level}",
   "rare_candy.bag.none_can_use": "Nessuno dei tuoi Pokémon può usarla – sono tutti già al livello massimo.",
   "rare_candy.result": "{name} ha mangiato la Caramella Rara ed è ora di livello {level}!",
   "rare_candy.result_multi": "{name} ha mangiato {count} Caramelle Rare ed è ora di livello {level}!",

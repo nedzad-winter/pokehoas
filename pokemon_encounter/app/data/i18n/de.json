@@ -1348,6 +1348,7 @@
   "queue.source": "aus {source}",
   "queue.source_event": "Event (lebendiger Pokédex Gen {gen})",
   "queue.throw_ball": "Ball werfen",
+  "queue.wild_trainer_avg": "Durchschnittliches Level: {level}",
   "rare_candy.bag.none_can_use": "Keins deiner Pokémon kann das benutzen – alle haben bereits das Maximallevel.",
   "rare_candy.result": "{name} hat das Bonbon gegessen und ist jetzt Level {level}!",
   "rare_candy.result_multi": "{name} hat {count} Bonbons gegessen und ist jetzt Level {level}!",

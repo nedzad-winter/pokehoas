@@ -1348,6 +1348,7 @@
   "queue.source": "{source}から",
   "queue.source_event": "イベント（生きた図鑑 第{gen}世代）",
   "queue.throw_ball": "ボールを投げる",
+  "queue.wild_trainer_avg": "平均レベル: {level}",
   "rare_candy.bag.none_can_use": "あなたのポケモンの誰もこれを使えません － 全員がすでに最大レベルです。",
   "rare_candy.result": "{name}はきあめを食べて、レベル{level}になった！",
   "rare_candy.result_multi": "{name}はきあめを{count}個食べて、レベル{level}になった！",

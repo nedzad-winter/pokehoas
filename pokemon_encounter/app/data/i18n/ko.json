@@ -1348,6 +1348,7 @@
   "queue.source": "{source}에서",
   "queue.source_event": "이벤트 (살아있는 도감 {gen}세대)",
   "queue.throw_ball": "볼 던지기",
+  "queue.wild_trainer_avg": "평균 레벨: {level}",
   "rare_candy.bag.none_can_use": "내 포켓몬 중 누구도 이것을 사용할 수 없습니다 – 모두 이미 최대 레벨입니다.",
   "rare_candy.result": "{name}이(가) 레어 캔디를 먹고 레벨 {level}이(가) 되었다!",
   "rare_candy.result_multi": "{name}이(가) 레어 캔디 {count}개를 먹고 레벨 {level}이(가) 되었다!",
