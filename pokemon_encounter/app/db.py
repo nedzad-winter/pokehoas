@@ -1444,6 +1444,14 @@ def _migrate_real_learnsets(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _migrate_wild_trainer(conn: sqlite3.Connection) -> None:
+    """Dresseur de rencontre fige a la creation de l'encounter (JSON, voir
+    wild_trainer.py). NULL pour toutes les autres rencontres. Additif et
+    idempotent : fonctionne sur une base neuve comme sur une base existante."""
+    if "trainer_json" not in _table_columns(conn, "encounter"):
+        conn.execute("ALTER TABLE encounter ADD COLUMN trainer_json TEXT")
+
+
 def _migrate_species_names(conn: sqlite3.Connection) -> None:
     """Names per language (see seed.names_from_species_doc), idempotent and
     additive. `species.names` (JSON {"fr": "...", "de": "...", ...}): NULL =
@@ -1474,6 +1482,7 @@ def init_db() -> None:
         _migrate_auto_rules(conn)
         _migrate_battle_style(conn)
         _migrate_gym_difficulty(conn)
+        _migrate_wild_trainer(conn)
         _migrate_animation_speed(conn)
         _migrate_species_min_ivs(conn)
         _migrate_breeding(conn)
