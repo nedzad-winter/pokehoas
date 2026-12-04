@@ -141,6 +141,8 @@
   .ballPick { width: 160px; flex: 0 0 auto; }
   .hidden { display: none; }
   img.sprite { width: 77px; height: 77px; image-rendering: pixelated; }
+  .queue-trainer .sprite-row { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; }
+  .queue-trainer img.sprite { width: 60px; height: 60px; flex: none; }
   .log { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; color: var(--muted); }
   .shiny { color: var(--gold); font-weight: 700; }
 
@@ -914,7 +916,7 @@ function wildTrainerCardHtml(enc) {
         ${d.average_level != null ? `<small class="muted">${tr('queue.wild_trainer_avg', { level: d.average_level })}</small>` : ''}
       </div>
     </div>
-    <div class="row" style="margin-top:6px">${sprites}</div>
+    <div class="sprite-row" style="margin-top:6px">${sprites}</div>
     <div class="row" style="margin-top:10px">
       <button class="action trainer-fight fight">${tr('queue.fight')}</button>
       <button class="ghost action flee">${tr('queue.let_flee')}</button>
