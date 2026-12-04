@@ -583,9 +583,11 @@ def _spawn_trainer(user_id: str, trigger: dict[str, Any], type_weights: dict[str
         now=now,
         user_id=user_id,
     )
+    team_levels = [member["level"] for member in trainer["team"]]
     db.execute(
-        "UPDATE encounter SET trainer_json = ? WHERE id = ?",
-        (json.dumps(trainer, ensure_ascii=False), encounter_id),
+        "UPDATE encounter SET trainer_json = ?, level = ?, shiny = 0 WHERE id = ?",
+        (json.dumps(trainer, ensure_ascii=False),
+         round(sum(team_levels) / len(team_levels)), encounter_id),
     )
     return encounter_id
 
