@@ -413,7 +413,10 @@
   .box-slot .fav-star.on { color: var(--gold); opacity: 1; }
   /* Lock symbol = a small Klefki (www/img/klefki.png, Gen 8 box icon). */
   img.lock-mark { width: 19px; height: 16px; vertical-align: middle; image-rendering: pixelated; }
-  .box-slot img.lock-mark { position: absolute; bottom: 4px; left: 4px; width: 19px; height: 16px; cursor: pointer; }
+  /* Lock mark in the top-left corner (it used to sit at the bottom, on top of the HP bar). While selecting, the
+     tick box takes that corner, so the mark moves right next to it. */
+  .box-slot img.lock-mark { position: absolute; top: 4px; left: 4px; width: 19px; height: 16px; cursor: pointer; }
+  .box-slot .box-sel ~ img.lock-mark { left: 26px; }
   /* Egg drawn in CSS: cream shell with a few green spots. */
   .egg-icon { display: inline-block; width: 30px; height: 38px; margin: 8px 0;
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; border: 2px solid var(--ink);
