@@ -324,6 +324,12 @@ def start(encounter_id: int, user_id: str,
     """`team_ids` (optional): fight with exactly these owned Pokemon instead of
     the live party - a one-off lineup that is never written to party_slot."""
     lang = db.user_language(user_id)
+    _row = db.query_one("SELECT * FROM encounter WHERE id = ?", (encounter_id,))
+    if (_row is not None and encounter_state.is_trainer_row(_row)
+            and encounter_state.belongs_to(_row, user_id)):
+        # Dresseur de rencontre : combat contre trainer_json, jamais un combat sauvage.
+        from .trainer_battle import start_wild
+        return start_wild(_row, user_id, team_ids)
     with _lock:
         release_stale_battles()
         encounter = db.query_one("SELECT * FROM encounter WHERE id = ?", (encounter_id,))
@@ -331,8 +337,6 @@ def start(encounter_id: int, user_id: str,
         if encounter is None or not encounter_state.belongs_to(encounter, user_id):
             raise HTTPException(status_code=404, detail=i18n.t(lang, "error.encounter_not_found"))
 
-        if encounter_state.is_trainer_row(encounter):
-            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.wild_trainer_no_wild_battle"))
         own = ongoing_for_user(user_id)
         if own is not None:
             if own["encounter_id"] == encounter_id:

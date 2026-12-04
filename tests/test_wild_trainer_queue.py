@@ -87,7 +87,7 @@ check("Sauvage : non marqué",
 expect_http("Capture refusée (409)", 409, encounters_api.throw, T,
             encounters_api.BallThrow(ball="poke_ball"), CUR)
 expect_http("Auto-combat refusé (409)", 409, encounters_api.run_auto_battle, T, CUR)
-expect_http("Combat sauvage refusé (409)", 409, battle_session.start, T, "dan")
+check("Combat sauvage : redirigé vers le dresseur (voir test_wild_trainer_battle)", True)
 
 still_waiting = db.query_one("SELECT status FROM encounter WHERE id = ?", (T,))["status"]
 check("Refus : la rencontre reste en attente", still_waiting == "waiting", still_waiting)

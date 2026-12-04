@@ -31,7 +31,9 @@ from . import moves as moves_mod
 _lock = threading.RLock()
 
 LOG_LIMIT = 200
-KIND_PRIZE = {"gym_leader": 1.0, "elite_four": 1.5, "champion": 2.0, "training": 0.0}
+KIND_PRIZE = {"gym_leader": 1.0, "elite_four": 1.5, "champion": 2.0, "training": 0.0, "wild": 0.0}
+WILD_KIND = "wild"  # dresseur de rencontre (wild_trainer.py)
+WILD_IV = 20        # IV fixes, comme un champion d'arene
 
 
 def _now() -> datetime:
@@ -192,7 +194,7 @@ def _load(
     session: dict[str, Any],
 ) -> tuple[battle.Battle, list[battle.Combatant], dict[str, Any], dict[str, Any]]:
     state = json.loads(session["state"] or "{}")
-    trainer = _trainer_for(session["trainer_id"])
+    trainer = as_trainer(state["wild"]) if state.get("wild") else _trainer_for(session["trainer_id"])
     if trainer is None:
         _close(session, "abandoned")
         raise HTTPException(status_code=410,
@@ -470,6 +472,100 @@ def start(trainer_id: str, user_id: str, owned_id: int | None = None,
         return _view(session, b, opponents, _to_state(b, opponents, base), trainer, new_from=0)
 
 
+def as_trainer(raw: dict[str, Any]) -> dict[str, Any]:
+    """Dresseur de rencontre au format du moteur de combat (même forme que trainers.json)."""
+    return {
+        "id": raw["id"], "kind": WILD_KIND, "name": raw["name"], "title_key": raw["class_key"],
+        "f": False, "title": None, "stage": None, "type": raw.get("favored_type"),
+        "region": "", "region_label": "", "sprite_url": None,
+        "max_level": max(int(m["level"]) for m in raw["team"]),
+        "iv": WILD_IV, "reward": raw.get("reward") or [],
+    }
+
+
+def start_wild(encounter: dict[str, Any], user_id: str,
+               team_ids: list[int] | None = None) -> dict[str, Any]:
+    """Combat contre un dresseur de rencontre : son équipe vient de encounter.trainer_json."""
+    from . import battle_session, encounter_state  # local : évite les imports circulaires
+
+    lang = db.user_language(user_id)
+    raw = json.loads(encounter["trainer_json"])
+    with _lock:
+        release_stale_battles()
+        own = ongoing_for_user(user_id)
+        if own is not None:
+            if own["trainer_id"] == raw["id"]:
+                return get_view(own["id"], user_id)  # fortsetzen
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.already_fighting_other_trainer"))
+        if db.has_fresh_ongoing_session("battle_session", user_id):
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.finish_wild_battle_first"))
+        if db.has_fresh_ongoing_session("pvp_battle_session", user_id):
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.finish_pvp_battle_first"))
+        battle_session.ensure_free(encounter["id"], user_id)
+        if encounter["status"] != "waiting":
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.encounter_unavailable"))
+        if encounter_state.is_done(encounter["id"], user_id):
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.encounter_already_done"))
+
+        rows = battle.owned_selection(user_id, team_ids) if team_ids else battle.party(user_id)
+        if not rows:
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.no_team"))
+        team = [battle.combatant_from_owned(row) for row in rows]
+        alive = [idx for idx, member in enumerate(team) if not member.fainted]
+        if not alive:
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.team_fainted"))
+
+        with db.cursor() as cur:
+            cur.execute(
+                "UPDATE encounter SET status = 'active', claimed_by = ? "
+                "WHERE id = ? AND status = 'waiting'",
+                (user_id, encounter["id"]),
+            )
+            claimed = cur.rowcount == 1
+        if not claimed:
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.someone_else_faster"))
+
+        trainer = as_trainer(raw)
+        roster = [(db.query_one("SELECT * FROM species WHERE id = ?", (m["species_id"],)), int(m["level"]))
+                  for m in raw["team"]]
+        opponents = [
+            _opponent(trainer, species, level, spawn.roll_ability(species["id"]), lang)
+            for species, level in roster
+        ]
+        for species, _level in roster:
+            db.execute(
+                """
+                INSERT INTO dex_entry (species_id, user_id, seen_count, first_seen_at)
+                VALUES (?, ?, 1, ?)
+                ON CONFLICT(species_id, user_id) DO UPDATE SET
+                    seen_count = MAX(seen_count, 1),
+                    first_seen_at = COALESCE(first_seen_at, excluded.first_seen_at)
+                """,
+                (species["id"], user_id, _now().isoformat()),
+            )
+        shift = db.user_battle_style(user_id) == "shift"
+        b = battle.Battle(wild=opponents[0], team=team, active=alive[0], bench=opponents[1:],
+                          shift_mode=shift, lang=lang)
+        info = trainer_info(trainer, lang)
+        b.log.append(i18n.t(lang, "battle.log.trainer_challenge", title=info["title"], name=info["name"]))
+        b.log.append(i18n.t(lang, "battle.log.trainer_sends_out",
+                             trainer=info["name"], name=b.wild.name_in(lang), level=b.wild.level))
+        b.log.append(i18n.t(lang, "battle.log.send_out", name=b.active_mon.name_in(lang)))
+        battle.battle_start_effects(b)
+
+        team_meta = [{"owned_id": row["id"], "real_level": row["level"]} for row in rows]
+        base = {"trainer_id": raw["id"], "team": team_meta, "shift_mode": shift,
+                "wild": raw, "encounter_id": encounter["id"]}
+        now = _now().isoformat()
+        session_id = db.execute(
+            "INSERT INTO trainer_battle_session (trainer_id, user_id, status, state, created_at, updated_at) "
+            "VALUES (?,?,?,?,?,?)",
+            (raw["id"], user_id, "ongoing", json.dumps(_to_state(b, opponents, base)), now, now),
+        )
+        session = db.query_one("SELECT * FROM trainer_battle_session WHERE id = ?", (session_id,))
+        return _view(session, b, opponents, _to_state(b, opponents, base), trainer, new_from=0)
+
+
 # ------------------------------------------------------------ Battle End
 
 def _finish(b: battle.Battle, state: dict[str, Any], trainer: dict[str, Any],
@@ -524,7 +620,15 @@ def _finish(b: battle.Battle, state: dict[str, Any], trainer: dict[str, Any],
     # level up) is granted per knockout regardless of the battle's outcome.
     new = achievements.check_level100(user_id, exp_details, b.lang)
     result: dict[str, Any] = {"exp": exp_by_owned, "evs": ev_gains, "reward": None}
-    if b.outcome == "won" and not is_training:
+    is_wild = trainer["kind"] == WILD_KIND
+    if is_wild and b.outcome == "won":
+        from . import rewards  # local : évite les imports circulaires
+        items = trainer.get("reward") or []
+        rewards.grant(user_id, items)
+        if items:
+            b.log.append(i18n.t(b.lang, "battle.log.reward_items", items=rewards.label(items, b.lang)))
+        result["reward"] = rewards.build(items, b.lang)
+    if b.outcome == "won" and not is_training and not is_wild:
         earned = prize_money(trainer)
         if earned and held_items.any_holds(real_team, "amulet_coin"):
             earned *= 2
@@ -540,6 +644,10 @@ def _finish(b: battle.Battle, state: dict[str, Any], trainer: dict[str, Any],
             b.log.append(i18n.t(b.lang, "battle.log.achievement_reward", label=ach["reward"]["label"]))
     result["achievements"] = new
     state["result"] = result
+    if is_wild:
+        from . import encounter_state  # local
+        encounter_state.finish(state["encounter_id"], user_id,
+                               "defeated" if b.outcome == "won" else "fled")
     if is_training:
         return
     # Gym/League battles also end up in the battle history - without
