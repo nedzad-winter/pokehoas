@@ -331,6 +331,8 @@ def start(encounter_id: int, user_id: str,
         if encounter is None or not encounter_state.belongs_to(encounter, user_id):
             raise HTTPException(status_code=404, detail=i18n.t(lang, "error.encounter_not_found"))
 
+        if encounter_state.is_trainer_row(encounter):
+            raise HTTPException(status_code=409, detail=i18n.t(lang, "error.wild_trainer_no_wild_battle"))
         own = ongoing_for_user(user_id)
         if own is not None:
             if own["encounter_id"] == encounter_id:
