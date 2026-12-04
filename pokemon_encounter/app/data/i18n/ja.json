@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "ショップ：価格の倍率",
   "settings.starting_money": "新しいプレイヤーの初期所持金（₽）",
   "settings.subnav_general": "一般",
+  "settings.trainer_encounter_chance": "野生の出会いの代わりにトレーナーと戦う確率",
   "settings.trainer_exp_multiplier": "ジム・リーグのバトルの経験値係数",
   "settings.trainer_money_per_level": "ジム・リーグの賞金（レベルあたり、× 1ジム、× 1.5 四天王、× 2 チャンピオン）",
   "settings.wild_level_max": "野生のポケモンの最大レベル",

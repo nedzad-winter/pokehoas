@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Negozio: moltiplicatore dei prezzi",
   "settings.starting_money": "Denaro iniziale per i nuovi giocatori (₽)",
   "settings.subnav_general": "Generale",
+  "settings.trainer_encounter_chance": "Probabilità di una battaglia con allenatore al posto di un incontro selvatico",
   "settings.trainer_exp_multiplier": "Fattore EXP per le lotte con Capipalestra/Lega",
   "settings.trainer_money_per_level": "Denaro del premio Palestra/Lega per livello (× 1 palestra, × 1,5 Consiglio dei 4, × 2 campione)",
   "settings.wild_level_max": "Livello massimo dei Pokémon selvatici",

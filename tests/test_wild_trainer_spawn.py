@@ -126,7 +126,7 @@ for row in trainer_rows("dan"):
     gens = {db.query_one("SELECT generation FROM species WHERE id = ?", (sid,))["generation"]
             for sid in team_ids}
     check("Verrouillage : toute l'équipe vient de la génération 1 (Kanto)", gens == {1}, gens)
-    check("Taille d'équipe 1 à 3", 1 <= len(trainer["team"]) <= 3, len(trainer["team"]))
+    check("Taille d'équipe 2 à 6", 2 <= len(trainer["team"]) <= 6, len(trainer["team"]))
 
 # Exclusion : deux dresseurs du même jour ne portent pas la même identité
 identities = spawn._trainer_identities_today("dan", NOW)

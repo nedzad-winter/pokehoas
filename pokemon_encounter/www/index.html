@@ -909,9 +909,8 @@ function wildTrainerCardHtml(enc) {
   return `<div class="card queue-trainer" data-id="${enc.id}">
     <div class="row">
       <div class="grow">
-        <strong>${esc(d.title)} ${esc(d.name)}</strong>
-        ${d.average_level != null ? `<span class="muted">${tr('queue.wild_trainer_avg', { level: d.average_level })}</span>` : ''}
-        <div>${types}</div>
+        <strong>${esc(d.title)} ${esc(d.name)}</strong> ${types}<br>
+        ${d.average_level != null ? `<small class="muted">${tr('queue.wild_trainer_avg', { level: d.average_level })}</small>` : ''}
       </div>
     </div>
     <div class="row" style="margin-top:6px">${sprites}</div>

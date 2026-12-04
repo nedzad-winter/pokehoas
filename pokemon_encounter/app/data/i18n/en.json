@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Shop: price multiplier",
   "settings.starting_money": "Starting money for new players (₽)",
   "settings.subnav_general": "General",
+  "settings.trainer_encounter_chance": "Chance of a trainer battle instead of a wild encounter",
   "settings.trainer_exp_multiplier": "EXP factor for gym/league battles",
   "settings.trainer_money_per_level": "Gym/league prize money per level (× 1 gym, × 1.5 Elite Four, × 2 champion)",
   "settings.wild_level_max": "Maximum level of wild Pokémon",

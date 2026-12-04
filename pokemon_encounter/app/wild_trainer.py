@@ -21,10 +21,12 @@ from typing import Any, Callable, Iterable
 DATA_DIR = Path(__file__).parent / "data"
 KIND = "wild"
 ID_PREFIX = "wt:"
-TEAM_SIZE = (1, 3)          # bornes incluses
+TEAM_SIZE = (2, 6)          # bornes incluses
 LEVEL_MARGIN = 2            # écart maximal autour de la moyenne de l'équipe du joueur
 FAVORED_TYPE_WEIGHT = 2.0   # multiplicateur du type favori dans le tirage d'espèces
 
+# Poids par taille : 2 et 6 existent, un peu moins que 3 et 5 ; 4 est le plus commun.
+TEAM_SIZE_WEIGHTS = {2: 12, 3: 18, 4: 36, 5: 20, 6: 14}
 Picker = Callable[[dict[str, float]], dict[str, Any] | None]
 Identity = tuple[str, str]  # (prénom, clé de classe)
 
@@ -65,6 +67,11 @@ def party_average(party_levels: list[int]) -> int | None:
     return round(sum(party_levels) / len(party_levels))
 
 
+def draw_size(rng: random.Random) -> int:
+    sizes = sorted(TEAM_SIZE_WEIGHTS)
+    return rng.choices(sizes, weights=[TEAM_SIZE_WEIGHTS[n] for n in sizes], k=1)[0]
+
+
 def draw_team(rng: random.Random, picker: Picker, size: int, average: int,
               favored: str | None, type_weights: dict[str, float]) -> list[dict[str, Any]] | None:
     weights = dict(type_weights)
@@ -100,7 +107,7 @@ def draw(rng: random.Random, picker: Picker, party_levels: list[int],
         return None
     name, class_key = identity
     favored = favored_type(type_weights, rng)
-    team = draw_team(rng, picker, rng.randint(*TEAM_SIZE), average, favored, type_weights)
+    team = draw_team(rng, picker, draw_size(rng), average, favored, type_weights)
     if team is None:
         return None
     return {

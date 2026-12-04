@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Shop: Preis-Multiplikator",
   "settings.starting_money": "Startgeld für neue Spieler (₽)",
   "settings.subnav_general": "Allgemein",
+  "settings.trainer_encounter_chance": "Chance auf einen Trainerkampf statt einer wilden Begegnung",
   "settings.trainer_exp_multiplier": "EP-Faktor für Arena-/Liga-Kämpfe",
   "settings.trainer_money_per_level": "Preisgeld Arena/Liga pro Level (× 1 Arena, × 1,5 Top Vier, × 2 Champ)",
   "settings.wild_level_max": "Maximales Level wilder Pokémon",

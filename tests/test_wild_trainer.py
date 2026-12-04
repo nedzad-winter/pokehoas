@@ -70,6 +70,13 @@ check("Tirage : identifiant au format wt:*", all(h["id"].startswith(wild_trainer
 check("Tirage : une seule récompense, clé valide",
       all(len(h["reward"]) == 1 and h["reward"][0]["key"] in catalog for h in hits))
 
+rng2 = random.Random(7)
+sizes = [len(wild_trainer.draw(rng2, make_picker(rng2), [30], {"fire": 2.0})["team"]) for _ in range(3000)]
+counts = {n: sizes.count(n) for n in range(2, 7)}
+check("Taille : 2 à 6 apparaissent toutes", all(counts[n] > 0 for n in counts), counts)
+check("Taille : 4 est la plus fréquente", max(counts, key=counts.get) == 4, counts)
+check("Taille : 3 et 5 plus fréquentes que 2 et 6",
+      min(counts[3], counts[5]) > max(counts[2], counts[6]), counts)
 check("Pas de groupe sans niveau moyen (party vide) : None",
       wild_trainer.draw(random.Random(2), make_picker(random.Random(2)), [], {"electric": 3.0}) is None)
 check("Picker qui ne trouve rien : None",

@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Boutique : multiplicateur de prix",
   "settings.starting_money": "Argent de départ pour les nouveaux joueurs (₽)",
   "settings.subnav_general": "Général",
+  "settings.trainer_encounter_chance": "Probabilité d'un combat de dresseur à la place d'une rencontre sauvage",
   "settings.trainer_exp_multiplier": "Facteur d'EXP pour les combats d'arène/de ligue",
   "settings.trainer_money_per_level": "Gain d'arène/de ligue par niveau (× 1 arène, × 1,5 Conseil des 4, × 2 champion)",
   "settings.wild_level_max": "Niveau maximum des Pokémon sauvages",

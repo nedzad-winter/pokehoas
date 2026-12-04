@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Tienda: multiplicador de precios",
   "settings.starting_money": "Dinero inicial para los nuevos jugadores (₽)",
   "settings.subnav_general": "General",
+  "settings.trainer_encounter_chance": "Probabilidad de un combate de entrenador en lugar de un encuentro salvaje",
   "settings.trainer_exp_multiplier": "Factor de EXP para combates de gimnasio/liga",
   "settings.trainer_money_per_level": "Dinero del premio de gimnasio/liga por nivel (× 1 gimnasio, × 1,5 Alto Mando, × 2 campeón)",
   "settings.wild_level_max": "Nivel máximo de los Pokémon salvajes",

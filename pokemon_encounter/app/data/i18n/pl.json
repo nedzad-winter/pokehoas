@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "Sklep: mnożnik cen",
   "settings.starting_money": "Startowe pieniądze dla nowych graczy (₽)",
   "settings.subnav_general": "Ogólne",
+  "settings.trainer_encounter_chance": "Szansa na walkę z trenerem zamiast dzikiego spotkania",
   "settings.trainer_exp_multiplier": "Współczynnik EXP w walkach na arenach/w lidze",
   "settings.trainer_money_per_level": "Nagroda pieniężna z sali/ligi za poziom (× 1 sala, × 1,5 Elitarna Czwórka, × 2 mistrz)",
   "settings.wild_level_max": "Maksymalny poziom dzikich Pokémonów",

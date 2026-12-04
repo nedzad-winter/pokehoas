@@ -1424,6 +1424,7 @@
   "settings.shop_price_multiplier": "상점: 가격 배율",
   "settings.starting_money": "새 플레이어의 시작 금액 (₽)",
   "settings.subnav_general": "일반",
+  "settings.trainer_encounter_chance": "야생 만남 대신 트레이너 배틀이 나올 확률",
   "settings.trainer_exp_multiplier": "체육관/리그 배틀의 경험치 계수",
   "settings.trainer_money_per_level": "체육관/리그 상금 레벨당 (× 1 체육관, × 1.5 사천왕, × 2 챔피언)",
   "settings.wild_level_max": "야생 포켓몬의 최대 레벨",
