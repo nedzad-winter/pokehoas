@@ -480,6 +480,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "retention_days": 7,
     "global_cooldown_minutes": 30,
     "max_spawns_per_day": 15,
+    # Chance qu'un tirage de joueur donne un dresseur de rencontre (wild_trainer.py). 0 = désactivé.
+    "trainer_encounter_chance": 0.0,
     # Auto-battle: household master switch for the queue's auto-battle button
     # and the players' auto rules (app/auto_rules.py).
     "auto_battle_enabled": False,
