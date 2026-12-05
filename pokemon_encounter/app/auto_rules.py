@@ -1071,7 +1071,8 @@ def _open_rows(user_id: str) -> list[dict[str, Any]]:
         "SELECT e.* FROM encounter e "
         "LEFT JOIN encounter_user eu ON eu.encounter_id = e.id AND eu.user_id = ? "
         "WHERE e.status = 'waiting' AND eu.outcome IS NULL "
-        "AND (e.user_id IS NULL OR e.user_id = ?) ORDER BY e.created_at, e.id",
+        "AND (e.user_id IS NULL OR e.user_id = ?) AND e.source_kind != 'trainer' "
+        "ORDER BY e.created_at, e.id",
         (user_id, user_id),
     )
 
@@ -1121,7 +1122,7 @@ def run_on_spawn(created: list[tuple[str, int]]) -> None:
                 continue
             row = db.query_one("SELECT * FROM encounter WHERE id = ? AND status = 'waiting'",
                                (encounter_id,))
-            if row is not None:
+            if row is not None and not encounter_state.is_trainer_row(row):
                 apply_rules(user_id, row)
         except Exception:  # noqa: BLE001
             log.exception("Auto rules failed for encounter %s of %s", encounter_id, user_id)
