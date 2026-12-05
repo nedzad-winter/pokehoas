@@ -16,6 +16,7 @@ from pydantic import BaseModel
 
 from .. import abilities, autoheal, battle, breeding, db, economy, evs, healing, held_items, i18n, mega, rarity, seed, tms
 from .. import evolution
+from .. import living_dex_hold
 from ..economy import EconomyError
 from .. import moves as moves_mod
 from ..auth import get_current_user
@@ -51,6 +52,7 @@ class MoveSelection(BaseModel):
 
 
 class EvolveIn(BaseModel):
+    force: bool = False  # confirmed despite the living-Pokedex protection
     # Target species; only needed if multiple level evolutions are possible.
     to_species_id: int | None = None
 
@@ -72,7 +74,7 @@ def _base_stats(species: dict[str, Any]) -> dict[str, int]:
     }
 
 
-def describe_owned(row: dict[str, Any]) -> dict[str, Any]:
+def describe_owned(row: dict[str, Any], dex_hold: dict[str, Any] | None = None) -> dict[str, Any]:
     species = _species(row["species_id"])
     combatant = battle.combatant_from_owned(row)
     growth = species.get("growth_rate", "medium_fast")
@@ -138,6 +140,8 @@ def describe_owned(row: dict[str, Any]) -> dict[str, Any]:
         # (leer = keines, oder Item fehlt). Anwenden weiterhin ueber
         # POST /pokemon/{id}/use-item, wie aus dem Beutel-Tab.
         "item_evolutions": evolution.item_evolutions(row, row["user_id"]),
+        # Living-Pokedex protection (opt-in, see living_dex_hold.py).
+        **living_dex_hold.describe(row, dex_hold),
     }
 
 
@@ -274,7 +278,8 @@ def evolve(
     _own(owned_id, user_id)
     try:
         result = evolution.evolve_by_level(
-            user_id, owned_id, payload.to_species_id if payload else None
+            user_id, owned_id, payload.to_species_id if payload else None,
+            force=bool(payload and payload.force),
         )
     except EconomyError as exc:
         raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
@@ -284,6 +289,7 @@ def evolve(
 
 class EvolveManyIn(BaseModel):
     ids: list[int]  # owned_pokemon.id of the selected Pokemon
+    force: bool = False
 
 
 @router.post("/team/evolve-many")
@@ -298,7 +304,7 @@ def evolve_many(payload: EvolveManyIn, current_user: dict = Depends(get_current_
     _not_in_battle(user_id)
     for owned_id in ids:
         _own(owned_id, user_id)
-    return evolution.evolve_many_by_level(user_id, ids)
+    return evolution.evolve_many_by_level(user_id, ids, force=payload.force)
 
 
 def _own(owned_id: int, user_id: str) -> dict[str, Any]:
@@ -339,7 +345,8 @@ def get_team(current_user: dict = Depends(get_current_user)) -> dict[str, Any]:
         "ORDER BY party_slot IS NULL, party_slot, level DESC, id",
         (user_id,),
     )
-    described = [describe_owned(row) for row in rows]
+    hold = living_dex_hold.context(user_id)
+    described = [describe_owned(row, hold) for row in rows]
     breeding.advance(user_id)
     # Eier im Team belegen Teamplaetze, kaempfen aber nicht (siehe breeding.py).
     party_eggs = [egg for egg in breeding.list_eggs(user_id) if egg["location"] == "party"]
@@ -522,6 +529,8 @@ def _release(user_id: str, lang: str, owned_ids: list[int]) -> list[dict[str, An
     Alle Pruefungen laufen vorher - schlaegt eine fehl, bleibt alles unveraendert.
     Liefert pro Pokemon Name, Level und den Bonbon-Anteil."""
     _not_in_battle(user_id)
+    hold = living_dex_hold.context(user_id)
+    remaining = dict(hold["counts"])  # running tally for a bulk release
     released = []
     for owned_id in owned_ids:
         row = _own(owned_id, user_id)
@@ -531,6 +540,9 @@ def _release(user_id: str, lang: str, owned_ids: list[int]) -> list[dict[str, An
         name = row.get("nickname") or db.species_display_name(species, lang)
         if row.get("locked"):
             raise HTTPException(status_code=400, detail=i18n.t(lang, "error.release_locked", name=name))
+        if living_dex_hold.is_protected(row, hold, remaining):
+            raise HTTPException(status_code=400, detail=i18n.t(lang, "error.release_living_dex", name=name))
+        remaining[int(row["species_id"])] = remaining.get(int(row["species_id"]), 0) - 1
         released.append({
             "id": owned_id,
             "name": name,
@@ -649,3 +661,19 @@ def item_descriptions(lang: str) -> dict[str, str]:
     if _ITEM_DESCRIPTIONS is None:
         _ITEM_DESCRIPTIONS = _merged_descriptions("item_descriptions")
     return {key: texts[lang] for key, texts in _ITEM_DESCRIPTIONS.items() if lang in texts}
+
+
+class LivingDexHoldOff(BaseModel):
+    hold_off: bool
+
+
+@router.put("/team/{owned_id}/living-dex-hold")
+def set_living_dex_hold_off(
+    owned_id: int, payload: LivingDexHoldOff, current_user: dict = Depends(get_current_user)
+) -> dict[str, Any]:
+    """Exception to the living-Pokedex protection for one Pokemon (see living_dex_hold.py)."""
+    user_id = current_user["id"]
+    _own(owned_id, user_id)
+    db.execute("UPDATE owned_pokemon SET living_dex_hold_off = ? WHERE id = ? AND user_id = ?",
+               (1 if payload.hold_off else 0, owned_id, user_id))
+    return {"ok": True, "hold_off": bool(payload.hold_off)}

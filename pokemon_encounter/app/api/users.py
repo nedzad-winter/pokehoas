@@ -111,6 +111,10 @@ class AutoLockLivingDexChoice(BaseModel):
     auto_lock_living_dex: bool
 
 
+class LivingDexHoldChoice(BaseModel):
+    living_dex_hold: bool
+
+
 class SpriteStyleChoice(BaseModel):
     # None = the normal sprites of that species; otherwise a generation whose
     # living Pokedex achievement the player has (achievements.living_generations).
@@ -158,6 +162,7 @@ def me(
         "auto_lock_first_catch": db.user_auto_lock_first_catch(current_user["id"]),
         "auto_lock_shiny": db.user_auto_lock_shiny(current_user["id"]),
         "auto_lock_living_dex": db.user_auto_lock_living_dex(current_user["id"]),
+        "living_dex_hold": db.user_living_dex_hold(current_user["id"]),
         **_sprite_style(current_user["id"]),
         **db.user_auto_heal(current_user["id"]),
         "available_languages": i18n.available_languages(),
@@ -336,6 +341,14 @@ def set_auto_lock_living_dex(
 ) -> dict[str, Any]:
     user = db.set_user_auto_lock_living_dex(current_user["id"], payload.auto_lock_living_dex)
     return {"auto_lock_living_dex": bool(user["auto_lock_living_dex"])}
+
+
+@router.put("/users/me/living-dex-hold")
+def set_living_dex_hold(
+    payload: LivingDexHoldChoice, current_user: dict = Depends(get_current_user)
+) -> dict[str, Any]:
+    user = db.set_user_living_dex_hold(current_user["id"], payload.living_dex_hold)
+    return {"living_dex_hold": bool(user["living_dex_hold"])}
 
 
 @router.put("/users/me/auto-heal")
