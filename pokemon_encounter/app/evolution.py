@@ -808,7 +808,8 @@ def use_item(user_id: str, owned_id: int, item_key: str) -> dict[str, Any]:
     return _evolve(owned, candidates[0]["to_species_id"], lang, item_key, item_label)
 
 
-def evolve_by_level(user_id: str, owned_id: int, to_species_id: int | None = None) -> dict[str, Any]:
+def evolve_by_level(user_id: str, owned_id: int, to_species_id: int | None = None,
+                    force: bool = False) -> dict[str, Any]:
     """Level evolution, triggered by the player in the Pokemon menu.
 
     Without `to_species_id` only allowed if exactly ONE target is possible.
@@ -824,6 +825,9 @@ def evolve_by_level(user_id: str, owned_id: int, to_species_id: int | None = Non
     if len(candidates) > 1:
         raise EconomyError(400, i18n.t(lang, "error.evolution_choose_target"))
     to_species_id = candidates[0]["to_species_id"]
+    from . import living_dex_hold  # local import: keeps the module import order untouched
+    if not force and living_dex_hold.blocks_evolution(owned, to_species_id):
+        raise EconomyError(409, living_dex_hold.evolution_message(owned, to_species_id, lang))
     result = _evolve(owned, to_species_id, lang, consume_held=bool(candidates[0]["held_item"]))
     result["trigger"] = "level-up"
     if owned["species_id"] == NINCADA_SPECIES_ID and to_species_id == NINJASK_SPECIES_ID:
@@ -831,13 +835,15 @@ def evolve_by_level(user_id: str, owned_id: int, to_species_id: int | None = Non
     return result
 
 
-def evolve_many_by_level(user_id: str, owned_ids: list[int]) -> dict[str, Any]:
+def evolve_many_by_level(user_id: str, owned_ids: list[int], force: bool = False) -> dict[str, Any]:
     """Bulk level evolution (box selection): evolves every Pokemon that has
     exactly ONE level evolution available right now - never consumes items and
     never picks between several targets. Everything else is skipped, not an
     error. Each evolution is its own transaction (independent of the others)."""
     lang = db.user_language(user_id)
     evolved: list[dict[str, Any]] = []
+    from . import living_dex_hold  # local import
+    held: list[int] = []  # protected, left for the player to confirm
     skipped: list[int] = []
     for owned_id in owned_ids:
         owned = _own_or_404(user_id, owned_id, lang)
@@ -846,6 +852,9 @@ def evolve_many_by_level(user_id: str, owned_ids: list[int]) -> dict[str, Any]:
             skipped.append(owned_id)
             continue
         to_species_id = candidates[0]["to_species_id"]
+        if not force and living_dex_hold.blocks_evolution(owned, to_species_id):
+            held.append(owned_id)
+            continue
         try:
             result = _evolve(owned, to_species_id, lang,
                              consume_held=bool(candidates[0]["held_item"]))
@@ -856,4 +865,4 @@ def evolve_many_by_level(user_id: str, owned_ids: list[int]) -> dict[str, Any]:
         if owned["species_id"] == NINCADA_SPECIES_ID and to_species_id == NINJASK_SPECIES_ID:
             result["shedinja"] = _spawn_shedinja(owned)
         evolved.append(result)
-    return {"ok": True, "evolved": evolved, "skipped": skipped}
+    return {"ok": True, "evolved": evolved, "skipped": skipped, "held": held}

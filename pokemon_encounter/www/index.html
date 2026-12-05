@@ -231,6 +231,13 @@
     content: ''; position: absolute; top: 50%; left: 50%; width: 4px; height: 4px;
     border-radius: 50%; background: #fff; border: 1px solid var(--ink); transform: translate(-50%, -50%);
   }
+  /* Living-dex protection (Settings > General): the Dex's Poké Ball badge, drawn instead of the lock mark on a
+     Pokémon that is the only one of its species in the team and box. */
+  .dex-hold-mark { cursor: default; }
+  .box-slot .dex-hold-mark { right: auto; left: 4px; top: 4px; width: 16px; height: 16px; }
+  .box-slot .box-sel ~ .dex-hold-mark { left: 26px; }
+  h2 .dex-hold-mark, strong .dex-hold-mark { position: relative; top: auto; right: auto; display: inline-block;
+    vertical-align: middle; margin-left: 4px; }
   /* Pokémon/move detail: small window over the view instead of its own
      page, so Dex/Team remain visible in the background. */
   .modal-backdrop {
@@ -1531,6 +1538,10 @@ async function renderGeneralSettings(me) {
       <label><input type="checkbox" id="autoLockLivingDexPick"${me.auto_lock_living_dex ? ' checked' : ''}> ${tr('auto_lock_living_dex.setting')}</label>
       <div class="muted">${tr('auto_lock_living_dex.setting_hint')}</div>
     </div>
+    <div style="margin-top:14px">
+      <label><input type="checkbox" id="livingDexHoldPick"${me.living_dex_hold ? ' checked' : ''}> ${tr('living_dex_hold.setting')}</label>
+      <div class="muted">${tr('living_dex_hold.setting_hint')}</div>
+    </div>
   </div>`;
   wireRegionLockSelect('regionLockPick', async mode => {
     try { await api('/api/users/me/region-lock', { method: 'PUT', body: JSON.stringify({ region_lock: mode }) }); }
@@ -1575,6 +1586,10 @@ async function renderGeneralSettings(me) {
   };
   $('#autoLockLivingDexPick').onchange = async e => {
     try { await api('/api/users/me/auto-lock-living-dex', { method: 'PUT', body: JSON.stringify({ auto_lock_living_dex: e.target.checked }) }); }
+    catch (err) { uiAlert(err.message); renderGeneralSettings(); }
+  };
+  $('#livingDexHoldPick').onchange = async e => {
+    try { await api('/api/users/me/living-dex-hold', { method: 'PUT', body: JSON.stringify({ living_dex_hold: e.target.checked }) }); }
     catch (err) { uiAlert(err.message); renderGeneralSettings(); }
   };
 }
@@ -5757,7 +5772,7 @@ async function openPokemon(ownedId, notice) {
       <button class="ghost action" id="closePokemon">${tr('common.back')}</button>
       <div class="detail-head">
         ${sp.sprite_url ? `<img id="pokeDetailSprite" src="${esc(showingShiny && sp.shiny_sprite_url ? sp.shiny_sprite_url : sp.sprite_url)}" alt="">` : ''}
-        <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(monName(p))} ${p.gender ? `<span title="${esc(genderLabel(p.gender))}">${genderSymbol(p.gender)}</span>` : ''}${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${p.locked ? lockMark() : ''}</h2>
+        <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(monName(p))} ${p.gender ? `<span title="${esc(genderLabel(p.gender))}">${genderSymbol(p.gender)}</span>` : ''}${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${lockOrHoldMark(p)}</h2>
           <strong>${tr('common.level_short', { level: p.level })}</strong> ${[sp.type1, sp.type2].filter(Boolean).map(typePill).join('')}${abilityPill(p.ability_info)}${isBuddy ? ` <span class="pill">${tr('buddy.badge')}</span>` : ''}
           ${canToggleShiny ? `<div><button class="ghost action" id="pokeShinyToggle" style="margin-top:6px">${showingShiny ? tr('pokedex.show_normal') : tr('pokedex.show_shiny')}</button></div>` : ''}
         </div>
@@ -5769,10 +5784,11 @@ async function openPokemon(ownedId, notice) {
           ${inParty
             ? `<button class="ghost action" id="pokeToBox" ${t.in_battle || partyIds.length <= 1 ? 'disabled' : ''}>${tr('team.to_box')}</button>`
             : `<button class="ghost action" id="pokeToTeam" ${t.in_battle || partyFull ? 'disabled' : ''}>${tr('team.to_team')}</button>
-               <button class="ghost action" id="pokeRelease" ${t.in_battle || p.locked ? 'disabled' : ''} title="${p.locked ? esc(tr('team.locked_hint')) : ''}">${tr('team.release')}</button>`}
+               <button class="ghost action" id="pokeRelease" ${t.in_battle || p.locked || p.living_dex_protected ? 'disabled' : ''} title="${p.locked ? esc(tr('team.locked_hint')) : (p.living_dex_protected ? esc(tr('living_dex_hold.protected_hint')) : '')}">${tr('team.release')}</button>`}
           <button class="ghost action" id="pokeBuddy">${isBuddy ? tr('buddy.remove') : tr('buddy.make')}</button>
           <button class="ghost action" id="pokeFavorite">${p.favorite ? tr('team.favorite_remove') : tr('team.favorite_add')}</button>
           <button class="ghost action" id="pokeLock">${p.locked ? tr('team.lock_remove') : tr('team.lock_add')}</button>
+          ${p.living_dex_enabled ? `<button class="ghost action" id="pokeDexHold">${p.living_dex_hold_off ? tr('living_dex_hold.protect') : tr('living_dex_hold.unprotect')}</button>` : ''}
           <span class="muted">${tr('team.item_label')}</span>
           ${p.held_item_info ? `<img class="item-icon" src="${esc(p.held_item_info.sprite_url)}" alt="" onerror="this.style.display='none'"><span class="pill" title="${esc(pick(p.held_item_info, 'description'))}">${esc(localizedName(p.held_item_info))}</span>
             <button class="ghost action" id="pokeUnequip" ${t.in_battle ? 'disabled' : ''}>${tr('team.unequip')}</button>` : '<span class="muted">—</span>'}
@@ -5844,6 +5860,11 @@ async function openPokemon(ownedId, notice) {
       await toggleFavorite(ownedId, !p.favorite);
       openPokemon(ownedId);
     };
+    if ($('#pokeDexHold')) $('#pokeDexHold').onclick = async () => {
+      try { await api(`/api/team/${encodeURIComponent(ownedId)}/living-dex-hold`, { method: 'PUT', body: JSON.stringify({ hold_off: !p.living_dex_hold_off }) }); }
+      catch (e) { uiAlert(e.message); }
+      openPokemon(ownedId);
+    };
     $('#pokeLock').onclick = async () => {
       await toggleLocked(ownedId, !p.locked);
       openPokemon(ownedId);
@@ -5859,11 +5880,13 @@ async function openPokemon(ownedId, notice) {
       btn.onclick = async () => {
         const target = (p.level_evolutions || []).find(e => String(e.to_species_id) === btn.dataset.to);
         const toName = target ? evoTargetName(target) : '?';
-        if (!await uiConfirm(tr('evolution.confirm', { name: p.name, to: toName }))) return;
+        const held = !!p.living_dex_protected && (p.living_dex_owned_targets || []).includes(Number(btn.dataset.to));
+        if (!await uiConfirm(held ? tr('living_dex_hold.evolve_confirm', { name: p.name, to: toName })
+                                  : tr('evolution.confirm', { name: p.name, to: toName }))) return;
         evoButtons().forEach(b => { b.disabled = true; });
         try {
           const r = await api(`/api/team/${encodeURIComponent(ownedId)}/evolve`, {
-            method: 'POST', body: JSON.stringify({ to_species_id: Number(btn.dataset.to) })
+            method: 'POST', body: JSON.stringify({ to_species_id: Number(btn.dataset.to), force: held })
           });
           let msg = tr('evolution.evolved', { name: p.name, to: toName });
           if (r.shedinja) msg += ' ' + tr('evolution.shedinja_appeared', { name: r.shedinja.name });
@@ -5879,7 +5902,10 @@ async function openPokemon(ownedId, notice) {
         const target = (p.item_evolutions || []).find(e =>
           e.item_key === btn.dataset.item && String(e.to_species_id) === btn.dataset.to);
         const toName = target ? evoTargetName(target) : '?';
-        if (!await uiConfirm(tr('evolution.confirm', { name: p.name, to: toName }))) return;
+        // Advisory only for items: the server does not enforce the protection for item evolutions yet.
+        const held = !!p.living_dex_protected && (p.living_dex_owned_targets || []).includes(Number(btn.dataset.to));
+        if (!await uiConfirm(held ? tr('living_dex_hold.evolve_confirm', { name: p.name, to: toName })
+                                  : tr('evolution.confirm', { name: p.name, to: toName }))) return;
         evoButtons().forEach(b => { b.disabled = true; });
         try {
           await api(`/api/pokemon/${encodeURIComponent(ownedId)}/use-item`, {
@@ -6108,7 +6134,7 @@ function monCard(p, opts) {
       ${sp.sprite_url ? `<img class="sprite" src="${esc(p.shiny && sp.shiny_sprite_url ? sp.shiny_sprite_url : sp.sprite_url)}" alt="">` : ''}
       <div class="grow">
         <span class="pill">#${esc(p.party_slot)}</span>
-        <strong>${esc(monName(p))}</strong> ${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${p.locked ? lockMark() : ''} <span class="muted">${tr('common.level_short', { level: p.level })}</span>
+        <strong>${esc(monName(p))}</strong> ${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${lockOrHoldMark(p)} <span class="muted">${tr('common.level_short', { level: p.level })}</span>
         ${(p.level_evolutions || []).length || (p.item_evolutions || []).length ? `<span class="pill evo-badge">${tr('evolution.badge')}</span>` : ''}<br>
         ${[sp.type1, sp.type2].filter(Boolean).map(typePill).join('')}${abilityPill(p.ability_info)}
         ${hpBar(p.current_hp, p.max_hp)}
@@ -6134,7 +6160,7 @@ function boxSlotHtml(p, selectable, selectedIds = boxSelection) {
     ${selectable ? `<input type="checkbox" class="box-sel" aria-label="${esc(tr('team.box_select_one', { name: monName(p) }))}"${selected ? ' checked' : ''}>` : ''}
     <span class="fav-star${p.favorite ? ' on' : ''}" data-fav-id="${esc(p.id)}"
       title="${esc(p.favorite ? tr('team.favorite_remove') : tr('team.favorite_add'))}">${p.favorite ? '★' : '☆'}</span>
-    ${p.locked ? lockMark(`data-lock-id="${esc(p.id)}"`) : ''}
+    ${lockOrHoldMark(p, `data-lock-id="${esc(p.id)}"`)}
     ${sp.sprite_url ? `<img src="${esc(p.shiny && sp.shiny_sprite_url ? sp.shiny_sprite_url : sp.sprite_url)}" alt="">` : ''}
     <div class="box-slot-name">${esc(monName(p))}${p.shiny ? shinyMark() : ''}</div>
     <div class="muted">${tr('common.level_short', { level: p.level })}</div>
@@ -6430,8 +6456,12 @@ async function renderTeam() {
       $('#boxEvolveSel').onclick = async () => {
         const ids = t.box.filter(p => boxSelection.has(p.id) && boxBulkEvolvable(p)).map(p => p.id);
         if (!ids.length || !await uiConfirm(tr('team.box_evolve_selected_confirm', { count: ids.length }))) return;
+        // Living-dex protection: protected Pokémon whose (single) target is already owned need one more confirmation.
+        const heldCount = t.box.filter(p => ids.includes(p.id) && p.living_dex_protected
+          && (p.living_dex_owned_targets || []).includes(((p.level_evolutions || [])[0] || {}).to_species_id)).length;
+        if (heldCount && !await uiConfirm(tr('living_dex_hold.evolve_many_confirm', { count: heldCount }))) return;
         try {
-          const r = await api('/api/team/evolve-many', { method: 'POST', body: JSON.stringify({ ids }) });
+          const r = await api('/api/team/evolve-many', { method: 'POST', body: JSON.stringify({ ids, force: heldCount > 0 }) });
           let msg = tr('team.box_evolved_many', { count: r.evolved.length });
           if (r.skipped.length) msg += ' ' + tr('team.box_evolve_skipped', { count: r.skipped.length });
           r.evolved.filter(e => e.shedinja).forEach(e => {
@@ -6454,7 +6484,7 @@ async function renderTeam() {
       $('#boxLockSel').onclick = () => lockSelected(true);
       $('#boxUnlockSel').onclick = () => lockSelected(false);
       $('#boxReleaseSel').onclick = async () => {
-        const ids = boxSelectedByLock(t.box).unlocked.map(p => p.id);
+        const ids = boxSelectedByLock(t.box).unlocked.filter(p => !p.living_dex_protected).map(p => p.id);
         if (!ids.length || !await uiConfirm(tr('team.box_release_selected_confirm', { count: ids.length }))) return;
         try {
           const r = await api('/api/team/release', { method: 'POST', body: JSON.stringify({ ids }) });
@@ -6548,6 +6578,9 @@ async function renderTeam() {
 const shinyMark = () => `<span class="shiny" title="${esc(tr('admin.shiny'))}">★</span>`;
 const favMark = () => `<span class="fav-star on" style="position:static" title="${esc(tr('team.favorite_remove'))}">★</span>`;
 // Lock symbol: a small Klefki (www/img/klefki.png, its Gen 8 box icon).
+// Living-dex protection mark: the Dex's small Poké Ball badge, shown instead of the lock mark (see living_dex_hold.py).
+const dexHoldMark = () => `<span class="dex-owned-badge dex-hold-mark" title="${esc(tr('living_dex_hold.protected_hint'))}"></span>`;
+const lockOrHoldMark = (p, attrs = '') => p.living_dex_protected ? dexHoldMark() : (p.locked ? lockMark(attrs) : '');
 const lockMark = (attrs = '') => `<img class="lock-mark" src="${BASE}/static/img/klefki.png" alt="${esc(tr('team.locked_hint'))}" title="${esc(tr('team.locked_hint'))}" ${attrs}>`;
 const genderSymbol = g => g === 'male' ? '♂' : g === 'female' ? '♀' : '';
 const EGG_LOCATION_KEY = { box: 'eggs.location_box', party: 'eggs.location_party', incubator: 'eggs.location_incubator' };

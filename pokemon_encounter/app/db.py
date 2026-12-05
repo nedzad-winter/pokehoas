@@ -1325,6 +1325,19 @@ def _migrate_favorite(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _migrate_living_dex_hold(conn: sqlite3.Connection) -> None:
+    """Living-Pokedex protection (see app/living_dex_hold.py), idempotent and additive.
+
+    `app_user.living_dex_hold`: opt-in, off by default, so nobody's game changes with the update.
+    `owned_pokemon.living_dex_hold_off`: per-Pokemon exception (1 = the player took this one out of the protection).
+    """
+    if "living_dex_hold" not in _table_columns(conn, "app_user"):
+        conn.execute("ALTER TABLE app_user ADD COLUMN living_dex_hold INTEGER NOT NULL DEFAULT 0")
+    if "living_dex_hold_off" not in _table_columns(conn, "owned_pokemon"):
+        conn.execute("ALTER TABLE owned_pokemon ADD COLUMN living_dex_hold_off INTEGER NOT NULL DEFAULT 0")
+    conn.commit()
+
+
 def _migrate_locked(conn: sqlite3.Connection) -> None:
     """Lock flag per owned Pokémon (party or box): a locked Pokémon can't be
     released from the box (see api/team.py: `_release`). New legendary/mythical
@@ -1496,6 +1509,7 @@ def init_db() -> None:
         _migrate_egg_moves(conn)
         _migrate_real_learnsets(conn)
         _migrate_species_names(conn)
+        _migrate_living_dex_hold(conn)
         # Create only AFTER the migration - on a freshly upgraded legacy DB
         # the referenced columns don't exist beforehand.
         conn.executescript(
@@ -1648,6 +1662,20 @@ def user_auto_lock_living_dex(user_id: str) -> bool:
 
 def set_user_auto_lock_living_dex(user_id: str, value: bool) -> dict[str, Any]:
     execute("UPDATE app_user SET auto_lock_living_dex = ? WHERE id = ?", (int(value), user_id))
+    user = get_user(user_id)
+    assert user is not None
+    return user
+
+
+def user_living_dex_hold(user_id: str) -> bool:
+    """Whether the living-Pokedex protection is on (see app/living_dex_hold.py); unknown users and
+    legacy rows without the column default to off."""
+    user = get_user(user_id)
+    return False if user is None else bool(user.get("living_dex_hold", 0))
+
+
+def set_user_living_dex_hold(user_id: str, value: bool) -> dict[str, Any]:
+    execute("UPDATE app_user SET living_dex_hold = ? WHERE id = ?", (int(value), user_id))
     user = get_user(user_id)
     assert user is not None
     return user
