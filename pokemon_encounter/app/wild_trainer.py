@@ -41,9 +41,29 @@ def reward_table() -> list[dict[str, Any]]:
     return json.loads((DATA_DIR / "wild_trainer_rewards.json").read_text(encoding="utf-8"))["rewards"]
 
 
+FEMALE_ONLY = {"trainer.class.lass"}  # Demoiselle : seulement avec un prénom féminin
+
+
+def female_names() -> set[str]:
+    return set(pool()["female"])
+
+
+def names() -> list[str]:
+    return pool()["female"] + pool()["male"]
+
+
 def identities() -> list[Identity]:
-    data = pool()
-    return [(name, cls) for name in data["names"] for cls in data["classes"]]
+    """Couples (prénom, classe de base) compatibles avec le genre du prénom."""
+    feminine = female_names()
+    return [(name, cls) for name in names() for cls in pool()["classes"]
+            if name in feminine or cls not in FEMALE_ONLY]
+
+
+def title_key_for(class_key: str, feminine: bool) -> str:
+    """Clé de titre : forme féminine <classe>_f si le prénom est féminin."""
+    if feminine and class_key not in FEMALE_ONLY:
+        return class_key + "_f"
+    return class_key
 
 
 def pick_identity(rng: random.Random, excluded: Iterable[Identity] = ()) -> Identity | None:
@@ -106,6 +126,7 @@ def draw(rng: random.Random, picker: Picker, party_levels: list[int],
     if identity is None:
         return None
     name, class_key = identity
+    feminine = name in female_names()
     favored = favored_type(type_weights, rng)
     team = draw_team(rng, picker, draw_size(rng), average, favored, type_weights)
     if team is None:
@@ -115,6 +136,8 @@ def draw(rng: random.Random, picker: Picker, party_levels: list[int],
         "id": f"{ID_PREFIX}{rng.getrandbits(48):012x}",
         "name": name,
         "class_key": class_key,
+        "title_key": title_key_for(class_key, feminine),
+        "f": feminine,
         "favored_type": favored,
         "team": team,
         "reward": draw_reward(rng),

@@ -43,8 +43,8 @@ def make_picker(rng: random.Random, log: list[dict[str, float]] | None = None):
 
 # Pool et données
 data = wild_trainer.pool()
-check("Pool : prénoms sans doublon", len(data["names"]) == len(set(data["names"])))
-check("Pool : au moins 10 prénoms et 2 classes", len(data["names"]) >= 10 and len(data["classes"]) >= 2)
+check("Pool : prénoms sans doublon", len((data["female"] + data["male"])) == len(set((data["female"] + data["male"]))))
+check("Pool : au moins 10 prénoms et 2 classes", len((data["female"] + data["male"])) >= 10 and len(data["classes"]) >= 2)
 check("Pool : clés de classe au format trainer.class.*",
       all(c.startswith("trainer.class.") for c in data["classes"]))
 
@@ -87,6 +87,15 @@ wild_trainer.draw(random.Random(4), make_picker(random.Random(4), log), [30], {"
 check("Type favori : poids renforcé transmis au picker",
       log and log[0].get("electric") == 3.0 * wild_trainer.FAVORED_TYPE_WEIGHT, log[:1])
 
+check("Genre : forme féminine seulement pour un prénom féminin",
+      all((h["title_key"].endswith("_f") or h["title_key"] == "trainer.class.lass") if h["f"]
+          else not h["title_key"].endswith("_f") for h in hits))
+check("Genre : aucun garçon en Demoiselle",
+      all(not (h["title_key"] == "trainer.class.lass" and not h["f"]) for h in hits))
+fem = wild_trainer.female_names()
+check("Genre : Demoiselle seulement avec un prénom féminin",
+      all(n in fem for n, c in wild_trainer.identities() if c == "trainer.class.lass"))
+check("Genre : Camille féminine, Sami masculin", "Camille" in fem and "Sami" not in fem)
 identities = wild_trainer.identities()
 only = identities[7]
 pick = wild_trainer.pick_identity(random.Random(5), excluded=[i for i in identities if i != only])

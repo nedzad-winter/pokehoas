@@ -475,8 +475,8 @@ def start(trainer_id: str, user_id: str, owned_id: int | None = None,
 def as_trainer(raw: dict[str, Any]) -> dict[str, Any]:
     """Dresseur de rencontre au format du moteur de combat (même forme que trainers.json)."""
     return {
-        "id": raw["id"], "kind": WILD_KIND, "name": raw["name"], "title_key": raw["class_key"],
-        "f": False, "title": None, "stage": None, "type": raw.get("favored_type"),
+        "id": raw["id"], "kind": WILD_KIND, "name": raw["name"], "title_key": raw.get("title_key", raw["class_key"]),
+        "f": bool(raw.get("f", False)), "title": None, "stage": None, "type": raw.get("favored_type"),
         "region": "", "region_label": "", "sprite_url": None,
         "max_level": max(int(m["level"]) for m in raw["team"]),
         "iv": WILD_IV, "reward": raw.get("reward") or [],
