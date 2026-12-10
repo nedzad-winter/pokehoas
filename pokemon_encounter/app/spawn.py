@@ -538,6 +538,60 @@ def _daily_cap_reached(user_id: str, now: datetime) -> bool:
     return bool(row and row["n"] >= cap)
 
 
+def _trainer_identities_today(user_id: str, now: datetime) -> list[tuple[str, str]]:
+    """(prénom, classe) des dresseurs de rencontre déjà générés pour ce joueur aujourd'hui."""
+    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    rows = db.query(
+        "SELECT trainer_json FROM encounter WHERE created_at >= ? AND user_id = ? "
+        "AND trainer_json IS NOT NULL",
+        (day_start.isoformat(), user_id),
+    )
+    identities = []
+    for row in rows:
+        trainer = json.loads(row["trainer_json"])
+        identities.append((trainer["name"], trainer["class_key"]))
+    return identities
+
+
+def _spawn_trainer(user_id: str, trigger: dict[str, Any], type_weights: dict[str, float],
+                   now: datetime) -> int | None:
+    """Essaie de remplacer la rencontre sauvage de ce joueur par un dresseur de rencontre.
+    Renvoie l'id de l'encounter créé, ou None (tirage perdu, pas d'équipe, pas d'espèce)."""
+    from . import wild_trainer  # local : évite un import circulaire au chargement
+
+    chance = float(db.get_setting("trainer_encounter_chance", 0.0) or 0.0)
+    if chance <= 0 or random.random() >= chance:
+        return None
+    party_levels = [int(row["level"]) for row in db.query(
+        "SELECT level FROM owned_pokemon WHERE user_id = ? AND party_slot IS NOT NULL",
+        (user_id,),
+    )]
+    trainer = wild_trainer.draw(
+        random,
+        lambda weights: pick_species(type_weights=weights, user_id=user_id),
+        party_levels,
+        type_weights,
+        excluded=_trainer_identities_today(user_id, now),
+    )
+    if trainer is None:
+        return None
+    reference = db.query_one("SELECT * FROM species WHERE id = ?", (trainer["team"][0]["species_id"],))
+    encounter_id = create_encounter(
+        reference,
+        source_entity=trigger["entity_id"],
+        source_kind="trainer",
+        now=now,
+        user_id=user_id,
+    )
+    team_levels = [member["level"] for member in trainer["team"]]
+    db.execute(
+        "UPDATE encounter SET trainer_json = ?, level = ?, shiny = 0 WHERE id = ?",
+        (json.dumps(trainer, ensure_ascii=False),
+         round(sum(team_levels) / len(team_levels)), encounter_id),
+    )
+    return encounter_id
+
+
 def spawn_users() -> list[dict[str, Any]]:
     """Fuer wen wird gespawnt? Fuer jeden registrierten Nutzer - wer die Web-App
     noch nie geoeffnet hat, existiert nicht und bekommt daher auch keine
@@ -600,6 +654,11 @@ def process_events(
                 log.debug("Tageslimit fuer %s erreicht", user["id"])
                 continue
             if _cooldown_blocked(user["id"], now):
+                continue
+            trainer_encounter = _spawn_trainer(user["id"], trigger, type_weights, now)
+            if trainer_encounter is not None:
+                spawned_ids.append((user["id"], trainer_encounter))
+                spawned += 1
                 continue
             species = pick_species(type_weights=type_weights, biome=biome, user_id=user["id"])
             if species is None:

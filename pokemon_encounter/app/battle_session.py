@@ -324,6 +324,12 @@ def start(encounter_id: int, user_id: str,
     """`team_ids` (optional): fight with exactly these owned Pokemon instead of
     the live party - a one-off lineup that is never written to party_slot."""
     lang = db.user_language(user_id)
+    _row = db.query_one("SELECT * FROM encounter WHERE id = ?", (encounter_id,))
+    if (_row is not None and encounter_state.is_trainer_row(_row)
+            and encounter_state.belongs_to(_row, user_id)):
+        # Dresseur de rencontre : combat contre trainer_json, jamais un combat sauvage.
+        from .trainer_battle import start_wild
+        return start_wild(_row, user_id, team_ids)
     with _lock:
         release_stale_battles()
         encounter = db.query_one("SELECT * FROM encounter WHERE id = ?", (encounter_id,))

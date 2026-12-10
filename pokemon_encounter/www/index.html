@@ -155,6 +155,8 @@
   .ballPick { width: 160px; flex: 0 0 auto; }
   .hidden { display: none; }
   img.sprite { width: 77px; height: 77px; image-rendering: pixelated; }
+  .queue-trainer .sprite-row { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: 4px; justify-items: start; }
+  .queue-trainer img.sprite { width: 100%; max-width: 90px; height: auto; }
   .log { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; color: var(--muted); }
   .shiny { color: var(--gold); font-weight: 700; }
 
@@ -402,6 +404,7 @@
   .trainer-team figure { margin: 0; text-align: center; font-size: 11px; color: var(--muted); width: 58px; cursor: pointer; border-radius: 8px; }
   .trainer-team figure:hover { background: var(--line); }
   .trainer-team img { width: 52px; height: 52px; image-rendering: pixelated; display: block; margin: 0 auto; }
+  .trainer-fight { background: #c62828; border-color: #c62828; color: #fff; }
   .opp-balls { display: flex; gap: 4px; margin-top: 4px; }
   .opp-balls span {
     width: 12px; height: 12px; border-radius: 50%; position: relative; flex: none;
@@ -933,6 +936,40 @@ function queueBallOptions(inv, boosts) {
   return options || `<option value="">${tr('queue.no_balls')}</option>`;
 }
 
+// Dresseur de rencontre dans la file (wild_trainer.py) : nom, classe, types et
+// sprites de toute l'équipe, niveau moyen en petit, Combattre (rouge) et Fuir.
+// Pas de capture ni de combat automatique : ces boutons ne sont pas rendus.
+function wildTrainerCardHtml(enc) {
+  const d = enc.trainer;
+  const types = d.members.map(m =>
+    `<span class="trainer-types">${[m.type1, m.type2].filter(Boolean).map(typePill).join('')}</span>`).join(' ');
+  const sprites = d.members.map(m => m.sprite_url
+    ? `<img class="sprite" src="${esc(m.sprite_url)}" alt="" title="${esc(speciesName(m))}">` : '').join('');
+  return `<div class="card queue-trainer" data-id="${enc.id}">
+    <div class="row">
+      <div class="grow">
+        <strong>${esc(d.title)} ${esc(d.name)}</strong><br>
+        ${types}<br>
+        ${d.average_level != null ? `<small class="muted">${tr('queue.wild_trainer_avg', { level: d.average_level })}</small>` : ''}
+      </div>
+    </div>
+    <div class="sprite-row" style="margin-top:6px; --n:${d.members.length}">${sprites}</div>
+    <div class="row" style="margin-top:10px">
+      <button class="action trainer-fight fight">${tr('queue.fight')}</button>
+      <button class="ghost action flee">${tr('queue.let_flee')}</button>
+      <span class="log result"></span>
+    </div>
+  </div>`;
+}
+
+// Combat contre un dresseur de rencontre : même écran de choix d'équipe que les dresseurs du catalogue.
+function openWildTrainerBattle(enc) {
+  const d = enc.trainer;
+  openBattleConfirm(order => api(`/api/encounters/${encodeURIComponent(enc.id)}/battle`,
+    { method: 'POST', body: JSON.stringify({ team: order }) }),
+  async () => ({ name: `${d.title} ${d.name}`, team: d.team }), false);
+}
+
 async function renderQueue() {
   const el = $('#tab-queue');
   const list = await api('/api/encounters?status=waiting');
@@ -963,6 +1000,7 @@ async function renderQueue() {
     <div class="log" id="qRulesResult"></div>
   </div>` : '';
   el.innerHTML = toolbar + shown.map(enc => {
+    if (enc.trainer) return wildTrainerCardHtml(enc);
     const sp = enc.species || {};
     const name = speciesName(sp) !== '?' ? speciesName(sp) : ('#' + enc.species_id);
     const types = [sp.type1, sp.type2].filter(Boolean).map(typePill).join('');
@@ -1020,6 +1058,14 @@ async function renderQueue() {
   }
   el.querySelectorAll('.card[data-id]').forEach(card => {
     const id = card.dataset.id;
+    if (card.classList.contains('queue-trainer')) {
+      card.querySelector('.fight').onclick = () => openWildTrainerBattle(shown.find(e => String(e.id) === id));
+      card.querySelector('.flee').onclick = async () => {
+        await api(`/api/encounters/${id}/flee`, { method: 'POST' });
+        render('queue'); refreshStatus();
+      };
+      return;
+    }
     const out = card.querySelector('.result');
     card.querySelector('.fight').onclick = () => openBattle(id);
     card.querySelector('.throw').onclick = async () => {

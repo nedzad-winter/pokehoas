@@ -93,6 +93,7 @@ SETTING_GROUPS: dict[str, tuple[str, ...]] = {
         "shiny_charm_multiplier", "shiny_charm_seen_factor", "shiny_charm_caught_factor",
         "living_dex_shiny_rate", "gen_caught_shiny_factor",
         "hidden_ability_chance", "maxed_ivs_spawn_weight_factor",
+        "trainer_encounter_chance",
     ),
     "rarity": tuple(rarity.setting_key(tier) for tier in rarity.TIERS),
     "auto_battle": ("auto_battle_enabled",),
