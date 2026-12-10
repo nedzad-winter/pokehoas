@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.3-beta
+
+Interface improvements and a fix, all by **@vicdilou** – thank you!
+
+- Settings > General: new option "Keep the header visible when scrolling". The header with your
+  name and money stays at the top, with the tabs right below it; on the battle team screens the
+  title row with its buttons stays visible too. Off by default, saved per device.
+- Box: typing fast in the search field no longer scrambles the letters.
+- Box: the lock mark moved to the top-left corner of the card, so it no longer covers the HP bar.
+
 ## 1.5.2-beta
 
 Interface improvements, all by **@vicdilou** – thank you!
