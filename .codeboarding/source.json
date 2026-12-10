@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "synced_branch": "main",
-  "source_sha": "8ec2ec7dc33c997f4304247ae0d06ad7779785b9",
-  "generated_at": "2026-12-01T07:09:38Z",
-  "engine_version": "0.15.6",
-  "config": "a1462b5280dbe177"
+  "source_sha": "b908fa4c2b06587a51984fd15459574adb314f38",
+  "generated_at": "2026-12-10T14:57:24Z",
+  "engine_version": "0.16.0",
+  "config": "88455e02afe9a1b7"
 }
