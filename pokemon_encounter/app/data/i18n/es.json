@@ -1459,6 +1459,8 @@
   "status.poison": "Envenenamiento",
   "status.sleep": "Sueño",
   "status.toxic": "Envenenamiento grave",
+  "sticky_header.setting": "Mantener visible la cabecera al desplazarse",
+  "sticky_header.setting_hint": "La cabecera roja con tu nombre y tu dinero se queda arriba de la pantalla, y las pestañas se fijan justo debajo. Se guarda solo en este dispositivo.",
   "team.auto_heal": "Curación automática",
   "team.auto_heal_needs": "Usaría: {items}",
   "team.auto_heal_nothing": "Nada que curar con pociones",

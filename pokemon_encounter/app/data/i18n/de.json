@@ -1459,6 +1459,8 @@
   "status.poison": "Vergiftung",
   "status.sleep": "Schlaf",
   "status.toxic": "schwere Vergiftung",
+  "sticky_header.setting": "Kopfzeile beim Scrollen sichtbar lassen",
+  "sticky_header.setting_hint": "Die rote Kopfzeile mit Name und Geld bleibt oben am Bildschirm, die Tabs haften direkt darunter. Wird nur auf diesem Gerät gespeichert.",
   "team.auto_heal": "Auto-Heilen",
   "team.auto_heal_needs": "Würde verbrauchen: {items}",
   "team.auto_heal_nothing": "Mit Tränken gibt es nichts zu heilen",

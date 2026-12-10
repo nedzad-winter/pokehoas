@@ -78,6 +78,20 @@
   .queue-rules-bar button { padding: 4px 12px; font-size: 13px; white-space: nowrap; }
   .queue-rules-bar .log:empty { display: none; }
 
+  /* Optional (Settings > General, stored per device): the header stays at the top while scrolling and the
+     tab bar sticks right below it. --header-h is the header's measured height (see applyStickyHeader). */
+  body.sticky-header header { position: sticky; top: 0; z-index: 31; }
+  body.sticky-header nav { top: var(--header-h, 0px); }
+  /* Same option on the two team screens before a battle (confirmation and picker): their title row (title, Cancel,
+     Fight / Use this team) stays at the top of the full-screen overlay while scrolling the list. In a wide window
+     .battle is a grid, where a sticky row would only stick inside its own row, so these two screens are put back
+     into a single column. */
+  body.sticky-header #battleOverlay .battle > .battle-confirm-head {
+    position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; }
+  @media (min-width: 1200px) {
+    body.sticky-header #battleOverlay .battle:has(> .battle-confirm-head) { display: flex; flex-direction: column; align-items: stretch; }
+  }
+
   /* Menu bar: flat tabs with a solid underline for the active one. */
   nav {
     display: flex; gap: 0 2px; padding: 0 12px; flex-wrap: wrap;
@@ -661,7 +675,27 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 3000);
 }
 
+// "Keep the header visible when scrolling": per-device setting (localStorage). The header sticks to the top and
+// the tab bar sticks right below it, at an offset equal to the header's height, which changes when it wraps
+// on a phone - so it is measured, and re-measured whenever the header is resized.
+const STICKY_HEADER_KEY = 'poke_sticky_header';
+function stickyHeaderOn() {
+  try { return localStorage.getItem(STICKY_HEADER_KEY) === '1'; } catch (e) { return false; }
+}
+function applyStickyHeader() {
+  document.body.classList.toggle('sticky-header', stickyHeaderOn());
+  const header = document.querySelector('header');
+  if (!header) return;
+  const sync = () => document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+  sync();
+  if (!applyStickyHeader.observer && 'ResizeObserver' in window) {
+    applyStickyHeader.observer = new ResizeObserver(sync);
+    applyStickyHeader.observer.observe(header);
+  }
+}
+
 function applyStaticTranslations() {
+  applyStickyHeader();
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = tr(el.dataset.i18nTitle); });
@@ -1504,6 +1538,10 @@ async function renderGeneralSettings(me) {
     <div style="margin-top:14px">${gymDifficultyHtml('gymDifficultyPick', me.gym_difficulty)}</div>
     <div style="margin-top:14px">${animationSpeedHtml('animationSpeedPick', me.animation_speed)}</div>
     <div style="margin-top:14px">
+      <label><input type="checkbox" id="stickyHeaderPick"${stickyHeaderOn() ? ' checked' : ''}> ${tr('sticky_header.setting')}</label>
+      <div class="muted">${tr('sticky_header.setting_hint')}</div>
+    </div>
+    <div style="margin-top:14px">
       <label><input type="checkbox" id="autoHealPick"${me.auto_heal ? ' checked' : ''}> ${tr('autoheal.setting_heal')}</label>
       <div class="muted">${tr('autoheal.setting_heal_hint')}</div>
     </div>
@@ -1554,6 +1592,10 @@ async function renderGeneralSettings(me) {
     try { await api('/api/users/me/auto-heal', { method: 'PUT', body: JSON.stringify(body) }); }
     catch (e) { uiAlert(e.message); }
     renderGeneralSettings();
+  };
+  $('#stickyHeaderPick').onchange = e => {
+    try { localStorage.setItem(STICKY_HEADER_KEY, e.target.checked ? '1' : '0'); } catch (err) { /* storage unavailable */ }
+    applyStickyHeader();
   };
   $('#autoHealPick').onchange = e => saveAutoHeal({ auto_heal: e.target.checked });
   $('#autoBuyPick').onchange = e => saveAutoHeal({ auto_buy_potions: e.target.checked });
