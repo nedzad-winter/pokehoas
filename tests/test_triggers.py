@@ -409,7 +409,15 @@ check("Fire: encounter actually created", after_count == before_count + 1)
 
 # Per-user daily cap is a player protection, not a device property - it still
 # applies even to a forced trigger.
-db.set_setting("max_spawns_per_day", after_count)
+# Le cap est PAR JOUEUR : on le fixe au nombre de rencontres du joueur aujourd'hui,
+# pas au total de la table (les tests de dresseurs y ajoutent des lignes).
+owner = db.query_one("SELECT user_id FROM encounter ORDER BY id DESC LIMIT 1")["user_id"]
+today_start = datetime.now(timezone.utc).astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
+day_count = db.query_one(
+    "SELECT COUNT(*) AS n FROM encounter WHERE created_at >= ? AND (user_id = ? OR user_id IS NULL) "
+    "AND source_kind != 'event'",
+    (today_start.isoformat(), owner))["n"]
+db.set_setting("max_spawns_per_day", max(1, day_count))
 result = config_routes.fire_trigger("light.licht_kuche")
 check("Fire: still respects the daily cap", result == {"ok": False, "created": 0})
 db.set_setting("max_spawns_per_day", 0)

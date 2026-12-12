@@ -36,6 +36,32 @@ def _now() -> str:
     return datetime.now().astimezone().isoformat()
 
 
+def _wild_trainer_view(encounter: dict[str, Any], user_id: str) -> dict[str, Any] | None:
+    """Dresseur de rencontre pour la file : nom, classe, types et sprites de toute l'équipe."""
+    if not encounter.get("trainer_json"):
+        return None
+    from .. import trainers  # local : évite les imports circulaires
+    raw = json.loads(encounter["trainer_json"])
+    lang = db.user_language(user_id)
+    members = []
+    for m in raw["team"]:
+        sp = db.query_one("SELECT * FROM species WHERE id = ?", (m["species_id"],))
+        if sp is not None:
+            members.append({**sp, "level": int(m["level"])})
+    levels = [m["level"] for m in members]
+    trainer = trainer_battle.as_trainer(raw)
+    return {
+        "kind": "wild",
+        "id": raw["id"],
+        "name": trainers.display_name(trainer, lang),
+        "title": trainers.title_for(trainer, lang),
+        "favored_type": raw.get("favored_type"),
+        "average_level": round(sum(levels) / len(levels)) if levels else None,
+        "members": members,
+        "team": members,
+    }
+
+
 def _decorate(
     encounter: dict[str, Any], user_id: str, source_labels: dict[str, str] | None = None
 ) -> dict[str, Any]:
@@ -54,6 +80,7 @@ def _decorate(
         encounter["source_label"] = i18n.t(db.user_language(user_id), "queue.source_event",
                                            gen=event_gen)
     encounter["ivs"] = json.loads(encounter["ivs"])
+    encounter["trainer"] = _wild_trainer_view(encounter, user_id)
     encounter["shiny"] = bool(encounter["shiny"])
     encounter["known_species"] = battle.species_is_known(encounter["species_id"], user_id)
 
@@ -139,6 +166,8 @@ def throw(
     user_id = current_user["id"]
     lang = current_user["language"]
     row = open_for_user(encounter_id, user_id, lang)
+    if encounter_state.is_trainer_row(row):
+        raise HTTPException(status_code=409, detail=i18n.t(lang, "error.wild_trainer_no_capture"))
     battle_session.ensure_free(encounter_id, user_id)
     # Own progress: a ball can be the first action anytime.
     row = encounter_state.for_user(row, user_id)
@@ -307,6 +336,8 @@ def run_auto_battle(
         raise HTTPException(status_code=409, detail=i18n.t(lang, "error.auto_battle_disabled"))
 
     row = open_for_user(encounter_id, user_id, lang)
+    if encounter_state.is_trainer_row(row):
+        raise HTTPException(status_code=409, detail=i18n.t(lang, "error.wild_trainer_no_auto"))
     battle_session.ensure_free(encounter_id, user_id)
     if trainer_battle.ongoing_for_user(user_id) is not None:
         raise HTTPException(status_code=409, detail=i18n.t(lang, "error.finish_gym_battle_first"))

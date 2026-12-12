@@ -480,6 +480,10 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "retention_days": 7,
     "global_cooldown_minutes": 30,
     "max_spawns_per_day": 15,
+    # Chance qu'un tirage de joueur donne un dresseur de rencontre (wild_trainer.py). 0 = désactivé.
+    "trainer_encounter_chance": 0.10,
+    # Un dresseur vaincu n'est pas reproposé pendant ce délai (heures).
+    "trainer_defeat_cooldown_hours": 24,
     # Auto-battle: household master switch for the queue's auto-battle button
     # and the players' auto rules (app/auto_rules.py).
     "auto_battle_enabled": False,
@@ -981,6 +985,26 @@ def _migrate_region_lock(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _migrate_wild_trainers(conn: sqlite3.Connection) -> None:
+    """Dresseurs de rencontre : option par joueur, désactivée par défaut.
+    Additif et idempotent ; les joueurs existants reçoivent 0."""
+    if "wild_trainers" not in _table_columns(conn, "app_user"):
+        conn.execute(
+            "ALTER TABLE app_user ADD COLUMN wild_trainers INTEGER NOT NULL DEFAULT 0"
+        )
+    conn.commit()
+
+
+def user_wild_trainers(user_id: str) -> bool:
+    """Le joueur a-t-il activé les dresseurs de rencontre ? Inconnu = non."""
+    return bool((get_user(user_id) or {}).get("wild_trainers", 0))
+
+
+def set_user_wild_trainers(user_id: str, enabled: bool) -> dict[str, Any]:
+    execute("UPDATE app_user SET wild_trainers = ? WHERE id = ?", (1 if enabled else 0, user_id))
+    return get_user(user_id)
+
+
 BATTLE_STYLES = ("set", "shift")
 DEFAULT_BATTLE_STYLE = "set"
 
@@ -1444,6 +1468,14 @@ def _migrate_real_learnsets(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _migrate_wild_trainer(conn: sqlite3.Connection) -> None:
+    """Dresseur de rencontre fige a la creation de l'encounter (JSON, voir
+    wild_trainer.py). NULL pour toutes les autres rencontres. Additif et
+    idempotent : fonctionne sur une base neuve comme sur une base existante."""
+    if "trainer_json" not in _table_columns(conn, "encounter"):
+        conn.execute("ALTER TABLE encounter ADD COLUMN trainer_json TEXT")
+
+
 def _migrate_species_names(conn: sqlite3.Connection) -> None:
     """Names per language (see seed.names_from_species_doc), idempotent and
     additive. `species.names` (JSON {"fr": "...", "de": "...", ...}): NULL =
@@ -1470,10 +1502,12 @@ def init_db() -> None:
         _migrate_battle_history(conn)
         _migrate_buddy(conn)
         _migrate_region_lock(conn)
+        _migrate_wild_trainers(conn)
         _migrate_auto_heal(conn)
         _migrate_auto_rules(conn)
         _migrate_battle_style(conn)
         _migrate_gym_difficulty(conn)
+        _migrate_wild_trainer(conn)
         _migrate_animation_speed(conn)
         _migrate_species_min_ivs(conn)
         _migrate_breeding(conn)

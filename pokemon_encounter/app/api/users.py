@@ -73,6 +73,7 @@ class StarterChoice(BaseModel):
     # Region lock mode chosen together with the starter ("starting fresh");
     # omitted = keep the user's current mode (default 'region').
     region_lock: str | None = None
+    wild_trainers: bool | None = None
 
 
 class RegionLockChoice(BaseModel):
@@ -146,6 +147,7 @@ def me(
         "created_at": current_user["created_at"],
         "language": current_user["language"],
         "region_lock": db.user_region_lock(current_user["id"]),
+        "wild_trainers": db.user_wild_trainers(current_user["id"]),
         "region_lock_modes": list(db.REGION_LOCK_MODES),
         "battle_style": db.user_battle_style(current_user["id"]),
         "battle_styles": list(db.BATTLE_STYLES),
@@ -376,6 +378,18 @@ def list_starters() -> dict[str, Any]:
     }
 
 
+class WildTrainersChoice(BaseModel):
+    wild_trainers: bool
+
+
+@router.put("/users/me/wild-trainers")
+def set_wild_trainers(
+    payload: WildTrainersChoice, current_user: dict = Depends(get_current_user)
+) -> dict[str, Any]:
+    user = db.set_user_wild_trainers(current_user["id"], payload.wild_trainers)
+    return {"wild_trainers": bool(user["wild_trainers"])}
+
+
 @router.post("/users/me/starter")
 def choose_starter(
     payload: StarterChoice, current_user: dict = Depends(get_current_user)
@@ -397,6 +411,8 @@ def choose_starter(
     user_id = current_user["id"]
     if payload.region_lock is not None:
         db.set_user_region_lock(user_id, payload.region_lock)
+    if payload.wild_trainers is not None:
+        db.set_user_wild_trainers(user_id, payload.wild_trainers)
     now = datetime.now().astimezone().isoformat()
     level = int(db.get_setting("starter_level", 5))
     ivs = spawn.roll_ivs(species["id"])

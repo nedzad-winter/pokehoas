@@ -68,6 +68,8 @@ def region_name(region_key: str, lang: str = "en") -> str:
 
 
 def title_for(trainer: dict[str, Any], lang: str = "en") -> str:
+    if trainer.get("title_key"):  # dresseur de rencontre : classe tirée dans la pool
+        return i18n.t(lang, trainer["title_key"])
     key = KIND_TITLE_KEYS[trainer.get("title") or trainer["kind"]][1 if trainer.get("f") else 0]
     return i18n.t(lang, key)
 

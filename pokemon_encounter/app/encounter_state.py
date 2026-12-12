@@ -63,6 +63,11 @@ def for_user(encounter: dict[str, Any], user_id: str) -> dict[str, Any]:
     return row
 
 
+def is_trainer_row(encounter: dict[str, Any]) -> bool:
+    """Dresseur de rencontre (wild_trainer.py) : pas de capture, pas de combat sauvage."""
+    return encounter.get("source_kind") == "trainer"
+
+
 def is_done(encounter_id: int, user_id: str) -> bool:
     """Hat dieser Nutzer seinen Versuch schon hinter sich?"""
     own = progress(encounter_id, user_id)

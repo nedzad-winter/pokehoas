@@ -1,0 +1,47 @@
+{
+  "_comment": "Prénoms (female / male) et classes des dresseurs de rencontre. Le genre choisit la forme du titre.",
+  "female": [
+    "Ambre",
+    "Léa",
+    "Nina",
+    "Chloé",
+    "Inès",
+    "Emma",
+    "Zoé",
+    "Margaux",
+    "Lina",
+    "Juliette",
+    "Maëlle",
+    "Océane",
+    "Salomé",
+    "Clara",
+    "Camille"
+  ],
+  "male": [
+    "Jules",
+    "Mathis",
+    "Théo",
+    "Hugo",
+    "Lucas",
+    "Noé",
+    "Adrien",
+    "Yanis",
+    "Rémi",
+    "Oscar",
+    "Tom",
+    "Enzo",
+    "Baptiste",
+    "Mehdi",
+    "Sami"
+  ],
+  "classes": [
+    "trainer.class.fisherman",
+    "trainer.class.camper",
+    "trainer.class.hiker",
+    "trainer.class.lass",
+    "trainer.class.youngster",
+    "trainer.class.bug_catcher",
+    "trainer.class.swimmer",
+    "trainer.class.picnicker"
+  ]
+}

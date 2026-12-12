@@ -1,0 +1,101 @@
+{
+  "_comment": "Récompenses des dresseurs de rencontre : une entrée tirée par victoire. quantity = [min, max]. Poids à ajuster.",
+  "rewards": [
+    {
+      "key": "poke_ball",
+      "weight": 20,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "great_ball",
+      "weight": 8,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "potion",
+      "weight": 20,
+      "quantity": [
+        1,
+        3
+      ]
+    },
+    {
+      "key": "super_potion",
+      "weight": 12,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "hyper_potion",
+      "weight": 5,
+      "quantity": [
+        1,
+        1
+      ]
+    },
+    {
+      "key": "revive",
+      "weight": 6,
+      "quantity": [
+        1,
+        1
+      ]
+    },
+    {
+      "key": "antidote",
+      "weight": 10,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "paralyze_heal",
+      "weight": 6,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "awakening",
+      "weight": 6,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "burn_heal",
+      "weight": 6,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "ice_heal",
+      "weight": 4,
+      "quantity": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "full_heal",
+      "weight": 6,
+      "quantity": [
+        1,
+        2
+      ]
+    }
+  ]
+}
