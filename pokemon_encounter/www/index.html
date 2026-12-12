@@ -1551,9 +1551,11 @@ async function renderGeneralSettings(me) {
     <div style="margin-top:14px">${animationSpeedHtml('animationSpeedPick', me.animation_speed)}</div>
     <div style="margin-top:14px">
       <label><input type="checkbox" id="autoHealPick"${me.auto_heal ? ' checked' : ''}> ${tr('autoheal.setting_heal')}</label>
-      <label><input type="checkbox" id="wildTrainersPick"${me.wild_trainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
-      <div class="muted">${tr('wild_trainers.setting_hint')}</div>
       <div class="muted">${tr('autoheal.setting_heal_hint')}</div>
+      <div style="margin-top:14px">
+        <label><input type="checkbox" id="wildTrainersPick"${me.wild_trainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
+        <div class="muted">${tr('wild_trainers.setting_hint')}</div>
+      </div>
     </div>
     <div style="margin-top:10px">
       <label><input type="checkbox" id="autoBuyPick"${me.auto_buy_potions ? ' checked' : ''}${me.auto_heal ? '' : ' disabled'}> ${tr('autoheal.setting_buy')}</label>
