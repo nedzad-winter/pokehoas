@@ -6915,7 +6915,7 @@ async function showStarterGate() {
       <h2 style="margin-top:0">${tr('starter.title')}</h2>
       <div class="muted">${tr('starter.subtitle')}</div>
     </div>
-    <div class="card">${regionLockHtml('starterRegionLock', starterRegionLock)}<label style="display:block;margin-top:10px"><input type="checkbox" id="starterWildTrainers"${starterWildTrainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label><div class="muted">${tr('wild_trainers.setting_hint')}</div></div>
+    <div class="card">${regionLockHtml('starterRegionLock', starterRegionLock)}</div>
     ${data.generations.filter(g => g.starters.length).map(g => `
       <div class="card">
         <div class="muted">${tr('pokedex.generation_label', { gen: g.generation })}</div>
@@ -6933,14 +6933,13 @@ async function showStarterGate() {
   `;
 
   wireRegionLockSelect('starterRegionLock', async mode => { starterRegionLock = mode; });
-  gate.querySelector('#starterWildTrainers').onchange = e => { starterWildTrainers = e.target.checked; };
   gate.querySelectorAll('.starterPick').forEach(btn => {
     btn.onclick = async () => {
       gate.querySelectorAll('.starterPick').forEach(b => b.disabled = true);
       try {
         await api('/api/users/me/starter', {
           method: 'POST',
-          body: JSON.stringify({ species_id: Number(btn.dataset.id), region_lock: starterRegionLock, wild_trainers: starterWildTrainers })
+          body: JSON.stringify({ species_id: Number(btn.dataset.id), region_lock: starterRegionLock })
         });
         startApp();
       } catch (e) {
@@ -7068,11 +7067,16 @@ function showTutorialCatching() {
   wireTutorialNav(showTutorialHealing);
 }
 
-function showTutorialHealing() {
+async function showTutorialHealing() {
+  const me_wild_trainers = (await api('/api/users/me')).wild_trainers;
   $('#starterGate').innerHTML = `
     <div class="card">
       <h2 style="margin-top:0">${tr('tutorial.healing_title')}</h2>
       <p>${tr('tutorial.healing_text')}</p>
+      <div class="card" style="margin-top:12px">
+        <label><input type="checkbox" id="tutorialWildTrainers"${me_wild_trainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
+        <div class="muted">${tr('wild_trainers.setting_hint')}</div>
+      </div>
       ${tutorialNavHtml(true)}
     </div>`;
   wireTutorialNav(showTutorialQueue);
