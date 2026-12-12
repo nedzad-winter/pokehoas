@@ -108,6 +108,71 @@ check("Fuite : issue 'fled' enregistrée", outcome is not None and outcome["outc
       outcome)
 expect_http("Rencontre finie : plus de combat", 409, battle_session.start, row["id"], "eva")
 
+# --- Victoire : combat gagné par des attaques, récompense et cooldown ---
+db.upsert_user("gina", "Gina")
+db.set_user_wild_trainers("gina", True)
+for slot in range(1, 7):
+    sp = db.query_one("SELECT * FROM species WHERE id = ?", (PIKA["id"],))
+    db.execute(
+        "INSERT INTO owned_pokemon (user_id, species_id, level, exp, shiny, ivs, nature, "
+        "current_hp, party_slot, caught_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+        ("gina", sp["id"], 100, battle.exp_for_level(100, sp["growth_rate"]), 0,
+         json.dumps({k: 31 for k in spawn.STAT_KEYS}), "hardy", None, slot, NOW.isoformat()))
+spawn.process_events([{"entity_id": TRIGGER["entity_id"], "state": "on"}], [dict(TRIGGER)],
+                     now=NOW, force=True)
+grow = db.query_one("SELECT * FROM encounter WHERE user_id = ? AND trainer_json IS NOT NULL ORDER BY id DESC",
+                    ("gina",))
+gid = battle_session.start(grow["id"], "gina")["id"]
+
+def next_alive(view):
+    """owned_id du premier membre vivant, qui n'est pas le Pokémon actif."""
+    for m in view["team"]:
+        if not m.get("fainted") and not m.get("active"):
+            return m["owned_id"]
+    return None
+
+def best_move(view):
+    """Attaque utilisable de plus forte puissance du Pokémon actif."""
+    active = next(m for m in view["team"] if m.get("active"))
+    usable = [m for m in active["moves"] if m.get("usable") and (m.get("power") or 0) > 0]
+    pool = usable or [m for m in active["moves"] if m.get("usable")]
+    return max(pool, key=lambda m: m.get("power") or 0)["key"] if pool else None
+
+turns = 0
+cur = trainer_battle.get_view(gid, "gina")
+while not cur["over"] and turns < 400:
+    if cur.get("needs_switch"):
+        target = next_alive(cur)
+        if target is None:
+            break
+        trainer_battle.act(gid, "gina", {"action": "switch", "target": target})
+    else:
+        move = best_move(cur)
+        if move is None:
+            break
+        trainer_battle.act(gid, "gina", {"action": "move", "move": move})
+    cur = trainer_battle.get_view(gid, "gina")
+    turns += 1
+final = cur
+check("Victoire : combat terminé", final["over"] is True, f"{turns} tours")
+check("Victoire : issue 'won'", final.get("outcome") == "won", final.get("outcome"))
+ou = db.query_one("SELECT outcome FROM encounter_user WHERE encounter_id = ? AND user_id = ?",
+                  (grow["id"], "gina"))
+check("Victoire : rencontre 'defeated' pour le joueur", ou is not None and ou["outcome"] == "defeated", ou)
+log_text = " ".join(final.get("log", []))
+check("Victoire : battlelog mentionne la récompense", "Récompense" in log_text or "Reward" in log_text,
+      log_text[-160:])
+reward = json.loads(grow["trainer_json"])["reward"]
+inv = {r["item_key"]: r["quantity"] for r in db.query("SELECT item_key, quantity FROM inventory WHERE user_id = ?",
+                                                    ("gina",))}
+check("Victoire : objets crédités à l'inventaire",
+      all(inv.get(it["key"], 0) >= it["quantity"] for it in reward), inv)
+
+used = spawn._trainer_identities_today("gina", NOW)
+won = json.loads(grow["trainer_json"])
+check("Cooldown : le dresseur vaincu est exclu pour Gina",
+      (won["name"], won["class_key"]) in used, (won["name"], won["class_key"]))
+
 print()
 if failures:
     print(f"{len(failures)} échec(s) : {', '.join(failures)}")

@@ -539,12 +539,17 @@ def _daily_cap_reached(user_id: str, now: datetime) -> bool:
 
 
 def _trainer_identities_today(user_id: str, now: datetime) -> list[tuple[str, str]]:
-    """(prénom, classe) des dresseurs de rencontre déjà générés pour ce joueur aujourd'hui."""
+    """(prénom, classe) à ne pas reproposer à ce joueur : tous les dresseurs de rencontre
+    générés aujourd'hui, plus les dresseurs VAINCUS dans la fenêtre de cooldown."""
     day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    hours = float(db.get_setting("trainer_defeat_cooldown_hours", 24) or 0)
+    since = (now - timedelta(hours=hours)).isoformat() if hours > 0 else None
     rows = db.query(
-        "SELECT trainer_json FROM encounter WHERE created_at >= ? AND user_id = ? "
-        "AND trainer_json IS NOT NULL",
-        (day_start.isoformat(), user_id),
+        "SELECT e.trainer_json, e.created_at, eu.outcome FROM encounter e "
+        "LEFT JOIN encounter_user eu ON eu.encounter_id = e.id AND eu.user_id = ? "
+        "WHERE e.trainer_json IS NOT NULL AND (e.user_id = ? OR e.user_id IS NULL) "
+        "AND (e.created_at >= ? OR (eu.outcome = 'defeated' AND ? IS NOT NULL AND e.created_at >= ?))",
+        (user_id, user_id, day_start.isoformat(), since, since or day_start.isoformat()),
     )
     identities = []
     for row in rows:
