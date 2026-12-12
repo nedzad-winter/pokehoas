@@ -1688,6 +1688,7 @@
   "tutorial.starter_note": "지금 하나를 골라 팀에 넣으세요. 걱정하지 마세요 – 나머지가 사라지는 것이 아니라, 플레이하면서 나중에 잡을 수 있습니다.",
   "tutorial.summary_text": "집의 스마트 홈이 야생 포켓몬을 내 대기열에 출현시킵니다. 그것을 잡고, 팀을 만들고, 배틀합니다. 이 짧은 안내는 몇 단계로 기본을 다룹니다.",
   "tutorial.summary_title": "환영합니다, 트레이너!",
+  "tutorial.wild_trainers_text": "일부 만남은 포획할 수 없는 트레이너 배틀이 됩니다. 상대 포켓몬의 레벨은 내 팀과 비슷하며, 이기면 아이템을 얻습니다. 각 트레이너는 한두 가지 타입의 포켓몬 몇 마리를 데리고 있으며, 카드에 표시됩니다.",
   "type_matchup.immune_to": "면역",
   "type_matchup.neutral": "눈에 띄는 약점이나 저항이 없습니다.",
   "type_matchup.resists": "저항",

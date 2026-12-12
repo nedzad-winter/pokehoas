@@ -7067,20 +7067,34 @@ function showTutorialCatching() {
   wireTutorialNav(showTutorialHealing);
 }
 
-async function showTutorialHealing() {
-  const me_wild_trainers = (await api('/api/users/me')).wild_trainers;
+function showTutorialHealing() {
   $('#starterGate').innerHTML = `
     <div class="card">
       <h2 style="margin-top:0">${tr('tutorial.healing_title')}</h2>
       <p>${tr('tutorial.healing_text')}</p>
-      <div class="card" style="margin-top:12px">
-        <label><input type="checkbox" id="tutorialWildTrainers"${me_wild_trainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
-        <div class="muted">${tr('wild_trainers.setting_hint')}</div>
-      </div>
       ${tutorialNavHtml(true)}
     </div>`;
+  wireTutorialNav(showTutorialWildTrainers);
+}
+
+// Page dédiée : la case « Rencontrer des dresseurs », avec sa description.
+function showTutorialWildTrainers() {
+  $('#starterGate').innerHTML = `
+    <div class="card">
+      <h2 style="margin-top:0">${tr('wild_trainers.setting')}</h2>
+      <p>${tr('tutorial.wild_trainers_text')}</p>
+      <label style="display:block;margin-top:12px"><input type="checkbox" id="tutorialWildTrainers"${tutorialWildTrainersOn ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
+      ${tutorialNavHtml(true)}
+    </div>`;
+  $('#tutorialWildTrainers').onchange = e => {
+    tutorialWildTrainersOn = e.target.checked;
+    api('/api/users/me/wild-trainers', { method: 'PUT', body: JSON.stringify({ wild_trainers: e.target.checked }) })
+      .catch(err => uiAlert(err.message));
+  };
   wireTutorialNav(showTutorialQueue);
 }
+
+let tutorialWildTrainersOn = false;
 
 function showTutorialQueue() {
   $('#starterGate').innerHTML = `
