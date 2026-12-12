@@ -975,6 +975,7 @@
   "evolution.time_of_day": "Tageszeit",
   "evolution.trade": "Tausch",
   "evolution.trade_for": "Tausch gegen",
+  "evolution.use_move": "Attacke einsetzen",
   "evs.bag.none_can_use": "Keines deiner Pokémon würde davon gerade profitieren.",
   "evs.bar_title": "{stat}: {ev} EVs – auf Level 100 +{points} wert",
   "evs.error.in_battle": "Ein Kampf läuft – EVs trainierst du danach.",

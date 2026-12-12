@@ -975,6 +975,7 @@
   "evolution.time_of_day": "時間帯",
   "evolution.trade": "交換",
   "evolution.trade_for": "交換相手",
+  "evolution.use_move": "わざを使う",
   "evs.bag.none_can_use": "今はこれで恩恵を受けるポケモンはいません。",
   "evs.bar_title": "{stat}：努力値 {ev} － Lv. 100で+{points}の価値",
   "evs.error.in_battle": "バトル中です － バトルの後に努力値を育ててください。",

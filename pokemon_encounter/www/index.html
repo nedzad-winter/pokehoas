@@ -305,7 +305,9 @@
   /* A branch of the line stays together where it fits; otherwise it wraps too. */
   .evo-step { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; max-width: 100%; }
   .evo-mon { min-width: 110px; text-align: center; }
-  .evo-mon img { width: 86px; height: 86px; image-rendering: pixelated; }
+  .evo-mon img { display: block; margin: 0 auto; width: 86px; height: 86px; image-rendering: pixelated; }
+  .evo-name { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin-top: 4px; }
+  .evo-name .dex-owned-badge { position: relative; top: auto; right: auto; flex: none; }
   .evo-arrow { min-width: 100px; max-width: 150px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
   @media (max-width: 600px) {
     .detail-grid { grid-template-columns: 1fr; }
@@ -5547,7 +5549,7 @@ async function renderAbilityDex(el) {
 const evolutionRequirement = (transition, species = []) => {
   const parts = [];
   if (transition.min_level) parts.push(tr('common.level_short', { level: transition.min_level }));
-  if (transition.item) parts.push(transition.item.replaceAll('_', ' '));
+  if (transition.item) parts.push((NAME_TABLES.items || {})[transition.item] || transition.item.replaceAll('_', ' '));
   const labels = {
     gender: tr('admin.gender'), time_of_day: tr('evolution.time_of_day'),
     held_item: tr('evolution.holds'), trade_species: tr('evolution.trade_for'),
@@ -5566,7 +5568,8 @@ const evolutionRequirement = (transition, species = []) => {
   });
   if (!parts.length) parts.push(
     transition.trigger === 'trade' ? tr('evolution.trade')
-      : transition.trigger === 'level-up' ? tr('evolution.level_up') : transition.trigger);
+      : transition.trigger === 'level-up' ? tr('evolution.level_up')
+      : transition.trigger === 'use-move' ? tr('evolution.use_move') : transition.trigger);
   return parts.join(' · ');
 };
 
@@ -5574,7 +5577,7 @@ function evoLineHtml(line) {
   const byId = Object.fromEntries((line.species || []).map(item => [item.id, item]));
   const transitions = line.transitions || [];
   if (!transitions.length) return `<span class="muted">${tr('evolution.none_known')}</span>`;
-  const monBox = mon => `<div class="evo-mon">${mon.sprite_url ? `<img src="${esc(mon.sprite_url)}" alt="">` : ''}<strong>${esc(speciesName(mon))}</strong></div>`;
+  const monBox = mon => `<div class="evo-mon">${mon.sprite_url ? `<img src="${esc(mon.sprite_url)}" alt="">` : ''}<div class="evo-name"><strong>${esc(speciesName(mon))}</strong>${mon.owned_now ? `<span class="dex-owned-badge" title="${esc(tr('pokedex.owned_now'))}"></span>` : ''}</div></div>`;
   let html = '';
   let lastToId = null;
   transitions.forEach(edge => {

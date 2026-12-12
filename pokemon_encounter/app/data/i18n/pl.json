@@ -975,6 +975,7 @@
   "evolution.time_of_day": "Pora dnia",
   "evolution.trade": "Wymiana",
   "evolution.trade_for": "Wymiana za",
+  "evolution.use_move": "Użycie ruchu",
   "evs.bag.none_can_use": "Żaden z Twoich Pokémonów nie skorzysta z tego w tej chwili.",
   "evs.bar_title": "{stat}: {ev} EV – warte +{points} na poziomie 100",
   "evs.error.in_battle": "Trwa walka – trenuj EV po niej.",

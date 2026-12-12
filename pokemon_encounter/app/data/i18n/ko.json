@@ -975,6 +975,7 @@
   "evolution.time_of_day": "시간대",
   "evolution.trade": "교환",
   "evolution.trade_for": "교환 상대",
+  "evolution.use_move": "기술 사용",
   "evs.bag.none_can_use": "지금은 이것으로 이득을 얻을 포켓몬이 없습니다.",
   "evs.bar_title": "{stat}: 노력치 {ev} – 레벨 100에서 +{points}의 가치",
   "evs.error.in_battle": "배틀이 진행 중입니다 – 배틀 후에 노력치를 키우세요.",

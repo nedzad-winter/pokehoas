@@ -975,6 +975,7 @@
   "evolution.time_of_day": "Momento del día",
   "evolution.trade": "Intercambio",
   "evolution.trade_for": "Intercambiar por",
+  "evolution.use_move": "Usar un movimiento",
   "evs.bag.none_can_use": "Ahora mismo, ninguno de tus Pokémon se beneficiaría de esto.",
   "evs.bar_title": "{stat}: {ev} EV – vale +{points} al nivel 100",
   "evs.error.in_battle": "Hay un combate en curso: entrena los EV después.",
