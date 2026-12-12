@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Resiste a",
   "type_matchup.title": "Ventajas de tipo",
   "type_matchup.weak_to": "Débil contra",
+  "wild_trainers.setting": "Encontrar entrenadores",
+  "wild_trainers.setting_hint": "Algunos encuentros serán combates de entrenador (no capturables). Desactivado por defecto.",
   "zones.assign": "Asignar",
   "zones.assigned": "asignado",
   "zones.biome_hint": "Los biomas solo se aplican a los disparadores de geolocalización (zone.*, person.*, device_tracker.*). Los disparadores internos de casa siempre usan el grupo completo.",

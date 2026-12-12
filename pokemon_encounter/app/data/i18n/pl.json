@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Odporny na",
   "type_matchup.title": "Zestawienie typów",
   "type_matchup.weak_to": "Słaby na",
+  "wild_trainers.setting": "Spotykaj trenerów",
+  "wild_trainers.setting_hint": "Niektóre spotkania będą walkami z trenerem (nie do złapania). Domyślnie wyłączone.",
   "zones.assign": "Przypisz",
   "zones.assigned": "przypisano",
   "zones.biome_hint": "Biomy dotyczą tylko wyzwalaczy geolokalizacyjnych (zone.*, person.*, device_tracker.*). Wyzwalacze wewnątrz domu zawsze losują z pełnej puli.",

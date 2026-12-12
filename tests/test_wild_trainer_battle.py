@@ -64,6 +64,7 @@ db.get_setting = _fake_get_setting
 IVS = {k: 15 for k in spawn.STAT_KEYS}
 NOW = datetime.now().astimezone()
 db.upsert_user("eva", "Eva")
+db.set_user_wild_trainers("eva", True)
 PIKA = db.query_one("SELECT * FROM species WHERE name = ?", ("pikachu",))
 db.execute(
     "INSERT INTO owned_pokemon (user_id, species_id, level, exp, shiny, ivs, nature, "

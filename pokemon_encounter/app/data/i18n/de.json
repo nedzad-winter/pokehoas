@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Resistent gegen",
   "type_matchup.title": "Typ-Vergleich",
   "type_matchup.weak_to": "Schwach gegen",
+  "wild_trainers.setting": "Trainern begegnen",
+  "wild_trainers.setting_hint": "Manche Begegnungen werden Trainerkämpfe (nicht fangbar). Standardmäßig aus.",
   "zones.assign": "Zuordnen",
   "zones.assigned": "zugeordnet",
   "zones.biome_hint": "Biome greifen nur bei Geolocation-Triggern (zone.*, person.*, device_tracker.*). Home-interne Trigger ziehen immer aus dem vollen Pool.",

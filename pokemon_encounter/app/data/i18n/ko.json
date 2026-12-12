@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "저항",
   "type_matchup.title": "타입 상성",
   "type_matchup.weak_to": "약점",
+  "wild_trainers.setting": "트레이너 만나기",
+  "wild_trainers.setting_hint": "일부 만남이 트레이너 배틀이 됩니다(포획 불가). 기본값은 끔.",
   "zones.assign": "지정",
   "zones.assigned": "지정됨",
   "zones.biome_hint": "바이옴은 위치 기반 트리거(zone.*, person.*, device_tracker.*)에만 적용됩니다. 집 내부 트리거는 항상 전체 풀에서 추첨합니다.",

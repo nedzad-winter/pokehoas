@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Resiste a",
   "type_matchup.title": "Vantaggi di tipo",
   "type_matchup.weak_to": "Debole contro",
+  "wild_trainers.setting": "Incontra allenatori",
+  "wild_trainers.setting_hint": "Alcuni incontri diventano battaglie con allenatore (non catturabili). Disattivato di default.",
   "zones.assign": "Assegna",
   "zones.assigned": "assegnato",
   "zones.biome_hint": "I biomi si applicano solo ai trigger di geolocalizzazione (zone.*, person.*, device_tracker.*). I trigger interni alla casa usano sempre l'intero pool.",

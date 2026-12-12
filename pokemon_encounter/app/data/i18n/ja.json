@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "耐性",
   "type_matchup.title": "タイプ相性",
   "type_matchup.weak_to": "弱点",
+  "wild_trainers.setting": "トレーナーに出会う",
+  "wild_trainers.setting_hint": "一部の出会いはトレーナーバトルになります（捕獲不可）。初期設定はオフ。",
   "zones.assign": "割り当てる",
   "zones.assigned": "割り当て済み",
   "zones.biome_hint": "バイオームは、位置情報トリガー（zone.*、person.*、device_tracker.*）にのみ適用されます。家の中のトリガーは常に全体のプールから抽選されます。",

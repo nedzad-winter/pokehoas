@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Resists",
   "type_matchup.title": "Type matchups",
   "type_matchup.weak_to": "Weak to",
+  "wild_trainers.setting": "Meet trainers",
+  "wild_trainers.setting_hint": "Some encounters become trainer battles (not catchable). Off by default.",
   "zones.assign": "Assign",
   "zones.assigned": "assigned",
   "zones.biome_hint": "Biomes only apply to geolocation triggers (zone.*, person.*, device_tracker.*). Home-internal triggers always draw from the full pool.",

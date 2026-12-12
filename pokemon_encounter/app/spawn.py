@@ -559,6 +559,8 @@ def _spawn_trainer(user_id: str, trigger: dict[str, Any], type_weights: dict[str
     Renvoie l'id de l'encounter créé, ou None (tirage perdu, pas d'équipe, pas d'espèce)."""
     from . import wild_trainer  # local : évite un import circulaire au chargement
 
+    if not db.user_wild_trainers(user_id):  # option du joueur, désactivée par défaut
+        return None
     chance = float(db.get_setting("trainer_encounter_chance", 0.0) or 0.0)
     if chance <= 0 or random.random() >= chance:
         return None

@@ -1693,6 +1693,8 @@
   "type_matchup.resists": "Résiste à",
   "type_matchup.title": "Avantages de type",
   "type_matchup.weak_to": "Faible contre",
+  "wild_trainers.setting": "Rencontrer des dresseurs",
+  "wild_trainers.setting_hint": "Certaines rencontres deviennent des combats de dresseur (non capturables). Désactivé par défaut.",
   "zones.assign": "Attribuer",
   "zones.assigned": "attribué",
   "zones.biome_hint": "Les biomes ne s'appliquent qu'aux déclencheurs de géolocalisation (zone.*, person.*, device_tracker.*). Les déclencheurs internes au foyer utilisent toujours la réserve complète.",

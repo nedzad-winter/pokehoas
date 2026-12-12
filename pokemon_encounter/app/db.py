@@ -983,6 +983,26 @@ def _migrate_region_lock(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _migrate_wild_trainers(conn: sqlite3.Connection) -> None:
+    """Dresseurs de rencontre : option par joueur, désactivée par défaut.
+    Additif et idempotent ; les joueurs existants reçoivent 0."""
+    if "wild_trainers" not in _table_columns(conn, "app_user"):
+        conn.execute(
+            "ALTER TABLE app_user ADD COLUMN wild_trainers INTEGER NOT NULL DEFAULT 0"
+        )
+    conn.commit()
+
+
+def user_wild_trainers(user_id: str) -> bool:
+    """Le joueur a-t-il activé les dresseurs de rencontre ? Inconnu = non."""
+    return bool((get_user(user_id) or {}).get("wild_trainers", 0))
+
+
+def set_user_wild_trainers(user_id: str, enabled: bool) -> dict[str, Any]:
+    execute("UPDATE app_user SET wild_trainers = ? WHERE id = ?", (1 if enabled else 0, user_id))
+    return get_user(user_id)
+
+
 BATTLE_STYLES = ("set", "shift")
 DEFAULT_BATTLE_STYLE = "set"
 
@@ -1480,6 +1500,7 @@ def init_db() -> None:
         _migrate_battle_history(conn)
         _migrate_buddy(conn)
         _migrate_region_lock(conn)
+        _migrate_wild_trainers(conn)
         _migrate_auto_heal(conn)
         _migrate_auto_rules(conn)
         _migrate_battle_style(conn)

@@ -1551,6 +1551,8 @@ async function renderGeneralSettings(me) {
     <div style="margin-top:14px">${animationSpeedHtml('animationSpeedPick', me.animation_speed)}</div>
     <div style="margin-top:14px">
       <label><input type="checkbox" id="autoHealPick"${me.auto_heal ? ' checked' : ''}> ${tr('autoheal.setting_heal')}</label>
+      <label><input type="checkbox" id="wildTrainersPick"${me.wild_trainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label>
+      <div class="muted">${tr('wild_trainers.setting_hint')}</div>
       <div class="muted">${tr('autoheal.setting_heal_hint')}</div>
     </div>
     <div style="margin-top:10px">
@@ -1602,6 +1604,7 @@ async function renderGeneralSettings(me) {
     renderGeneralSettings();
   };
   $('#autoHealPick').onchange = e => saveAutoHeal({ auto_heal: e.target.checked });
+  $('#wildTrainersPick').onchange = async e => { try { await api('/api/users/me/wild-trainers', { method: 'PUT', body: JSON.stringify({ wild_trainers: e.target.checked }) }); } catch (err) { uiAlert(err.message); renderGeneralSettings(); } };
   $('#autoBuyPick').onchange = e => saveAutoHeal({ auto_buy_potions: e.target.checked });
   $('#showTeamIvsPick').onchange = async e => {
     try { await api('/api/users/me/show-team-ivs', { method: 'PUT', body: JSON.stringify({ show_team_ivs: e.target.checked }) }); }
@@ -6885,6 +6888,7 @@ function startApp() {
 
 // Frisch erkannter HA-Nutzer (siehe app/auth.py) hat noch kein Team -
 // erst den Starter waehlen, generationsuebergreifend, bevor es losgeht.
+let starterWildTrainers = false;
 let starterRegionLock = null;   // survives the gate's periodic re-render while seeding
 async function showStarterGate() {
   const gate = $('#starterGate');
@@ -6909,7 +6913,7 @@ async function showStarterGate() {
       <h2 style="margin-top:0">${tr('starter.title')}</h2>
       <div class="muted">${tr('starter.subtitle')}</div>
     </div>
-    <div class="card">${regionLockHtml('starterRegionLock', starterRegionLock)}</div>
+    <div class="card">${regionLockHtml('starterRegionLock', starterRegionLock)}<label style="display:block;margin-top:10px"><input type="checkbox" id="starterWildTrainers"${starterWildTrainers ? ' checked' : ''}> ${tr('wild_trainers.setting')}</label><div class="muted">${tr('wild_trainers.setting_hint')}</div></div>
     ${data.generations.filter(g => g.starters.length).map(g => `
       <div class="card">
         <div class="muted">${tr('pokedex.generation_label', { gen: g.generation })}</div>
@@ -6927,13 +6931,14 @@ async function showStarterGate() {
   `;
 
   wireRegionLockSelect('starterRegionLock', async mode => { starterRegionLock = mode; });
+  gate.querySelector('#starterWildTrainers').onchange = e => { starterWildTrainers = e.target.checked; };
   gate.querySelectorAll('.starterPick').forEach(btn => {
     btn.onclick = async () => {
       gate.querySelectorAll('.starterPick').forEach(b => b.disabled = true);
       try {
         await api('/api/users/me/starter', {
           method: 'POST',
-          body: JSON.stringify({ species_id: Number(btn.dataset.id), region_lock: starterRegionLock })
+          body: JSON.stringify({ species_id: Number(btn.dataset.id), region_lock: starterRegionLock, wild_trainers: starterWildTrainers })
         });
         startApp();
       } catch (e) {

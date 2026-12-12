@@ -75,6 +75,10 @@ def make_owned(user_id: str, sp: dict, level: int, slot: int | None = 1) -> int:
 carla = db.upsert_user("carla", "Carla")
 dan = db.upsert_user("dan", "Dan")
 erin = db.upsert_user("erin", "Erin")
+db.set_user_wild_trainers("carla", True)
+db.set_user_wild_trainers("dan", True)
+db.upsert_user("fred", "Fred")
+make_owned("fred", PIKA, 30, slot=1)
 make_owned("carla", PIKA, 30, slot=1)
 make_owned("dan", PIKA, 30, slot=1)
 make_owned("dan", KARP, 34, slot=2)
@@ -110,6 +114,8 @@ check("Chance 1 : Carla a un dresseur par ronde", len(trainer_rows("carla")) == 
 check("Chance 1 : Dan a un dresseur par ronde", len(trainer_rows("dan")) == 2,
       len(trainer_rows("dan")))
 check("Sans équipe : aucun dresseur pour Erin", len(trainer_rows("erin")) == 0)
+check("Option désactivée : aucun dresseur pour Fred",
+      len(trainer_rows("fred")) == 0 and not db.user_wild_trainers("fred"))
 
 for row in trainer_rows("dan"):
     trainer = json.loads(row["trainer_json"])
