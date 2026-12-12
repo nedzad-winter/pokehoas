@@ -1,15 +1,18 @@
 """Living-Pokedex protection (opt-in, see `app_user.living_dex_hold`).
 
-With the option on, a Pokemon that is the ONLY one of its species in the player's team and box is "protected": it can't be
-released, and evolving it into a species the player already owns needs a confirmation (that evolution would add nothing
-to the living Pokedex but would remove the species it comes from). The protection is computed on the fly - the only thing
-stored is the per-Pokemon exception `owned_pokemon.living_dex_hold_off`, set from the Pokemon's page - and it is separate
-from the lock (`owned_pokemon.locked`, `auto_lock_living_dex`), which keeps working as before.
+With the option on, the player's best Pokemon of each species (team and box) is "protected": the one with the highest IV
+total, then the highest level, then the oldest. A protected Pokemon can't be released, and evolving it into a species the
+player already owns needs a confirmation (it would give up the Pokemon kept for the living Pokedex without adding anything
+to it). The other copies of the species are free to be released or evolved. The protection is computed on the fly - the
+only thing stored is the per-Pokemon exception `owned_pokemon.living_dex_hold_off` (set from the Pokemon's page), which
+hands the protection over to the next best copy - and it is separate from the lock (`owned_pokemon.locked`,
+`auto_lock_living_dex`), which keeps working as before.
 Eggs are not counted: they are not Pokemon yet.
 """
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
 from . import db, i18n
@@ -26,18 +29,38 @@ def owned_counts(user_id: str) -> dict[int, int]:
     return {int(row["species_id"]): int(row["n"]) for row in rows}
 
 
+def _iv_total(raw: Any) -> int:
+    try:
+        ivs = json.loads(raw) if isinstance(raw, str) else (raw or {})
+    except ValueError:
+        return 0
+    return sum(int(value or 0) for value in ivs.values()) if isinstance(ivs, dict) else 0
+
+
+def kept_ids(user_id: str) -> set[int]:
+    """Per species, the id of the Pokemon the living Pokedex keeps: best IV total, then level, then the oldest.
+    Pokemon the player took out of the protection (`living_dex_hold_off`) are not candidates."""
+    rows = db.query(
+        "SELECT id, species_id, level, ivs FROM owned_pokemon WHERE user_id = ? AND living_dex_hold_off = 0", (user_id,))
+    best: dict[int, tuple[tuple[int, int, int], int]] = {}
+    for row in rows:
+        key = (-_iv_total(row["ivs"]), -int(row["level"] or 0), int(row["id"]))
+        sid = int(row["species_id"])
+        if sid not in best or key < best[sid][0]:
+            best[sid] = (key, int(row["id"]))
+    return {entry[1] for entry in best.values()}
+
+
 def context(user_id: str) -> dict[str, Any]:
-    """The setting and the owned counts, computed once for a whole list of Pokemon."""
+    """The setting, the owned counts and the kept Pokemon, computed once for a whole list of Pokemon."""
     on = enabled(user_id)
-    return {"enabled": on, "counts": owned_counts(user_id) if on else {}}
+    return {"enabled": on, "counts": owned_counts(user_id) if on else {}, "kept": kept_ids(user_id) if on else set()}
 
 
-def is_protected(row: dict[str, Any], ctx: dict[str, Any], counts: dict[int, int] | None = None) -> bool:
-    """`counts` lets a bulk release pass its own running tally (Pokemon already taken out of the list)."""
+def is_protected(row: dict[str, Any], ctx: dict[str, Any]) -> bool:
     if not ctx["enabled"] or int(row.get("living_dex_hold_off") or 0):
         return False
-    counts = ctx["counts"] if counts is None else counts
-    return counts.get(int(row["species_id"]), 0) == 1
+    return int(row["id"]) in ctx["kept"]
 
 
 def _targets_of(species_id: int, ctx: dict[str, Any]) -> list[int]:

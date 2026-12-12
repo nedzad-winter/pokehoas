@@ -232,7 +232,7 @@
     border-radius: 50%; background: #fff; border: 1px solid var(--ink); transform: translate(-50%, -50%);
   }
   /* Living-dex protection (Settings > General): the Dex's Poké Ball badge, drawn instead of the lock mark on a
-     Pokémon that is the only one of its species in the team and box. */
+     Pokémon that is the best one of its species (best IVs) in the team and box. */
   .dex-hold-mark { cursor: default; }
   .box-slot .dex-hold-mark { right: auto; left: 4px; top: 4px; width: 16px; height: 16px; }
   .box-slot .box-sel ~ .dex-hold-mark { left: 26px; }
@@ -3421,10 +3421,20 @@ async function renderBag() {
       const ownedId = card.querySelector('.bagTarget').value;
       const quantity = qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1;
       const out = card.querySelector('.bagResult');
+      // Living-dex protection: an evolution item on the Pokémon kept for the living Pokédex, whose target species is
+      // already owned, needs a confirmation (the server refuses without `force`).
+      let bagForce = false;
+      if (it.category === 'evolution') {
+        const target = (it.targets || []).find(x => String(x.owned_id) === String(ownedId));
+        if (target && target.living_dex_hold) {
+          if (!await uiConfirm(tr('living_dex_hold.evolve_confirm', { name: nameFromEnglish(target.name), to: nameFromEnglish(target.to_name) }))) return;
+          bagForce = true;
+        }
+      }
       btn.disabled = true;
       try {
         const r = await api(`/api/pokemon/${encodeURIComponent(ownedId)}/use-item`, {
-          method: 'POST', body: JSON.stringify({ item_key: card.dataset.item, quantity })
+          method: 'POST', body: JSON.stringify({ item_key: card.dataset.item, quantity, force: bagForce })
         });
         // Heil-Items (app/medicine.py) liefern ihre Meldung fertig lokalisiert.
         out.textContent = r.message !== undefined ? r.message : tr('bag.evolved', {
@@ -5902,14 +5912,13 @@ async function openPokemon(ownedId, notice) {
         const target = (p.item_evolutions || []).find(e =>
           e.item_key === btn.dataset.item && String(e.to_species_id) === btn.dataset.to);
         const toName = target ? evoTargetName(target) : '?';
-        // Advisory only for items: the server does not enforce the protection for item evolutions yet.
         const held = !!p.living_dex_protected && (p.living_dex_owned_targets || []).includes(Number(btn.dataset.to));
         if (!await uiConfirm(held ? tr('living_dex_hold.evolve_confirm', { name: p.name, to: toName })
                                   : tr('evolution.confirm', { name: p.name, to: toName }))) return;
         evoButtons().forEach(b => { b.disabled = true; });
         try {
           await api(`/api/pokemon/${encodeURIComponent(ownedId)}/use-item`, {
-            method: 'POST', body: JSON.stringify({ item_key: btn.dataset.item })
+            method: 'POST', body: JSON.stringify({ item_key: btn.dataset.item, force: held })
           });
           openPokemon(ownedId, tr('evolution.evolved', { name: p.name, to: toName }));
         } catch (e) {

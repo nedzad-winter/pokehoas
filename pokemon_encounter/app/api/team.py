@@ -530,7 +530,6 @@ def _release(user_id: str, lang: str, owned_ids: list[int]) -> list[dict[str, An
     Liefert pro Pokemon Name, Level und den Bonbon-Anteil."""
     _not_in_battle(user_id)
     hold = living_dex_hold.context(user_id)
-    remaining = dict(hold["counts"])  # running tally for a bulk release
     released = []
     for owned_id in owned_ids:
         row = _own(owned_id, user_id)
@@ -540,9 +539,8 @@ def _release(user_id: str, lang: str, owned_ids: list[int]) -> list[dict[str, An
         name = row.get("nickname") or db.species_display_name(species, lang)
         if row.get("locked"):
             raise HTTPException(status_code=400, detail=i18n.t(lang, "error.release_locked", name=name))
-        if living_dex_hold.is_protected(row, hold, remaining):
+        if living_dex_hold.is_protected(row, hold):
             raise HTTPException(status_code=400, detail=i18n.t(lang, "error.release_living_dex", name=name))
-        remaining[int(row["species_id"])] = remaining.get(int(row["species_id"]), 0) - 1
         released.append({
             "id": owned_id,
             "name": name,

@@ -25,6 +25,7 @@ class PurchaseIn(BaseModel):
 class UseItemIn(BaseModel):
     item_key: str
     quantity: int = Field(1, ge=1, le=100)  # Rare Candy and EV items: how many to use at once
+    force: bool = False  # evolution items: confirmed despite the living-Pokedex protection
 
 
 def _http(exc: economy.EconomyError) -> HTTPException:
@@ -144,6 +145,6 @@ def use_item(
             return tms.teach(current_user["id"], owned_id, payload.item_key)
         if evs.is_ev_item(payload.item_key):
             return evs.apply_item(current_user["id"], owned_id, payload.item_key, payload.quantity)
-        return evolution.use_item(current_user["id"], owned_id, payload.item_key)
+        return evolution.use_item(current_user["id"], owned_id, payload.item_key, force=payload.force)
     except economy.EconomyError as exc:
         raise _http(exc) from exc

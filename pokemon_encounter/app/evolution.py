@@ -337,6 +337,8 @@ def usable_items_by_owned(user_id: str) -> dict[str, list[dict[str, Any]]]:
         """,
         (user_id,),
     )
+    from . import living_dex_hold  # local import: keeps the module import order untouched
+    hold_ctx = living_dex_hold.context(user_id)
     result: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
         if row["item_key"] not in evo_items:
@@ -352,6 +354,9 @@ def usable_items_by_owned(user_id: str) -> dict[str, list[dict[str, Any]]]:
             "to_species_id": row["to_species_id"],
             "to_name": _display_name(row, "to_"),
             "to_sprite_url": row["to_sprite_url"],
+            # Living-Pokedex protection (opt-in): confirm first when this evolution would give up the kept Pokemon.
+            "living_dex_hold": int(row["to_species_id"]) in living_dex_hold.owned_targets(
+                {"id": row["owned_id"], "species_id": row["from_species_id"]}, hold_ctx),
         })
     return result
 
@@ -776,7 +781,7 @@ def _own_or_404(user_id: str, owned_id: int, lang: str) -> dict[str, Any]:
     return owned
 
 
-def use_item(user_id: str, owned_id: int, item_key: str) -> dict[str, Any]:
+def use_item(user_id: str, owned_id: int, item_key: str, force: bool = False) -> dict[str, Any]:
     """Applies an evolution item to an own Pokemon.
 
     Checks ownership, item and conditions; the species change itself (including
@@ -805,7 +810,11 @@ def use_item(user_id: str, owned_id: int, item_key: str) -> dict[str, Any]:
         if pending:
             raise EconomyError(503, i18n.t(lang, "error.evolution_target_not_ready"))
         raise EconomyError(400, i18n.t(lang, "error.item_no_effect", item=item_label))
-    return _evolve(owned, candidates[0]["to_species_id"], lang, item_key, item_label)
+    to_species_id = candidates[0]["to_species_id"]
+    from . import living_dex_hold  # local import: keeps the module import order untouched
+    if not force and living_dex_hold.blocks_evolution(owned, to_species_id):
+        raise EconomyError(409, living_dex_hold.evolution_message(owned, to_species_id, lang))
+    return _evolve(owned, to_species_id, lang, item_key, item_label)
 
 
 def evolve_by_level(user_id: str, owned_id: int, to_species_id: int | None = None,
