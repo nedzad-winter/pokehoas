@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "All TMs are for sale and can be taught, whatever their generation.",
   "move_lock.hint": "Which attack generations can be bought as TMs and taught by TM. Learning by level is never locked. Only affects you.",
   "move_lock.previous_region": "Progression – beating a region unlocks the next generation",
-  "move_lock.region": "Region – beating a region unlocks its generation (default)",
+  "move_lock.region": "Region – beating a region unlocks its generation",
   "move_lock.title": "Attack lock",
   "move_lock.unlocked": "Unlocked – everything from the start",
   "nature.adamant": "Adamant",

@@ -962,7 +962,7 @@ def _migrate_buddy(conn: sqlite3.Connection) -> None:
 REGION_LOCK_MODES = ("unlocked", "region", "previous_region")
 DEFAULT_REGION_LOCK = "region"
 MOVE_LOCK_MODES = ("unlocked", "region", "previous_region")
-DEFAULT_MOVE_LOCK = "region"
+DEFAULT_MOVE_LOCK = "unlocked"
 
 
 def _migrate_region_lock(conn: sqlite3.Connection) -> None:
@@ -1544,12 +1544,10 @@ def set_user_language(user_id: str, language: str) -> dict[str, Any]:
 
 def _migrate_move_lock(conn: sqlite3.Connection) -> None:
     """Attack lock mode per user (see `achievements.move_generations`),
-    idempotent and additive. The default 'region' applies to existing
-    players too: their TM purchases and TM teaching are limited to unlocked
-    generations (Behaviour change, see the PR)."""
+    idempotent and additive. Existing players keep 'unlocked': nothing changes for them."""
     if "move_lock" not in _table_columns(conn, "app_user"):
         conn.execute(
-            "ALTER TABLE app_user ADD COLUMN move_lock TEXT NOT NULL DEFAULT 'region'"
+            "ALTER TABLE app_user ADD COLUMN move_lock TEXT NOT NULL DEFAULT 'unlocked'"
         )
     conn.commit()
 

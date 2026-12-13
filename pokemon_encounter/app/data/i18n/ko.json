@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "모든 기술머신을 살 수 있고, 어느 세대의 기술이든 배울 수 있습니다.",
   "move_lock.hint": "어느 세대의 기술을 기술머신으로 구매하고 배울 수 있는지 정합니다. 레벨업으로 배우는 기술은 항상 잠기지 않습니다. 나에게만 적용됩니다.",
   "move_lock.previous_region": "진행 – 지방을 클리어하면 다음 세대가 열림",
-  "move_lock.region": "지방 – 지방을 클리어하면 그 세대가 열림 (기본값)",
+  "move_lock.region": "지방 – 지방을 클리어하면 그 세대가 열림",
   "move_lock.title": "기술 잠금",
   "move_lock.unlocked": "잠금 해제 – 처음부터 전부",
   "nature.adamant": "고집",

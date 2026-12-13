@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "Wszystkie TM są w sprzedaży i można ich uczyć, niezależnie od generacji.",
   "move_lock.hint": "Które generacje ataków można kupować jako TM i uczyć się ich przez TM. Nauka na poziomie nigdy nie jest blokowana. Dotyczy tylko Ciebie.",
   "move_lock.previous_region": "Postęp – pokonanie regionu odblokowuje następną generację",
-  "move_lock.region": "Region – pokonanie regionu odblokowuje jego generację (domyślnie)",
+  "move_lock.region": "Region – pokonanie regionu odblokowuje jego generację",
   "move_lock.title": "Blokada ataków",
   "move_lock.unlocked": "Odblokowane – wszystko od początku",
   "nature.adamant": "Adamant",

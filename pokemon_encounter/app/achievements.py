@@ -730,7 +730,7 @@ def _generations_for_user(user_id: str, mode: str | None = None) -> set[int]:
 def move_generations(user_id: str) -> set[int]:
     """Generations whose attacks this user may buy as TMs and teach by TM
     (see tms.teachable and api/shop.py). Uses the attack lock mode
-    (db.MOVE_LOCK_MODES, default 'region'); level-up learning is never locked."""
+    (db.MOVE_LOCK_MODES, default 'unlocked'); level-up learning is never locked."""
     return _generations_for_user(user_id, db.user_move_lock(user_id))
 
 

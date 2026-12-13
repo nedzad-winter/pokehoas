@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "Todas las MT están a la venta y se pueden enseñar, sea cual sea su generación.",
   "move_lock.hint": "Qué generaciones de ataques pueden comprarse como MT y aprenderse con MT. El aprendizaje por nivel nunca está bloqueado. Solo te afecta a ti.",
   "move_lock.previous_region": "Progresión – vencer una región desbloquea la generación siguiente",
-  "move_lock.region": "Región – vencer una región desbloquea su generación (por defecto)",
+  "move_lock.region": "Región – vencer una región desbloquea su generación",
   "move_lock.title": "Bloqueo de ataques",
   "move_lock.unlocked": "Desbloqueado – todo desde el principio",
   "nature.adamant": "Firme",

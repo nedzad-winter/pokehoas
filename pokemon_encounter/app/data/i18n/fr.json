@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "Toutes les CT sont en vente et peuvent être apprises, quelle que soit la génération de l'attaque.",
   "move_lock.hint": "Quelles générations d'attaques peuvent être achetées en CT et apprises par CT. L'apprentissage par niveau n'est jamais bloqué. Ne concerne que vous.",
   "move_lock.previous_region": "Progression – battre une région débloque la génération suivante",
-  "move_lock.region": "Région – battre une région débloque sa génération (par défaut)",
+  "move_lock.region": "Région – battre une région débloque sa génération",
   "move_lock.title": "Verrouillage des attaques",
   "move_lock.unlocked": "Déverrouillé – tout dès le départ",
   "nature.adamant": "Rigide",

@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "Alle TMs sind käuflich und können gelernt werden, unabhängig von der Generation.",
   "move_lock.hint": "Welche Attacken-Generationen als TM gekauft und per TM gelernt werden können. Das Lernen per Level ist nie gesperrt. Betrifft nur dich.",
   "move_lock.previous_region": "Fortschritt – eine besiegte Region schaltet die nächste Generation frei",
-  "move_lock.region": "Region – eine besiegte Region schaltet ihre Generation frei (Standard)",
+  "move_lock.region": "Region – eine besiegte Region schaltet ihre Generation frei",
   "move_lock.title": "Attacken-Sperre",
   "move_lock.unlocked": "Entsperrt – alles von Anfang an",
   "nature.adamant": "Hart",

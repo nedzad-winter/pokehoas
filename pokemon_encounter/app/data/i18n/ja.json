@@ -1207,7 +1207,7 @@
   "move_lock.desc.unlocked": "全てのわざマシンが販売され、どの世代のわざも習得できます。",
   "move_lock.hint": "どの世代のわざをわざマシンで購入・習得できるかを決めます。レベルアップで覚えるわざは常に対象外です。あなたの設定のみに適用されます。",
   "move_lock.previous_region": "進行 – 地方を倒すと次の世代が解放",
-  "move_lock.region": "地方 – 地方を倒すとその世代が解放（デフォルト）",
+  "move_lock.region": "地方 – 地方を倒すとその世代が解放",
   "move_lock.title": "わざのロック",
   "move_lock.unlocked": "ロック解除 – 最初から全て",
   "nature.adamant": "いじっぱり",
