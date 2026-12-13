@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Gym difficulty",
   "admin.field.language": "Language",
   "admin.field.money": "Money",
+  "admin.field.move_lock": "Attack lock",
   "admin.field.region_lock": "Region lock",
   "admin.field.show_team_ivs": "Show IVs in team",
   "admin.full_heal": "Full heal",

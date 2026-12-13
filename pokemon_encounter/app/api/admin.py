@@ -67,6 +67,7 @@ EDITABLE_USER_FIELDS: dict[str, dict[str, Any]] = {
     "god_mode": {"type": "bool", "reset": 0},
     "language": {"type": "choice", "options": lambda: list(i18n.available_languages())},
     "region_lock": {"type": "choice", "options": lambda: list(db.REGION_LOCK_MODES)},
+    "move_lock": {"type": "choice", "options": lambda: list(db.MOVE_LOCK_MODES)},
     "battle_style": {"type": "choice", "options": lambda: list(db.BATTLE_STYLES)},
     "gym_difficulty": {"type": "choice", "options": lambda: list(db.GYM_DIFFICULTY_MODES)},
     "animation_speed": {"type": "choice", "options": lambda: list(db.ANIMATION_SPEEDS)},

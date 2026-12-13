@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Dificultad de gimnasios",
   "admin.field.language": "Idioma",
   "admin.field.money": "Dinero",
+  "admin.field.move_lock": "Bloqueo de ataques",
   "admin.field.region_lock": "Bloqueo de región",
   "admin.field.show_team_ivs": "Mostrar IV en el equipo",
   "admin.full_heal": "Curación total",

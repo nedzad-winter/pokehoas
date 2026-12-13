@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "체육관 난이도",
   "admin.field.language": "언어",
   "admin.field.money": "돈",
+  "admin.field.move_lock": "기술 잠금",
   "admin.field.region_lock": "지방 잠금",
   "admin.field.show_team_ivs": "팀에서 개체값 표시",
   "admin.full_heal": "완전 회복",

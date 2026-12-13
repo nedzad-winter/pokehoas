@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Arena-Schwierigkeit",
   "admin.field.language": "Sprache",
   "admin.field.money": "Geld",
+  "admin.field.move_lock": "Attacken-Sperre",
   "admin.field.region_lock": "Regionssperre",
   "admin.field.show_team_ivs": "IVs im Team anzeigen",
   "admin.full_heal": "Voll heilen",

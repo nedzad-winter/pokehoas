@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Trudność sal",
   "admin.field.language": "Język",
   "admin.field.money": "Pieniądze",
+  "admin.field.move_lock": "Blokada ataków",
   "admin.field.region_lock": "Blokada regionu",
   "admin.field.show_team_ivs": "Pokazuj IV w drużynie",
   "admin.full_heal": "Pełne uleczenie",

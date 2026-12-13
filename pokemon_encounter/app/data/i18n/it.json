@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Difficoltà palestre",
   "admin.field.language": "Lingua",
   "admin.field.money": "Soldi",
+  "admin.field.move_lock": "Blocco attacchi",
   "admin.field.region_lock": "Blocco regione",
   "admin.field.show_team_ivs": "Mostra IV nella squadra",
   "admin.full_heal": "Cura completa",

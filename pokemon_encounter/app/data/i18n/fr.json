@@ -196,6 +196,7 @@
   "admin.field.gym_difficulty": "Difficulté des arènes",
   "admin.field.language": "Langue",
   "admin.field.money": "Argent",
+  "admin.field.move_lock": "Verrou des attaques",
   "admin.field.region_lock": "Verrou de région",
   "admin.field.show_team_ivs": "Afficher les IV dans l'équipe",
   "admin.full_heal": "Soin total",
