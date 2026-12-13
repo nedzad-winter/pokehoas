@@ -5353,7 +5353,8 @@ const speciesLearnsMove = (sp, move) => speciesLearnLabel(sp, move) != null;
 function attackDexMoveMatches(move) {
   const f = attackDexFilter;
   const query = fold(f.search.trim());
-  if (query && ![move.name, move.name_de].some(n => n && fold(n).includes(query))) return false;
+  // Matches the displayed (translated) name too, not only the English/German ones.
+  if (query && ![move.name, move.name_de, localizedName(move)].some(n => n && fold(n).includes(query))) return false;
   if (f.type && move.type !== f.type) return false;
   if (f.category && move.category !== f.category) return false;
   if (f.minPower && !(move.power != null && move.power >= Number(f.minPower))) return false;
