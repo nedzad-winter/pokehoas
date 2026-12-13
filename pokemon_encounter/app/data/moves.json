@@ -6,7 +6,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "scratch": {
   "name": "Scratch",
@@ -15,7 +16,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "quick_attack": {
   "name": "Quick Attack",
@@ -25,7 +27,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 5,
-  "priority": 1
+  "priority": 1,
+  "generation": 1
  },
  "swift": {
   "name": "Swift",
@@ -34,7 +37,8 @@
   "power": 60,
   "accuracy": null,
   "category": "special",
-  "min_level": 10
+  "min_level": 10,
+  "generation": 1
  },
  "headbutt": {
   "name": "Headbutt",
@@ -44,7 +48,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 15,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 1
  },
  "body_slam": {
   "name": "Body Slam",
@@ -55,7 +60,8 @@
   "category": "physical",
   "min_level": 25,
   "status": "paralysis",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 1
  },
  "hyper_voice": {
   "name": "Hyper Voice",
@@ -64,7 +70,8 @@
   "power": 90,
   "accuracy": 100,
   "category": "special",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 3
  },
  "double_edge": {
   "name": "Double-Edge",
@@ -74,7 +81,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 40,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 1
  },
  "ember": {
   "name": "Ember",
@@ -85,7 +93,8 @@
   "category": "special",
   "min_level": 1,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "flame_wheel": {
   "name": "Flame Wheel",
@@ -96,7 +105,8 @@
   "category": "physical",
   "min_level": 10,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 2
  },
  "fire_fang": {
   "name": "Fire Fang",
@@ -105,7 +115,8 @@
   "power": 65,
   "accuracy": 95,
   "category": "physical",
-  "min_level": 18
+  "min_level": 18,
+  "generation": 4
  },
  "flamethrower": {
   "name": "Flamethrower",
@@ -116,7 +127,8 @@
   "category": "special",
   "min_level": 30,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "fire_punch": {
   "name": "Fire Punch",
@@ -127,7 +139,8 @@
   "category": "physical",
   "min_level": 25,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "flare_blitz": {
   "name": "Flare Blitz",
@@ -137,7 +150,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 45,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 4
  },
  "fire_blast": {
   "name": "Fire Blast",
@@ -148,7 +162,8 @@
   "category": "special",
   "min_level": 45,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "water_gun": {
   "name": "Water Gun",
@@ -157,7 +172,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "aqua_jet": {
   "name": "Aqua Jet",
@@ -167,7 +183,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 5,
-  "priority": 1
+  "priority": 1,
+  "generation": 4
  },
  "water_pulse": {
   "name": "Water Pulse",
@@ -176,7 +193,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "special",
-  "min_level": 12
+  "min_level": 12,
+  "generation": 3
  },
  "waterfall": {
   "name": "Waterfall",
@@ -185,7 +203,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 25
+  "min_level": 25,
+  "generation": 1
  },
  "surf": {
   "name": "Surf",
@@ -194,7 +213,8 @@
   "power": 90,
   "accuracy": 100,
   "category": "special",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 1
  },
  "aqua_tail": {
   "name": "Aqua Tail",
@@ -203,7 +223,8 @@
   "power": 90,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 35
+  "min_level": 35,
+  "generation": 4
  },
  "hydro_pump": {
   "name": "Hydro Pump",
@@ -212,7 +233,8 @@
   "power": 110,
   "accuracy": 80,
   "category": "special",
-  "min_level": 45
+  "min_level": 45,
+  "generation": 1
  },
  "vine_whip": {
   "name": "Vine Whip",
@@ -221,7 +243,8 @@
   "power": 45,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "absorb": {
   "name": "Absorb",
@@ -231,7 +254,8 @@
   "accuracy": 100,
   "category": "special",
   "min_level": 1,
-  "drain": 0.5
+  "drain": 0.5,
+  "generation": 1
  },
  "mega_drain": {
   "name": "Mega Drain",
@@ -241,7 +265,8 @@
   "accuracy": 100,
   "category": "special",
   "min_level": 10,
-  "drain": 0.5
+  "drain": 0.5,
+  "generation": 1
  },
  "razor_leaf": {
   "name": "Razor Leaf",
@@ -251,7 +276,8 @@
   "accuracy": 95,
   "category": "physical",
   "min_level": 12,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 1
  },
  "giga_drain": {
   "name": "Giga Drain",
@@ -261,7 +287,8 @@
   "accuracy": 100,
   "category": "special",
   "min_level": 25,
-  "drain": 0.5
+  "drain": 0.5,
+  "generation": 2
  },
  "seed_bomb": {
   "name": "Seed Bomb",
@@ -270,7 +297,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 25
+  "min_level": 25,
+  "generation": 4
  },
  "energy_ball": {
   "name": "Energy Ball",
@@ -281,7 +309,8 @@
   "category": "special",
   "min_level": 35,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 4
  },
  "leaf_blade": {
   "name": "Leaf Blade",
@@ -291,7 +320,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 40,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 3
  },
  "thunder_shock": {
   "name": "Thunder Shock",
@@ -302,7 +332,8 @@
   "category": "special",
   "min_level": 1,
   "status": "paralysis",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "spark": {
   "name": "Spark",
@@ -313,7 +344,8 @@
   "category": "physical",
   "min_level": 12,
   "status": "paralysis",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 2
  },
  "thunder_fang": {
   "name": "Thunder Fang",
@@ -322,7 +354,8 @@
   "power": 65,
   "accuracy": 95,
   "category": "physical",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 4
  },
  "thunderbolt": {
   "name": "Thunderbolt",
@@ -333,7 +366,8 @@
   "category": "special",
   "min_level": 30,
   "status": "paralysis",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "wild_charge": {
   "name": "Wild Charge",
@@ -343,7 +377,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 35,
-  "recoil": 0.25
+  "recoil": 0.25,
+  "generation": 5
  },
  "thunder": {
   "name": "Thunder",
@@ -354,7 +389,8 @@
   "category": "special",
   "min_level": 45,
   "status": "paralysis",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 1
  },
  "powder_snow": {
   "name": "Powder Snow",
@@ -365,7 +401,8 @@
   "category": "special",
   "min_level": 1,
   "status": "freeze",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 2
  },
  "ice_shard": {
   "name": "Ice Shard",
@@ -375,7 +412,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 5,
-  "priority": 1
+  "priority": 1,
+  "generation": 4
  },
  "aurora_beam": {
   "name": "Aurora Beam",
@@ -384,7 +422,8 @@
   "power": 65,
   "accuracy": 100,
   "category": "special",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 1
  },
  "ice_fang": {
   "name": "Ice Fang",
@@ -395,7 +434,8 @@
   "category": "physical",
   "min_level": 18,
   "status": "freeze",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 4
  },
  "ice_beam": {
   "name": "Ice Beam",
@@ -406,7 +446,8 @@
   "category": "special",
   "min_level": 32,
   "status": "freeze",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "icicle_crash": {
   "name": "Icicle Crash",
@@ -415,7 +456,8 @@
   "power": 85,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 38
+  "min_level": 38,
+  "generation": 5
  },
  "blizzard": {
   "name": "Blizzard",
@@ -426,7 +468,8 @@
   "category": "special",
   "min_level": 48,
   "status": "freeze",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "rock_smash": {
   "name": "Rock Smash",
@@ -435,7 +478,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 2
  },
  "vacuum_wave": {
   "name": "Vacuum Wave",
@@ -445,7 +489,8 @@
   "accuracy": 100,
   "category": "special",
   "min_level": 5,
-  "priority": 1
+  "priority": 1,
+  "generation": 4
  },
  "karate_chop": {
   "name": "Karate Chop",
@@ -455,7 +500,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 8,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 1
  },
  "brick_break": {
   "name": "Brick Break",
@@ -464,7 +510,8 @@
   "power": 75,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 3
  },
  "aura_sphere": {
   "name": "Aura Sphere",
@@ -473,7 +520,8 @@
   "power": 80,
   "accuracy": null,
   "category": "special",
-  "min_level": 35
+  "min_level": 35,
+  "generation": 4
  },
  "close_combat": {
   "name": "Close Combat",
@@ -482,7 +530,8 @@
   "power": 120,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 45
+  "min_level": 45,
+  "generation": 4
  },
  "focus_blast": {
   "name": "Focus Blast",
@@ -491,7 +540,8 @@
   "power": 120,
   "accuracy": 70,
   "category": "special",
-  "min_level": 45
+  "min_level": 45,
+  "generation": 4
  },
  "poison_sting": {
   "name": "Poison Sting",
@@ -502,7 +552,8 @@
   "category": "physical",
   "min_level": 1,
   "status": "poison",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 1
  },
  "acid": {
   "name": "Acid",
@@ -513,7 +564,8 @@
   "category": "special",
   "min_level": 1,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 1
  },
  "poison_fang": {
   "name": "Poison Fang",
@@ -522,7 +574,8 @@
   "power": 50,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 12
+  "min_level": 12,
+  "generation": 3
  },
  "sludge": {
   "name": "Sludge",
@@ -533,7 +586,8 @@
   "category": "special",
   "min_level": 15,
   "status": "poison",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 1
  },
  "poison_jab": {
   "name": "Poison Jab",
@@ -544,7 +598,8 @@
   "category": "physical",
   "min_level": 28,
   "status": "poison",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 4
  },
  "sludge_bomb": {
   "name": "Sludge Bomb",
@@ -555,7 +610,8 @@
   "category": "special",
   "min_level": 35,
   "status": "poison",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 2
  },
  "gunk_shot": {
   "name": "Gunk Shot",
@@ -566,7 +622,8 @@
   "category": "physical",
   "min_level": 45,
   "status": "poison",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 4
  },
  "mud_slap": {
   "name": "Mud-Slap",
@@ -575,7 +632,8 @@
   "power": 20,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 2
  },
  "mud_shot": {
   "name": "Mud Shot",
@@ -584,7 +642,8 @@
   "power": 55,
   "accuracy": 95,
   "category": "special",
-  "min_level": 10
+  "min_level": 10,
+  "generation": 3
  },
  "bulldoze": {
   "name": "Bulldoze",
@@ -593,7 +652,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 12
+  "min_level": 12,
+  "generation": 5
  },
  "drill_run": {
   "name": "Drill Run",
@@ -603,7 +663,8 @@
   "accuracy": 95,
   "category": "physical",
   "min_level": 25,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 5
  },
  "earth_power": {
   "name": "Earth Power",
@@ -614,7 +675,8 @@
   "category": "special",
   "min_level": 35,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 4
  },
  "earthquake": {
   "name": "Earthquake",
@@ -623,7 +685,8 @@
   "power": 100,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 38
+  "min_level": 38,
+  "generation": 1
  },
  "peck": {
   "name": "Peck",
@@ -632,7 +695,8 @@
   "power": 35,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "gust": {
   "name": "Gust",
@@ -641,7 +705,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "wing_attack": {
   "name": "Wing Attack",
@@ -650,7 +715,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 12
+  "min_level": 12,
+  "generation": 1
  },
  "air_cutter": {
   "name": "Air Cutter",
@@ -660,7 +726,8 @@
   "accuracy": 95,
   "category": "special",
   "min_level": 15,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 3
  },
  "aerial_ace": {
   "name": "Aerial Ace",
@@ -669,7 +736,8 @@
   "power": 60,
   "accuracy": null,
   "category": "physical",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 3
  },
  "air_slash": {
   "name": "Air Slash",
@@ -679,7 +747,8 @@
   "accuracy": 95,
   "category": "special",
   "min_level": 30,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 4
  },
  "drill_peck": {
   "name": "Drill Peck",
@@ -688,7 +757,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 1
  },
  "brave_bird": {
   "name": "Brave Bird",
@@ -698,7 +768,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 45,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 4
  },
  "hurricane": {
   "name": "Hurricane",
@@ -707,7 +778,8 @@
   "power": 110,
   "accuracy": 70,
   "category": "special",
-  "min_level": 48
+  "min_level": 48,
+  "generation": 5
  },
  "confusion": {
   "name": "Confusion",
@@ -716,7 +788,8 @@
   "power": 50,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "psybeam": {
   "name": "Psybeam",
@@ -725,7 +798,8 @@
   "power": 65,
   "accuracy": 100,
   "category": "special",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 1
  },
  "psycho_cut": {
   "name": "Psycho Cut",
@@ -735,7 +809,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 20,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 4
  },
  "zen_headbutt": {
   "name": "Zen Headbutt",
@@ -745,7 +820,8 @@
   "accuracy": 90,
   "category": "physical",
   "min_level": 28,
-  "flinch_chance": 20
+  "flinch_chance": 20,
+  "generation": 4
  },
  "psychic": {
   "name": "Psychic",
@@ -756,7 +832,8 @@
   "category": "special",
   "min_level": 35,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 1
  },
  "fury_cutter": {
   "name": "Fury Cutter",
@@ -765,7 +842,8 @@
   "power": 40,
   "accuracy": 95,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 2
  },
  "struggle_bug": {
   "name": "Struggle Bug",
@@ -776,7 +854,8 @@
   "category": "special",
   "min_level": 1,
   "stat_changes": [{"stat": "spa", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 5
  },
  "bug_bite": {
   "name": "Bug Bite",
@@ -785,7 +864,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 10
+  "min_level": 10,
+  "generation": 4
  },
  "leech_life": {
   "name": "Leech Life",
@@ -795,7 +875,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 20,
-  "drain": 0.5
+  "drain": 0.5,
+  "generation": 1
  },
  "signal_beam": {
   "name": "Signal Beam",
@@ -804,7 +885,8 @@
   "power": 75,
   "accuracy": 100,
   "category": "special",
-  "min_level": 25
+  "min_level": 25,
+  "generation": 3
  },
  "x_scissor": {
   "name": "X-Scissor",
@@ -813,7 +895,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 4
  },
  "bug_buzz": {
   "name": "Bug Buzz",
@@ -824,7 +907,8 @@
   "category": "special",
   "min_level": 38,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 4
  },
  "megahorn": {
   "name": "Megahorn",
@@ -833,7 +917,8 @@
   "power": 120,
   "accuracy": 85,
   "category": "physical",
-  "min_level": 45
+  "min_level": 45,
+  "generation": 2
  },
  "rock_throw": {
   "name": "Rock Throw",
@@ -842,7 +927,8 @@
   "power": 50,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 1
  },
  "rock_tomb": {
   "name": "Rock Tomb",
@@ -851,7 +937,8 @@
   "power": 60,
   "accuracy": 95,
   "category": "physical",
-  "min_level": 12
+  "min_level": 12,
+  "generation": 3
  },
  "ancient_power": {
   "name": "Ancient Power",
@@ -860,7 +947,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "special",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 2
  },
  "rock_slide": {
   "name": "Rock Slide",
@@ -870,7 +958,8 @@
   "accuracy": 90,
   "category": "physical",
   "min_level": 25,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 1
  },
  "power_gem": {
   "name": "Power Gem",
@@ -879,7 +968,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "special",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 4
  },
  "stone_edge": {
   "name": "Stone Edge",
@@ -889,7 +979,8 @@
   "accuracy": 80,
   "category": "physical",
   "min_level": 42,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 4
  },
  "astonish": {
   "name": "Astonish",
@@ -899,7 +990,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 1,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 3
  },
  "lick": {
   "name": "Lick",
@@ -910,7 +1002,8 @@
   "category": "physical",
   "min_level": 1,
   "status": "paralysis",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 1
  },
  "shadow_sneak": {
   "name": "Shadow Sneak",
@@ -920,7 +1013,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 8,
-  "priority": 1
+  "priority": 1,
+  "generation": 4
  },
  "ominous_wind": {
   "name": "Ominous Wind",
@@ -929,7 +1023,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "special",
-  "min_level": 5
+  "min_level": 5,
+  "generation": 4
  },
  "hex": {
   "name": "Hex",
@@ -938,7 +1033,8 @@
   "power": 65,
   "accuracy": 100,
   "category": "special",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 5
  },
  "shadow_claw": {
   "name": "Shadow Claw",
@@ -948,7 +1044,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 25,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 4
  },
  "shadow_ball": {
   "name": "Shadow Ball",
@@ -959,7 +1056,8 @@
   "category": "special",
   "min_level": 32,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 20
+  "stat_chance": 20,
+  "generation": 2
  },
  "twister": {
   "name": "Twister",
@@ -968,7 +1066,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 2
  },
  "dragon_breath": {
   "name": "Dragon Breath",
@@ -977,7 +1076,8 @@
   "power": 60,
   "accuracy": 100,
   "category": "special",
-  "min_level": 10
+  "min_level": 10,
+  "generation": 2
  },
  "dragon_claw": {
   "name": "Dragon Claw",
@@ -986,7 +1086,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 28
+  "min_level": 28,
+  "generation": 3
  },
  "dragon_pulse": {
   "name": "Dragon Pulse",
@@ -995,7 +1096,8 @@
   "power": 85,
   "accuracy": 100,
   "category": "special",
-  "min_level": 32
+  "min_level": 32,
+  "generation": 4
  },
  "dragon_rush": {
   "name": "Dragon Rush",
@@ -1004,7 +1106,8 @@
   "power": 100,
   "accuracy": 75,
   "category": "physical",
-  "min_level": 40
+  "min_level": 40,
+  "generation": 4
  },
  "bite": {
   "name": "Bite",
@@ -1014,7 +1117,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 1,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 1
  },
  "snarl": {
   "name": "Snarl",
@@ -1025,7 +1129,8 @@
   "category": "special",
   "min_level": 5,
   "stat_changes": [{"stat": "spa", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 5
  },
  "feint_attack": {
   "name": "Feint Attack",
@@ -1034,7 +1139,8 @@
   "power": 60,
   "accuracy": null,
   "category": "physical",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 2
  },
  "night_slash": {
   "name": "Night Slash",
@@ -1044,7 +1150,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 25,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 4
  },
  "crunch": {
   "name": "Crunch",
@@ -1055,7 +1162,8 @@
   "category": "physical",
   "min_level": 28,
   "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}],
-  "stat_chance": 20
+  "stat_chance": 20,
+  "generation": 2
  },
  "dark_pulse": {
   "name": "Dark Pulse",
@@ -1064,7 +1172,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "special",
-  "min_level": 32
+  "min_level": 32,
+  "generation": 4
  },
  "metal_claw": {
   "name": "Metal Claw",
@@ -1075,7 +1184,8 @@
   "category": "physical",
   "min_level": 1,
   "stat_changes": [{"stat": "atk", "stages": 1, "target": "self"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 2
  },
  "mirror_shot": {
   "name": "Mirror Shot",
@@ -1084,7 +1194,8 @@
   "power": 65,
   "accuracy": 85,
   "category": "special",
-  "min_level": 5
+  "min_level": 5,
+  "generation": 4
  },
  "bullet_punch": {
   "name": "Bullet Punch",
@@ -1094,7 +1205,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 10,
-  "priority": 1
+  "priority": 1,
+  "generation": 4
  },
  "iron_head": {
   "name": "Iron Head",
@@ -1104,7 +1216,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 28,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 4
  },
  "flash_cannon": {
   "name": "Flash Cannon",
@@ -1115,7 +1228,8 @@
   "category": "special",
   "min_level": 30,
   "stat_changes": [{"stat": "spd", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 4
  },
  "iron_tail": {
   "name": "Iron Tail",
@@ -1126,7 +1240,8 @@
   "category": "physical",
   "min_level": 38,
   "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}],
-  "stat_chance": 30
+  "stat_chance": 30,
+  "generation": 2
  },
  "meteor_mash": {
   "name": "Meteor Mash",
@@ -1135,7 +1250,8 @@
   "power": 90,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 45
+  "min_level": 45,
+  "generation": 3
  },
  "fairy_wind": {
   "name": "Fairy Wind",
@@ -1144,7 +1260,8 @@
   "power": 40,
   "accuracy": 100,
   "category": "special",
-  "min_level": 1
+  "min_level": 1,
+  "generation": 6
  },
  "disarming_voice": {
   "name": "Disarming Voice",
@@ -1153,7 +1270,8 @@
   "power": 40,
   "accuracy": null,
   "category": "special",
-  "min_level": 5
+  "min_level": 5,
+  "generation": 6
  },
  "draining_kiss": {
   "name": "Draining Kiss",
@@ -1163,7 +1281,8 @@
   "accuracy": 100,
   "category": "special",
   "min_level": 15,
-  "drain": 0.75
+  "drain": 0.75,
+  "generation": 6
  },
  "dazzling_gleam": {
   "name": "Dazzling Gleam",
@@ -1172,7 +1291,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "special",
-  "min_level": 30
+  "min_level": 30,
+  "generation": 6
  },
  "play_rough": {
   "name": "Play Rough",
@@ -1181,7 +1301,8 @@
   "power": 90,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 32
+  "min_level": 32,
+  "generation": 6
  },
  "moonblast": {
   "name": "Moonblast",
@@ -1190,7 +1311,8 @@
   "power": 95,
   "accuracy": 100,
   "category": "special",
-  "min_level": 42
+  "min_level": 42,
+  "generation": 6
  },
  "stomp": {
   "name": "Stomp",
@@ -1200,7 +1322,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 15,
-  "flinch_chance": 30
+  "flinch_chance": 30,
+  "generation": 1
  },
  "slash": {
   "name": "Slash",
@@ -1210,7 +1333,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 20,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 1
  },
  "take_down": {
   "name": "Take Down",
@@ -1220,7 +1344,8 @@
   "accuracy": 85,
   "category": "physical",
   "min_level": 20,
-  "recoil": 0.25
+  "recoil": 0.25,
+  "generation": 1
  },
  "bubble": {
   "name": "Bubble",
@@ -1231,7 +1356,8 @@
   "category": "special",
   "min_level": 1,
   "stat_changes": [{"stat": "spe", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 1
  },
  "bubble_beam": {
   "name": "Bubble Beam",
@@ -1242,7 +1368,8 @@
   "category": "special",
   "min_level": 12,
   "stat_changes": [{"stat": "spe", "stages": -1, "target": "target"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 1
  },
  "razor_shell": {
   "name": "Razor Shell",
@@ -1253,7 +1380,8 @@
   "category": "physical",
   "min_level": 30,
   "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}],
-  "stat_chance": 50
+  "stat_chance": 50,
+  "generation": 5
  },
  "scald": {
   "name": "Scald",
@@ -1264,7 +1392,8 @@
   "category": "special",
   "min_level": 30,
   "status": "burn",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 5
  },
  "muddy_water": {
   "name": "Muddy Water",
@@ -1273,7 +1402,8 @@
   "power": 90,
   "accuracy": 85,
   "category": "special",
-  "min_level": 35
+  "min_level": 35,
+  "generation": 3
  },
  "crabhammer": {
   "name": "Crabhammer",
@@ -1283,7 +1413,8 @@
   "accuracy": 90,
   "category": "physical",
   "min_level": 38,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 1
  },
  "wave_crash": {
   "name": "Wave Crash",
@@ -1293,7 +1424,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 45,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 8
  },
  "blaze_kick": {
   "name": "Blaze Kick",
@@ -1305,7 +1437,8 @@
   "min_level": 35,
   "high_crit": true,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 3
  },
  "heat_wave": {
   "name": "Heat Wave",
@@ -1316,7 +1449,8 @@
   "category": "special",
   "min_level": 40,
   "status": "burn",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 3
  },
  "overheat": {
   "name": "Overheat",
@@ -1327,7 +1461,8 @@
   "category": "special",
   "min_level": 50,
   "stat_changes": [{"stat": "spa", "stages": -2, "target": "self"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 3
  },
  "trop_kick": {
   "name": "Trop Kick",
@@ -1338,7 +1473,8 @@
   "category": "physical",
   "min_level": 28,
   "stat_changes": [{"stat": "atk", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 7
  },
  "wood_hammer": {
   "name": "Wood Hammer",
@@ -1348,7 +1484,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 42,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 4
  },
  "leaf_storm": {
   "name": "Leaf Storm",
@@ -1359,7 +1496,8 @@
   "category": "special",
   "min_level": 50,
   "stat_changes": [{"stat": "spa", "stages": -2, "target": "self"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 4
  },
  "charge_beam": {
   "name": "Charge Beam",
@@ -1370,7 +1508,8 @@
   "category": "special",
   "min_level": 15,
   "stat_changes": [{"stat": "spa", "stages": 1, "target": "self"}],
-  "stat_chance": 70
+  "stat_chance": 70,
+  "generation": 4
  },
  "shock_wave": {
   "name": "Shock Wave",
@@ -1379,7 +1518,8 @@
   "power": 60,
   "accuracy": null,
   "category": "special",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 3
  },
  "electroweb": {
   "name": "Electroweb",
@@ -1390,7 +1530,8 @@
   "category": "special",
   "min_level": 18,
   "stat_changes": [{"stat": "spe", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 5
  },
  "thunder_punch": {
   "name": "Thunder Punch",
@@ -1401,7 +1542,8 @@
   "category": "physical",
   "min_level": 25,
   "status": "paralysis",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "discharge": {
   "name": "Discharge",
@@ -1412,7 +1554,8 @@
   "category": "special",
   "min_level": 35,
   "status": "paralysis",
-  "status_chance": 30
+  "status_chance": 30,
+  "generation": 4
  },
  "volt_tackle": {
   "name": "Volt Tackle",
@@ -1422,7 +1565,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 45,
-  "recoil": 0.33
+  "recoil": 0.33,
+  "generation": 3
  },
  "zap_cannon": {
   "name": "Zap Cannon",
@@ -1433,7 +1577,8 @@
   "category": "special",
   "min_level": 40,
   "status": "paralysis",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 2
  },
  "icy_wind": {
   "name": "Icy Wind",
@@ -1444,7 +1589,8 @@
   "category": "special",
   "min_level": 20,
   "stat_changes": [{"stat": "spe", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 2
  },
  "frost_breath": {
   "name": "Frost Breath",
@@ -1454,7 +1600,8 @@
   "accuracy": 90,
   "category": "special",
   "min_level": 25,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 5
  },
  "ice_punch": {
   "name": "Ice Punch",
@@ -1465,7 +1612,8 @@
   "category": "physical",
   "min_level": 25,
   "status": "freeze",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 1
  },
  "low_sweep": {
   "name": "Low Sweep",
@@ -1476,7 +1624,8 @@
   "category": "physical",
   "min_level": 18,
   "stat_changes": [{"stat": "spe", "stages": -1, "target": "target"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 5
  },
  "submission": {
   "name": "Submission",
@@ -1486,7 +1635,8 @@
   "accuracy": 80,
   "category": "physical",
   "min_level": 25,
-  "recoil": 0.25
+  "recoil": 0.25,
+  "generation": 1
  },
  "drain_punch": {
   "name": "Drain Punch",
@@ -1496,7 +1646,8 @@
   "accuracy": 100,
   "category": "physical",
   "min_level": 30,
-  "drain": 0.5
+  "drain": 0.5,
+  "generation": 4
  },
  "cross_chop": {
   "name": "Cross Chop",
@@ -1506,7 +1657,8 @@
   "accuracy": 80,
   "category": "physical",
   "min_level": 35,
-  "high_crit": true
+  "high_crit": true,
+  "generation": 2
  },
  "cross_poison": {
   "name": "Cross Poison",
@@ -1518,7 +1670,8 @@
   "min_level": 28,
   "high_crit": true,
   "status": "poison",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 4
  },
  "sludge_wave": {
   "name": "Sludge Wave",
@@ -1529,7 +1682,8 @@
   "category": "special",
   "min_level": 42,
   "status": "poison",
-  "status_chance": 10
+  "status_chance": 10,
+  "generation": 5
  },
  "smack_down": {
   "name": "Smack Down",
@@ -1538,7 +1692,8 @@
   "power": 50,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 15
+  "min_level": 15,
+  "generation": 5
  },
  "silver_wind": {
   "name": "Silver Wind",
@@ -1555,7 +1710,8 @@
    {"stat": "spd", "stages": 1, "target": "self"},
    {"stat": "spe", "stages": 1, "target": "self"}
   ],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 3
  },
  "shadow_punch": {
   "name": "Shadow Punch",
@@ -1564,7 +1720,8 @@
   "power": 60,
   "accuracy": null,
   "category": "physical",
-  "min_level": 18
+  "min_level": 18,
+  "generation": 3
  },
  "knock_off": {
   "name": "Knock Off",
@@ -1573,7 +1730,8 @@
   "power": 65,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 3
  },
  "steel_wing": {
   "name": "Steel Wing",
@@ -1584,7 +1742,8 @@
   "category": "physical",
   "min_level": 20,
   "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}],
-  "stat_chance": 10
+  "stat_chance": 10,
+  "generation": 2
  },
  "draco_meteor": {
   "name": "Draco Meteor",
@@ -1595,7 +1754,8 @@
   "category": "special",
   "min_level": 50,
   "stat_changes": [{"stat": "spa", "stages": -2, "target": "self"}],
-  "stat_chance": 100
+  "stat_chance": 100,
+  "generation": 4
  },
  "toxic": {
   "name": "Toxic",
@@ -1606,7 +1766,8 @@
   "category": "status",
   "min_level": 20,
   "status": "toxic",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "will_o_wisp": {
   "name": "Will-O-Wisp",
@@ -1617,7 +1778,8 @@
   "category": "status",
   "min_level": 18,
   "status": "burn",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 3
  },
  "thunder_wave": {
   "name": "Thunder Wave",
@@ -1628,7 +1790,8 @@
   "category": "status",
   "min_level": 16,
   "status": "paralysis",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "sleep_powder": {
   "name": "Sleep Powder",
@@ -1639,7 +1802,8 @@
   "category": "status",
   "min_level": 15,
   "status": "sleep",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "growl": {
   "name": "Growl",
@@ -1649,7 +1813,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 3,
-  "stat_changes": [{"stat": "atk", "stages": -1, "target": "target"}]
+  "stat_changes": [{"stat": "atk", "stages": -1, "target": "target"}],
+  "generation": 1
  },
  "tail_whip": {
   "name": "Tail Whip",
@@ -1659,7 +1824,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 3,
-  "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}]
+  "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}],
+  "generation": 1
  },
  "screech": {
   "name": "Screech",
@@ -1669,7 +1835,8 @@
   "accuracy": 85,
   "category": "status",
   "min_level": 20,
-  "stat_changes": [{"stat": "def", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "def", "stages": -2, "target": "target"}],
+  "generation": 1
  },
  "swords_dance": {
   "name": "Swords Dance",
@@ -1679,7 +1846,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 25,
-  "stat_changes": [{"stat": "atk", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "atk", "stages": 2, "target": "self"}],
+  "generation": 1
  },
  "charm": {
   "name": "Charm",
@@ -1689,7 +1857,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 12,
-  "stat_changes": [{"stat": "atk", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "atk", "stages": -2, "target": "target"}],
+  "generation": 2
  },
  "cotton_spore": {
   "name": "Cotton Spore",
@@ -1699,7 +1868,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 18,
-  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}],
+  "generation": 2
  },
  "agility": {
   "name": "Agility",
@@ -1709,7 +1879,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 22,
-  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}],
+  "generation": 1
  },
  "calm_mind": {
   "name": "Calm Mind",
@@ -1722,7 +1893,8 @@
   "stat_changes": [
    {"stat": "spa", "stages": 1, "target": "self"},
    {"stat": "spd", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 3
  },
  "iron_defense": {
   "name": "Iron Defense",
@@ -1732,7 +1904,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 24,
-  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}],
+  "generation": 3
  },
  "nasty_plot": {
   "name": "Nasty Plot",
@@ -1742,7 +1915,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 26,
-  "stat_changes": [{"stat": "spa", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "spa", "stages": 2, "target": "self"}],
+  "generation": 4
  },
  "dragon_dance": {
   "name": "Dragon Dance",
@@ -1755,7 +1929,8 @@
   "stat_changes": [
    {"stat": "atk", "stages": 1, "target": "self"},
    {"stat": "spe", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 3
  },
  "bulk_up": {
   "name": "Bulk Up",
@@ -1768,7 +1943,8 @@
   "stat_changes": [
    {"stat": "atk", "stages": 1, "target": "self"},
    {"stat": "def", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 3
  },
  "confide": {
   "name": "Confide",
@@ -1778,7 +1954,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 8,
-  "stat_changes": [{"stat": "spa", "stages": -1, "target": "target"}]
+  "stat_changes": [{"stat": "spa", "stages": -1, "target": "target"}],
+  "generation": 6
  },
  "metal_sound": {
   "name": "Metal Sound",
@@ -1788,7 +1965,8 @@
   "accuracy": 85,
   "category": "status",
   "min_level": 24,
-  "stat_changes": [{"stat": "spd", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "spd", "stages": -2, "target": "target"}],
+  "generation": 3
  },
  "recover": {
   "name": "Recover",
@@ -1798,7 +1976,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 33,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 1
  },
  "roost": {
   "name": "Roost",
@@ -1808,7 +1987,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 27,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 4
  },
  "synthesis": {
   "name": "Synthesis",
@@ -1818,7 +1998,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 31,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 2
  },
  "withdraw": {
   "name": "Withdraw",
@@ -1828,7 +2009,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 4,
-  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}],
+  "generation": 1
  },
  "string_shot": {
   "name": "String Shot",
@@ -1838,7 +2020,8 @@
   "accuracy": 95,
   "category": "status",
   "min_level": 1,
-  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}],
+  "generation": 1
  },
  "rock_polish": {
   "name": "Rock Polish",
@@ -1848,7 +2031,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}],
+  "generation": 4
  },
  "shore_up": {
   "name": "Shore Up",
@@ -1858,7 +2042,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 29,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 7
  },
  "haze": {
   "name": "Haze",
@@ -1868,7 +2053,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "reset_stats": true
+  "reset_stats": true,
+  "generation": 1
  },
  "curse": {
   "name": "Curse",
@@ -1879,7 +2065,8 @@
   "category": "status",
   "min_level": 30,
   "status": "curse",
-  "curse": true
+  "curse": true,
+  "generation": 2
  },
  "harden": {
   "name": "Harden",
@@ -1889,7 +2076,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 5,
-  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}],
+  "generation": 1
  },
  "defense_curl": {
   "name": "Defense Curl",
@@ -1899,7 +2087,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 3,
-  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 1, "target": "self"}],
+  "generation": 1
  },
  "howl": {
   "name": "Howl",
@@ -1909,7 +2098,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 8,
-  "stat_changes": [{"stat": "atk", "stages": 1, "target": "self"}]
+  "stat_changes": [{"stat": "atk", "stages": 1, "target": "self"}],
+  "generation": 3
  },
  "growth": {
   "name": "Growth",
@@ -1922,7 +2112,8 @@
   "stat_changes": [
    {"stat": "atk", "stages": 1, "target": "self"},
    {"stat": "spa", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 1
  },
  "shell_smash": {
   "name": "Shell Smash",
@@ -1938,7 +2129,8 @@
    {"stat": "spe", "stages": 2, "target": "self"},
    {"stat": "def", "stages": -1, "target": "self"},
    {"stat": "spd", "stages": -1, "target": "self"}
-  ]
+  ],
+  "generation": 5
  },
  "leer": {
   "name": "Leer",
@@ -1948,7 +2140,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 5,
-  "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}]
+  "stat_changes": [{"stat": "def", "stages": -1, "target": "target"}],
+  "generation": 1
  },
  "scary_face": {
   "name": "Scary Face",
@@ -1958,7 +2151,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 10,
-  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "spe", "stages": -2, "target": "target"}],
+  "generation": 2
  },
  "tickle": {
   "name": "Tickle",
@@ -1971,7 +2165,8 @@
   "stat_changes": [
    {"stat": "atk", "stages": -1, "target": "target"},
    {"stat": "def", "stages": -1, "target": "target"}
-  ]
+  ],
+  "generation": 3
  },
  "glare": {
   "name": "Glare",
@@ -1982,7 +2177,8 @@
   "category": "status",
   "min_level": 14,
   "status": "paralysis",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "soft_boiled": {
   "name": "Soft-Boiled",
@@ -1992,7 +2188,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 33,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 1
  },
  "slack_off": {
   "name": "Slack Off",
@@ -2002,7 +2199,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 34,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 3
  },
  "morning_sun": {
   "name": "Morning Sun",
@@ -2012,7 +2210,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 29,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 2
  },
  "amnesia": {
   "name": "Amnesia",
@@ -2022,7 +2221,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 24,
-  "stat_changes": [{"stat": "spd", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "spd", "stages": 2, "target": "self"}],
+  "generation": 1
  },
  "barrier": {
   "name": "Barrier",
@@ -2032,7 +2232,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}],
+  "generation": 1
  },
  "cosmic_power": {
   "name": "Cosmic Power",
@@ -2045,7 +2246,8 @@
   "stat_changes": [
    {"stat": "def", "stages": 1, "target": "self"},
    {"stat": "spd", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 3
  },
  "hypnosis": {
   "name": "Hypnosis",
@@ -2056,7 +2258,8 @@
   "category": "status",
   "min_level": 15,
   "status": "sleep",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "acid_armor": {
   "name": "Acid Armor",
@@ -2066,7 +2269,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 22,
-  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "def", "stages": 2, "target": "self"}],
+  "generation": 1
  },
  "poison_gas": {
   "name": "Poison Gas",
@@ -2077,7 +2281,8 @@
   "category": "status",
   "min_level": 10,
   "status": "poison",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "poison_powder": {
   "name": "Poison Powder",
@@ -2088,7 +2293,8 @@
   "category": "status",
   "min_level": 8,
   "status": "poison",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "stun_spore": {
   "name": "Stun Spore",
@@ -2099,7 +2305,8 @@
   "category": "status",
   "min_level": 12,
   "status": "paralysis",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "spore": {
   "name": "Spore",
@@ -2110,7 +2317,8 @@
   "category": "status",
   "min_level": 30,
   "status": "sleep",
-  "status_chance": 100
+  "status_chance": 100,
+  "generation": 1
  },
  "quiver_dance": {
   "name": "Quiver Dance",
@@ -2124,7 +2332,8 @@
    {"stat": "spa", "stages": 1, "target": "self"},
    {"stat": "spd", "stages": 1, "target": "self"},
    {"stat": "spe", "stages": 1, "target": "self"}
-  ]
+  ],
+  "generation": 5
  },
  "heal_order": {
   "name": "Heal Order",
@@ -2134,7 +2343,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 33,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 4
  },
  "feather_dance": {
   "name": "Feather Dance",
@@ -2144,7 +2354,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 16,
-  "stat_changes": [{"stat": "atk", "stages": -2, "target": "target"}]
+  "stat_changes": [{"stat": "atk", "stages": -2, "target": "target"}],
+  "generation": 3
  },
  "autotomize": {
   "name": "Autotomize",
@@ -2154,7 +2365,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 24,
-  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}]
+  "stat_changes": [{"stat": "spe", "stages": 2, "target": "self"}],
+  "generation": 5
  },
  "baby_doll_eyes": {
   "name": "Baby-Doll Eyes",
@@ -2165,7 +2377,8 @@
   "category": "status",
   "min_level": 10,
   "priority": 1,
-  "stat_changes": [{"stat": "atk", "stages": -1, "target": "target"}]
+  "stat_changes": [{"stat": "atk", "stages": -1, "target": "target"}],
+  "generation": 6
  },
  "moonlight": {
   "name": "Moonlight",
@@ -2175,7 +2388,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 29,
-  "heal": 0.5
+  "heal": 0.5,
+  "generation": 2
  },
  "mean_look": {
   "name": "Mean Look",
@@ -2185,7 +2399,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "trap": true
+  "trap": true,
+  "generation": 2
  },
  "spider_web": {
   "name": "Spider Web",
@@ -2195,7 +2410,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "trap": true
+  "trap": true,
+  "generation": 2
  },
  "rollout": {
   "name": "Rollout",
@@ -2204,7 +2420,8 @@
   "power": 30,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 10
+  "min_level": 10,
+  "generation": 2
  },
  "mimic": {
   "name": "Mimic",
@@ -2214,7 +2431,8 @@
   "accuracy": null,
   "category": "status",
   "min_level": 10,
-  "mimic": true
+  "mimic": true,
+  "generation": 1
  },
  "double_hit": {
   "name": "Double Hit",
@@ -2223,7 +2441,8 @@
   "power": 70,
   "accuracy": 90,
   "category": "physical",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 4
  },
  "twin_beam": {
   "name": "Twin Beam",
@@ -2232,7 +2451,8 @@
   "power": 80,
   "accuracy": 100,
   "category": "special",
-  "min_level": 20
+  "min_level": 20,
+  "generation": 9
  },
  "hyper_drill": {
   "name": "Hyper Drill",
@@ -2241,7 +2461,8 @@
   "power": 100,
   "accuracy": 100,
   "category": "physical",
-  "min_level": 40
+  "min_level": 40,
+  "generation": 9
  },
  "taunt": {
   "name": "Taunt",
@@ -2251,7 +2472,8 @@
   "accuracy": 100,
   "category": "status",
   "min_level": 15,
-  "taunt": true
+  "taunt": true,
+  "generation": 3
  },
  "dragon_cheer": {
   "name": "Dragon Cheer",
@@ -2261,6 +2483,19 @@
   "accuracy": null,
   "category": "status",
   "min_level": 20,
-  "crit_boost": 1
+  "crit_boost": 1,
+  "generation": 9
+ },
+ "fake_out": {
+  "name": "Fake Out",
+  "name_de": "Trugschlag",
+  "type": "normal",
+  "power": 40,
+  "accuracy": 100,
+  "category": "physical",
+  "min_level": 1,
+  "priority": 3,
+  "flinch_chance": 100,
+  "generation": 3
  }
 }
