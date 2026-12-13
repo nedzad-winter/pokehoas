@@ -209,6 +209,20 @@ def _compatible_by_type(species: dict[str, Any], tm_key: str) -> bool:
     return stat >= rules["min_offense"]
 
 
+def generation_of(move: str) -> int:
+    # Generation that introduced the move (`generation` in data/moves.json; 1 if unknown).
+    return int(moves_mod.get(move).get("generation", 1))
+
+
+def allowed(user_id: str | None, move: str) -> bool:
+    # Attack lock (db.MOVE_LOCK_MODES): 'unlocked' allows everything, otherwise the
+    # move's generation must be unlocked for this player (achievements.move_generations).
+    if user_id is None or db.user_move_lock(user_id) == "unlocked":
+        return True
+    from . import achievements  # local import: achievements imports db and trainers
+    return generation_of(move) in achievements.move_generations(user_id)
+
+
 def teachable(owned: dict[str, Any], tm_key: str) -> bool:
     """False if the Pokemon is too low level, cannot learn the move (see
     `compatible`) or already knows it (from its own learnset or an earlier TM).
@@ -218,6 +232,8 @@ def teachable(owned: dict[str, Any], tm_key: str) -> bool:
     move = move_key(tm_key)
     free = god_mode.active(owned.get("user_id"))  # god mode: no level / type rules
     if owned["level"] < min_level(tm_key) and not free:
+        return False
+    if not free and not allowed(owned.get("user_id"), move):
         return False
     if move in taught_moves(owned):
         return False
@@ -281,6 +297,12 @@ def teach(user_id: str, owned_id: int, tm_key: str) -> dict[str, Any]:
             status_code=400,
             detail=i18n.t(lang, "error.tm_level_too_low", name=name,
                           move=move_name(tm_key, lang), level=min_level(tm_key)),
+        )
+    if not free and not allowed(user_id, move):
+        raise HTTPException(
+            status_code=400,
+            detail=i18n.t(lang, "error.tm_generation_locked", name=name,
+                          move=move_name(tm_key, lang)),
         )
     if not compatible(species, tm_key) and not free:
         raise HTTPException(

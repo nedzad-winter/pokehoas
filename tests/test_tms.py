@@ -49,6 +49,8 @@ def expect_error(label: str, fn, *args) -> None:
 db.init_db()
 seed.seed_from_fallback()
 alice = db.upsert_user("alice", "Alice")
+# Attacken-Sperre aus: die Tests unten pruefen das Beibringen, nicht die Sperre.
+db.set_user_move_lock("alice", "unlocked")
 bob = db.upsert_user("bob", "Bob")
 
 pika = db.query_one("SELECT * FROM species WHERE name = 'pikachu'")
@@ -272,6 +274,13 @@ check("Die bisherigen Attacken bleiben stehen",
       selected == ["thunderbolt", "quick_attack", "brick_break"], selected)
 check("Es bleiben maximal vier Attacken", len(selected) <= moves_mod.MAX_MOVES, selected)
 check("Der Rueckgabewert meldet die automatische Auswahl", result["selected"] is True, result)
+# Attacken-Sperre Region: Gen-4-TM (Karateschlag) darf nicht gelehrt werden.
+db.set_user_move_lock("alice", "region")
+expect_error("Region-Sperre: Gen-4-TM wird nicht beigebracht",
+             tms.teach, "alice", pika_id, "tm_brick_break")
+check("Region-Sperre: Gen-4-TM ist kein Ziel im Beutel",
+      pika_id not in [t["owned_id"] for t in tms.targets_for("alice", "tm_brick_break")])
+db.set_user_move_lock("alice", "unlocked")
 
 expect_error("Dieselbe Attacke ein zweites Mal wird abgelehnt",
              tms.teach, "alice", pika_id, brick_tm)

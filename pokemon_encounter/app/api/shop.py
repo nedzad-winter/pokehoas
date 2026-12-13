@@ -11,7 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-from .. import battle, db, economy, evolution, evs, god_mode, held_items, medicine, mega, moves, tms
+from .. import achievements, battle, db, economy, evolution, evs, god_mode, held_items, medicine, mega, moves, tms
 from ..auth import get_current_user
 
 router = APIRouter(prefix="/api", tags=["economy"])
@@ -50,6 +50,8 @@ def shop(current_user: dict = Depends(get_current_user)) -> dict[str, Any]:
     stones = mega.available_stones()
     # God mode (app/god_mode.py): every item is for sale and free.
     free = god_mode.active(user_id)
+    move_lock = db.user_move_lock(user_id)
+    unlocked = None if (free or move_lock == "unlocked") else achievements.move_generations(user_id)
     items = [
         {
             "key": item["key"],
@@ -64,14 +66,19 @@ def shop(current_user: dict = Depends(get_current_user)) -> dict[str, Any]:
             "number": item.get("number"),
             "move_type": moves.all_moves().get(item["move"], {}).get("type") if item.get("move") else None,
             "move_level": moves.all_moves().get(item["move"], {}).get("min_level") if item.get("move") else None,
+            "move_generation": moves.all_moves().get(item["move"], {}).get("generation", 1) if item.get("move") else None,
             "owned": owned.get(item["key"], 0),
             # How many own Pokémon could use this item (evolution items only).
             "usable_count": len(usable.get(item["key"], [])),
         }
         for item in economy.catalog()
         if (free or economy.is_buyable(item)) and (not mega.is_stone(item["key"]) or item["key"] in stones)
+        and (unlocked is None or item["category"] != tms.CATEGORY
+             or moves.all_moves().get(item.get("move"), {}).get("generation", 1) in unlocked)
     ]
-    return {"money": economy.balance(user_id), "items": items, "god_mode": free}
+    return {"money": economy.balance(user_id), "items": items, "god_mode": free,
+            "move_lock": move_lock,
+            "unlocked_generations": sorted(unlocked) if unlocked is not None else None}
 
 
 @router.post("/shop/buy")
