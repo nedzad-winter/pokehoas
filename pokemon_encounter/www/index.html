@@ -1415,6 +1415,18 @@ function wireRegionLockSelect(selectId, onChange, descPrefix = 'region_lock.desc
   };
 }
 
+// Attack lock (per player, see achievements.move_generations): dropdown + description.
+const MOVE_LOCK_MODES = ['unlocked', 'region', 'previous_region'];
+function moveLockHtml(selectId, current) {
+  return `
+    <label class="muted" for="${selectId}">${tr('move_lock.title')}</label>
+    <div class="muted">${tr('move_lock.hint')}</div>
+    <select id="${selectId}" style="margin-top:6px">
+      ${MOVE_LOCK_MODES.map(m => `<option value="${m}"${m === current ? ' selected' : ''}>${esc(tr('move_lock.' + m))}</option>`).join('')}
+    </select>
+    <div class="muted" id="${selectId}Desc" style="margin-top:6px">${tr('move_lock.desc.' + current)}</div>`;
+}
+
 // Battle style (per player, see battle.py shift_offer): dropdown + description.
 const BATTLE_STYLES = ['set', 'shift'];
 function battleStyleHtml(selectId, current) {
@@ -1537,6 +1549,7 @@ async function renderGeneralSettings(me) {
   el.innerHTML = `<div class="card">
     <h3 style="margin-top:0">${tr('settings.gameplay_title')}</h3>
     ${regionLockHtml('regionLockPick', me.region_lock)}
+    <div style="margin-top:14px">${moveLockHtml('moveLockPick', me.move_lock)}</div>
     <div style="margin-top:14px">${battleStyleHtml('battleStylePick', me.battle_style)}</div>
     <div style="margin-top:14px">${gymDifficultyHtml('gymDifficultyPick', me.gym_difficulty)}</div>
     <div style="margin-top:14px">${animationSpeedHtml('animationSpeedPick', me.animation_speed)}</div>
@@ -1577,6 +1590,10 @@ async function renderGeneralSettings(me) {
     try { await api('/api/users/me/region-lock', { method: 'PUT', body: JSON.stringify({ region_lock: mode }) }); }
     catch (e) { uiAlert(e.message); renderGeneralSettings(); }
   });
+  wireRegionLockSelect('moveLockPick', async mode => {
+    try { await api('/api/users/me/move-lock', { method: 'PUT', body: JSON.stringify({ move_lock: mode }) }); }
+    catch (e) { uiAlert(e.message); renderGeneralSettings(); }
+  }, 'move_lock.desc.');
   wireRegionLockSelect('battleStylePick', async style => {
     try { await api('/api/users/me/battle-style', { method: 'PUT', body: JSON.stringify({ battle_style: style }) }); }
     catch (e) { uiAlert(e.message); renderGeneralSettings(); }
@@ -3223,6 +3240,7 @@ function sectionFilterHtml(groups, active) {
 
 let shopSection = '';
 let shopTmType = '';
+let shopTmGen = 0;  // filtre de génération des CT (0 = toutes)
 let bagSection = '';
 
 // -------------------------------------------------------------- Seitenweise
@@ -3279,6 +3297,18 @@ function wireSectionFilter(el, set) {
   });
 }
 
+// Filtre de génération des CT : seulement les générations présentes dans la liste
+// reçue du serveur, donc masquées tant qu'elles ne sont pas débloquées.
+function genFilterHtml(items) {
+  const gens = [...new Set(items.map(it => it.move_generation).filter(Boolean))].sort((a, b) => a - b);
+  if (gens.length < 2) return '';
+  return `<div class="card row span-all" style="flex-wrap:wrap; margin-bottom:8px">
+    <span class="muted">${tr('shop.gen_section')}</span>
+    <button class="ghost action tmGenBtn${shopTmGen === 0 ? ' active' : ''}" data-tmgen="0">${esc(tr('shop.section_all'))}</button>
+    ${gens.map(g => `<button class="ghost action tmGenBtn${shopTmGen === g ? ' active' : ''}" data-tmgen="${g}">${esc(tr('auto_rules.generation', { n: g }))}</button>`).join('')}
+  </div>`;
+}
+
 async function renderShop() {
   const el = $('#tab-shop');
   const shop = await api('/api/shop');
@@ -3292,13 +3322,15 @@ async function renderShop() {
     sectionFilterHtml(groups, shopSection) +
     shown.map(([cat, allItems]) => {
       const isTm = cat === 'tm';
-      const items = isTm && shopTmType ? allItems.filter(it => it.move_type === shopTmType) : allItems;
-      const pagerKey = 'shop:' + cat + (isTm ? ':' + shopTmType : '');
+      const byType = isTm && shopTmType ? allItems.filter(it => it.move_type === shopTmType) : allItems;
+      const items = isTm && shopTmGen ? byType.filter(it => it.move_generation === shopTmGen) : byType;
+      const pagerKey = 'shop:' + cat + (isTm ? ':' + shopTmType + ':' + shopTmGen : '');
       const { items: page, page: pageNo, totalPages } = pageSlice(pagerKey, items);
       return `
       <h3>${esc(itemCategoryLabel(cat))}</h3>
       ${isTm ? `<div class="atk-type-bar" style="margin-bottom:8px">${TYPES.map(k =>
         `<button class="atk-type-btn${shopTmType === k ? ' active' : ''}" data-tmtype="${esc(k)}" title="${esc(typeLabel(k))}" aria-label="${esc(typeLabel(k))}">${typePill(k)}</button>`).join('')}</div>` : ''}
+      ${isTm ? genFilterHtml(allItems) : ''}
       ${items.length ? '' : `<div class="card muted">${tr('shop.tm_none_match_type')}</div>`}
       ${page.map(it => `<div class="card row" data-item="${esc(it.key)}">
         ${it.sprite_url ? `<img class="item-icon itemInfoTrigger" style="cursor:pointer" src="${esc(it.sprite_url)}" alt="" onerror="this.style.display='none'">` : ''}
@@ -3315,6 +3347,10 @@ async function renderShop() {
       ${pagerHtml(pagerKey, pageNo, totalPages)}`;
     }).join('');
 
+  el.querySelectorAll('.tmGenBtn').forEach(b => b.onclick = () => {
+    shopTmGen = Number(b.dataset.tmgen);
+    render('shop');
+  });
   wireSectionFilter(el, section => { shopSection = section; render('shop'); });
   el.querySelectorAll('[data-tmtype]').forEach(b => b.onclick = () => {
     shopTmType = shopTmType === b.dataset.tmtype ? '' : b.dataset.tmtype;
