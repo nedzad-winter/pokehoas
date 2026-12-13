@@ -5556,15 +5556,18 @@ const evolutionRequirement = (transition, species = []) => {
     known_move: tr('evolution.known_move'), party_species: tr('evolution.party_species'),
   };
   const readable = (value, table) => (NAME_TABLES[table] || {})[value] || String(value).replaceAll('_', ' ');
+  const pair = (label, value) => tr('evolution.pair', { label, value });
+  const TIME_KEYS = { day: 'evolution.time_day', night: 'evolution.time_night' };
   Object.entries(transition.conditions || {}).forEach(([key, value]) => {
     if (key === 'friendship') parts.push(tr('evolution.friendship'));
     else if (key === 'steps') parts.push(tr('evolution.steps'));
-    else if (key === 'known_move') parts.push(`${labels[key]}: ${readable(value, 'moves')}`);
-    else if (key === 'held_item') parts.push(`${labels[key]}: ${readable(value, 'items')}`);
+    else if (key === 'time_of_day') parts.push(pair(labels[key], TIME_KEYS[value] ? tr(TIME_KEYS[value]) : value));
+    else if (key === 'known_move') parts.push(pair(labels[key], readable(value, 'moves')));
+    else if (key === 'held_item') parts.push(pair(labels[key], readable(value, 'items')));
     else if (key === 'party_species') {
       const mon = species.find(item => item.name === value);
-      parts.push(`${labels[key]}: ${mon ? speciesName(mon) : value}`);
-    } else parts.push(`${labels[key] || key}: ${value}`);
+      parts.push(pair(labels[key], mon ? speciesName(mon) : value));
+    } else parts.push(pair(labels[key] || key, value));
   });
   if (!parts.length) parts.push(
     transition.trigger === 'trade' ? tr('evolution.trade')
