@@ -79,6 +79,10 @@ class RegionLockChoice(BaseModel):
     region_lock: str
 
 
+class MoveLockChoice(BaseModel):
+    move_lock: str
+
+
 class BattleStyleChoice(BaseModel):
     battle_style: str
 
@@ -147,6 +151,8 @@ def me(
         "language": current_user["language"],
         "region_lock": db.user_region_lock(current_user["id"]),
         "region_lock_modes": list(db.REGION_LOCK_MODES),
+        "move_lock": db.user_move_lock(current_user["id"]),
+        "move_lock_modes": list(db.MOVE_LOCK_MODES),
         "battle_style": db.user_battle_style(current_user["id"]),
         "battle_styles": list(db.BATTLE_STYLES),
         "gym_difficulty": db.user_gym_difficulty(current_user["id"]),
@@ -225,6 +231,19 @@ def set_region_lock(
         )
     user = db.set_user_region_lock(current_user["id"], payload.region_lock)
     return {"region_lock": user["region_lock"]}
+
+
+@router.put("/users/me/move-lock")
+def set_move_lock(
+    payload: MoveLockChoice, current_user: dict = Depends(get_current_user)
+) -> dict[str, Any]:
+    if payload.move_lock not in db.MOVE_LOCK_MODES:
+        raise HTTPException(
+            status_code=400,
+            detail=i18n.t(current_user["language"], "error.invalid_move_lock"),
+        )
+    user = db.set_user_move_lock(current_user["id"], payload.move_lock)
+    return {"move_lock": user["move_lock"]}
 
 
 @router.put("/users/me/battle-style")

@@ -714,8 +714,8 @@ def elite_four_and_champion_defeated(user_id: str) -> int:
     )
 
 
-def _generations_for_user(user_id: str) -> set[int]:
-    mode = db.user_region_lock(user_id)
+def _generations_for_user(user_id: str, mode: str | None = None) -> set[int]:
+    mode = db.user_region_lock(user_id) if mode is None else mode
     total = len(trainers.regions())
     if mode == "unlocked":
         return set(range(1, total + 1))
@@ -725,6 +725,13 @@ def _generations_for_user(user_id: str) -> set[int]:
         if unlocks is not None and region_cleared(user_id, region["key"]):
             generations.add(unlocks)
     return generations
+
+
+def move_generations(user_id: str) -> set[int]:
+    """Generations whose attacks this user may buy as TMs and teach by TM
+    (see tms.teachable and api/shop.py). Uses the attack lock mode
+    (db.MOVE_LOCK_MODES, default 'region'); level-up learning is never locked."""
+    return _generations_for_user(user_id, db.user_move_lock(user_id))
 
 
 def perks(user_id: str) -> dict[str, Any]:
