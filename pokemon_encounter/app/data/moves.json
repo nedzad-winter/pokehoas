@@ -2486,16 +2486,15 @@
   "crit_boost": 1,
   "generation": 9
  },
- "fake_out": {
-  "name": "Fake Out",
+ "false_swipe": {
+  "name": "False Swipe",
   "name_de": "Trugschlag",
   "type": "normal",
   "power": 40,
   "accuracy": 100,
   "category": "physical",
   "min_level": 1,
-  "priority": 3,
-  "flinch_chance": 100,
-  "generation": 3
+  "leaves_1hp": true,
+  "generation": 2
  }
 }

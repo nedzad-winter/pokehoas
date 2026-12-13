@@ -380,6 +380,7 @@
   "ember": {"de": "Glut", "es": "Ascuas", "fr": "Flammèche", "it": "Braciere", "ja": "ひのこ", "ko": "불꽃세례"},
   "energy_ball": {"de": "Energieball", "es": "Energibola", "fr": "Éco-Sphère", "it": "Energipalla", "ja": "エナジーボール", "ko": "에너지볼"},
   "fairy_wind": {"de": "Feenbrise", "es": "Viento Feérico", "fr": "Vent Féérique", "it": "Vento di Fata", "ja": "ようせいのかぜ", "ko": "요정의바람"},
+  "false_swipe": {"fr": "Faux-Chage"},
   "feather_dance": {"de": "Daunenreigen", "es": "Danza Pluma", "fr": "Danse Plumes", "it": "Danzadipiume", "ja": "フェザーダンス", "ko": "깃털댄스"},
   "feint_attack": {"de": "Finte", "es": "Finta", "fr": "Feinte", "it": "Finta", "ja": "だましうち", "ko": "속여때리기"},
   "fire_blast": {"de": "Feuersturm", "es": "Llamarada", "fr": "Déflagration", "it": "Fuocobomba", "ja": "だいもんじ", "ko": "불대문자"},

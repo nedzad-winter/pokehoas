@@ -1,6 +1,6 @@
 """Ajoute le champ `generation` (génération d'introduction) à chaque attaque de
 pokemon_encounter/app/data/moves.json, d'après PokeAPI (/move/{nom}), et ajoute
-Faux-Chage (fake_out) si elle manque.
+Faux-Chage (false_swipe) si elle manque.
 
 Le fichier n'est PAS réécrit par json.dumps : on insère seulement les lignes
 nécessaires, pour que le diff ne montre que les vraies modifications.
@@ -23,10 +23,10 @@ MOVES = ROOT / "pokemon_encounter" / "app" / "data" / "moves.json"
 POKEAPI = "https://pokeapi.co/api/v2/move"
 ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8, "ix": 9}
 ENTRY_OPEN = re.compile(r'^ "([a-z0-9_]+)": \{$')
-FAKE_OUT = {
-    "name": "Fake Out", "name_de": "Trugschlag", "type": "normal", "power": 40,
-    "accuracy": 100, "category": "physical", "min_level": 1, "priority": 3,
-    "flinch_chance": 100,
+FALSE_SWIPE = {
+    "name": "False Swipe", "name_de": "Trugschlag", "type": "normal",
+    "power": 40, "accuracy": 100, "category": "physical", "min_level": 1,
+    "leaves_1hp": True,
 }
 
 
@@ -48,7 +48,7 @@ def main() -> int:
     crlf = "\r\n" in raw
     text = raw.replace("\r\n", "\n")
     moves = json.loads(text)
-    keys = list(moves) + ([] if "fake_out" in moves else ["fake_out"])
+    keys = list(moves) + ([] if "false_swipe" in moves else ["false_swipe"])
 
     gens: dict[str, int] = {}
     missing: list[str] = []
@@ -83,13 +83,13 @@ def main() -> int:
             continue
         out.append(line)
 
-    if "fake_out" not in moves:
+    if "false_swipe" not in moves:
         close = len(out) - 1 - out[::-1].index("}")
         assert out[close - 1] == " }", f"fin de fichier inattendue : {out[close - 1]!r}"
         out[close - 1] = " },"
-        fields = dict(FAKE_OUT, generation=gens["fake_out"])
+        fields = dict(FALSE_SWIPE, generation=gens["false_swipe"])
         items = list(fields.items())
-        block = [' "fake_out": {']
+        block = [' "false_swipe": {']
         for n, (name, value) in enumerate(items):
             comma = "," if n < len(items) - 1 else ""
             block.append(f"  {json.dumps(name)}: {json.dumps(value, ensure_ascii=False)}{comma}")
