@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.4-beta
+
+Attack lock, TM generation filter and evolution card improvements, all by **@vicdilou** – thank you!
+
+- New "Attack lock" setting (under region lock): restrict which move generations can be used.
+  Off by default, so nothing changes for existing players. Admins can edit it per account.
+- TMs: locked by the move's generation (buying and teaching); the shop hides locked TMs and
+  offers a generation filter.
+- Fix: False Swipe never knocks out the target (leaves 1 HP); its TM costs 20000.
+- AttackDex: search matches the displayed (translated) move name.
+- Evolution card: centered names, "owned" badge, translated time of day, items and use-move,
+  French label spacing.
+
 ## 1.5.3-beta
 
 Interface improvements and a fix, all by **@vicdilou** – thank you!
