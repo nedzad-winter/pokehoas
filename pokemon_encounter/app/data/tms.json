@@ -905,6 +905,12 @@
       "number": 119,
       "move": "dragon_cheer",
       "price": 5000
+    },
+    {
+      "key": "tm_false_swipe",
+      "number": 120,
+      "move": "false_swipe",
+      "price": 20000
     }
   ],
   "gym_tms": {

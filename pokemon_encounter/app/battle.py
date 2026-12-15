@@ -1210,6 +1210,9 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
             and held_items.effect_of(defender.held_item) == "focus_sash"):
         dealt = defender.current_hp - 1
         sash = True
+    # False Swipe (leaves_1hp): the hit never knocks the target out, it stays at 1 HP.
+    if move.get("leaves_1hp") and dealt >= defender.current_hp:
+        dealt = max(0, defender.current_hp - 1)
     dealt = min(dealt, defender.current_hp)
     _hurt(defender, dealt)
 

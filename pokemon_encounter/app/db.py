@@ -961,6 +961,8 @@ def _migrate_buddy(conn: sqlite3.Connection) -> None:
 
 REGION_LOCK_MODES = ("unlocked", "region", "previous_region")
 DEFAULT_REGION_LOCK = "region"
+MOVE_LOCK_MODES = ("unlocked", "region", "previous_region")
+DEFAULT_MOVE_LOCK = "unlocked"
 
 
 def _migrate_region_lock(conn: sqlite3.Connection) -> None:
@@ -1470,6 +1472,7 @@ def init_db() -> None:
         _migrate_battle_history(conn)
         _migrate_buddy(conn)
         _migrate_region_lock(conn)
+        _migrate_move_lock(conn)
         _migrate_auto_heal(conn)
         _migrate_auto_rules(conn)
         _migrate_battle_style(conn)
@@ -1534,6 +1537,33 @@ def user_language(user_id: str) -> str:
 
 def set_user_language(user_id: str, language: str) -> dict[str, Any]:
     execute("UPDATE app_user SET language = ? WHERE id = ?", (language, user_id))
+    user = get_user(user_id)
+    assert user is not None
+    return user
+
+
+def _migrate_move_lock(conn: sqlite3.Connection) -> None:
+    """Attack lock mode per user (see `achievements.move_generations`),
+    idempotent and additive. Existing players keep 'unlocked': nothing changes for them."""
+    if "move_lock" not in _table_columns(conn, "app_user"):
+        conn.execute(
+            "ALTER TABLE app_user ADD COLUMN move_lock TEXT NOT NULL DEFAULT 'unlocked'"
+        )
+    conn.commit()
+
+
+def user_move_lock(user_id: str) -> str:
+    """Attack lock mode of a user (one of MOVE_LOCK_MODES): which generations
+    of attacks can be bought as TMs and taught by TM. Level-up learning is
+    never locked. Unknown users and unexpected values fall back to the default."""
+    mode = (get_user(user_id) or {}).get("move_lock")
+    return mode if mode in MOVE_LOCK_MODES else DEFAULT_MOVE_LOCK
+
+
+def set_user_move_lock(user_id: str, mode: str) -> dict[str, Any]:
+    if mode not in MOVE_LOCK_MODES:
+        raise ValueError(f"Unknown move lock mode: {mode}")
+    execute("UPDATE app_user SET move_lock = ? WHERE id = ?", (mode, user_id))
     user = get_user(user_id)
     assert user is not None
     return user
