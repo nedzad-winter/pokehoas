@@ -179,6 +179,15 @@ def get_pokedex(current_user: dict = Depends(get_current_user)) -> dict[str, Any
     }
 
 
+def _with_owned(line: dict[str, Any], user_id: str) -> dict[str, Any]:
+    """Flag each species of an evolution line that this user has in team or box."""
+    owned = {row["species_id"] for row in db.query(
+        "SELECT DISTINCT species_id FROM owned_pokemon WHERE user_id = ?", (user_id,))}
+    for species in line["species"]:
+        species["owned_now"] = species["id"] in owned
+    return line
+
+
 @router.get("/pokedex/{species_id}")
 def get_pokedex_entry(
     species_id: int, current_user: dict = Depends(get_current_user)
@@ -209,7 +218,7 @@ def get_pokedex_entry(
         "shiny_caught": bool(dex["shiny_caught"]),
         "first_seen_at": dex["first_seen_at"],
         "first_caught_at": dex["first_caught_at"],
-        "evolution_line": evolution.line_for(species_id),
+        "evolution_line": _with_owned(evolution.line_for(species_id), current_user["id"]),
         # Household-wide IV floor already unlocked for this species (new
         # spawns never roll below it, see economy.species_min_ivs).
         "min_ivs": economy.species_min_ivs(species_id),
@@ -240,7 +249,7 @@ def get_pokemon(owned_id: int, current_user: dict = Depends(get_current_user)) -
         for key, lvl in sorted(entry["level"].items(), key=lambda item: (item[1], item[0]))
         if lvl > row["level"]
     ]
-    result["evolution_line"] = evolution.line_for(row["species_id"])
+    result["evolution_line"] = _with_owned(evolution.line_for(row["species_id"]), current_user["id"])
     return result
 
 
