@@ -6702,7 +6702,7 @@ async function renderTeam() {
     const id = Number(card.dataset.id);
     card.style.cursor = 'pointer';
     card.onclick = event => {
-      if (!event.target.closest('button, select, input, .move-pill, .ability-pill')) { pokeFicheNav = null; openPokemon(id); }
+      if (!event.target.closest('button, select, input, .move-pill, .ability-pill')) { pokeFicheNav = { ids: [...body.querySelectorAll('.mon[data-id]')].map(c => Number(c.dataset.id)) }; openPokemon(id); }
     };
     const mon = t.party.find(x => x.id === id);
     card.querySelectorAll('.move-pill').forEach(pillEl => {
