@@ -263,11 +263,11 @@
   /* Fiche Pokémon / Pokédex : flèches précédent-suivant à cheval sur le bord,
      centrées en hauteur. Pas de défilement interne : c'est le fond qui défile. */
   #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { position: relative; max-height: none; overflow: visible; }
-  #pokemonOverlay, #speciesOverlay { padding-left: 22px; padding-right: 22px; }
-  button.fiche-nav-btn { position: absolute; top: 50%; margin-top: -17px; z-index: 2; width: 34px; height: 34px;
+  #pokemonOverlay, #speciesOverlay { padding-left: 48px; padding-right: 48px; }
+  button.fiche-nav-btn { position: fixed; top: 50%; margin-top: -17px; z-index: 2; width: 34px; height: 34px;
     padding: 0; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-  button.fiche-nav-prev { left: -17px; }
-  button.fiche-nav-next { right: -17px; }
+  button.fiche-nav-prev { left: 8px; }
+  button.fiche-nav-next { right: 8px; }
   #profileOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 46; overflow-y: auto; }
   .secBtn.active { border-color: var(--accent); color: var(--accent); }
   /* Auto-rule editor (Settings > Auto rules). */
@@ -324,7 +324,7 @@
   /* Desktop browsers: the Pokémon summary (own Pokémon + Pokédex entry) uses
      the available window instead of the phone-sized 640px column. */
   @media (min-width: 900px) {
-    #pokemonOverlay, #speciesOverlay { padding: 24px 32px; }
+    #pokemonOverlay, #speciesOverlay { padding: 24px 56px; }
     #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { max-width: min(1200px, 100%); max-height: none; padding: 20px 24px; }
     #pokemonOverlay .detail-head > img, #speciesOverlay .detail-head > img { width: 176px; height: 176px; }
     #pokemonOverlay .detail-grid { grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr) minmax(320px, 1.3fr); align-items: start; }
@@ -610,7 +610,27 @@
 // Ingress-compatible: everything relative to current path.
 const BASE = window.location.pathname.replace(/\/$/, '');
 document.getElementById('brandLogo').src = `${BASE}/static/img/banner.svg`;
-const api = (path, options) => fetch(BASE + path, {
+// Cache court pour la navigation dans la fiche (précharge le précédent et le suivant).
+// Vidé à chaque écriture, pour ne jamais afficher une donnée périmée.
+const FICHE_CACHE_MS = 15000;
+const ficheCache = new Map();
+const ficheCached = (key, load) => {
+  const hit = ficheCache.get(key);
+  if (hit && Date.now() - hit.t < FICHE_CACHE_MS) return hit.v;
+  const v = load().catch(e => { ficheCache.delete(key); throw e; });
+  ficheCache.set(key, { t: Date.now(), v });
+  return v;
+};
+const ficheGet = path => ficheCached(path, () => api(path));
+let pokeOpenSeq = 0;
+let speciesOpenSeq = 0;
+const isWriteMethod = options => !['GET', 'HEAD'].includes(((options && options.method) || 'GET').toUpperCase());
+const api = (path, options) => {
+  if (!isWriteMethod(options)) return apiRaw(path, options);
+  ficheCache.clear();
+  return apiRaw(path, options).finally(() => ficheCache.clear());
+};
+const apiRaw = (path, options) => fetch(BASE + path, {
   headers: { 'Content-Type': 'application/json' }, ...options
 }).then(async r => {
   const body = await r.json().catch(() => ({}));
@@ -2073,7 +2093,12 @@ function registerAdminView(key, labelKey, render) {
 const ADM_SETTING_GROUPS = ['spawns', 'rarity', 'auto_battle', 'economy', 'battle', 'activity', 'other'];
 
 // Wie api(), aber mit lesbaren Validierungsfehlern (FastAPI-422 = Liste).
-const admApi = (path, options) => fetch(BASE + path, {
+const admApi = (path, options) => {
+  if (!isWriteMethod(options)) return admApiRaw(path, options);
+  ficheCache.clear();
+  return admApiRaw(path, options).finally(() => ficheCache.clear());
+};
+const admApiRaw = (path, options) => fetch(BASE + path, {
   headers: { 'Content-Type': 'application/json' }, ...options
 }).then(async r => {
   const body = await r.json().catch(() => ({}));
@@ -5702,9 +5727,11 @@ async function openSpeciesDex(speciesId) {
   const overlay = $('#speciesOverlay');
   overlay.classList.remove('hidden');
   document.body.classList.add('no-scroll');
-  overlay.innerHTML = `<div class="pokemon-detail muted">${tr('pokedex.loading_entry')}</div>`;
+  if (!overlay.querySelector('.pokemon-detail')) overlay.innerHTML = `<div class="pokemon-detail muted">${tr('pokedex.loading_entry')}</div>`;
+  const seq = ++speciesOpenSeq;
   try {
-    const d = await api(`/api/pokedex/${encodeURIComponent(speciesId)}`);
+    const d = await ficheGet(`/api/pokedex/${encodeURIComponent(speciesId)}`);
+    if (seq !== speciesOpenSeq) return;
     const sp = d.species;
     // Only generations the species itself could appear in - its own game
     // never drew a Pokémon that didn't exist yet.
@@ -5736,6 +5763,7 @@ async function openSpeciesDex(speciesId) {
     const goSpecies = id => { overlay.scrollTop = 0; openSpeciesDex(id); };
     if ($('#speciesNavPrev')) $('#speciesNavPrev').onclick = () => goSpecies(speciesFicheNav.ids[speciesFicheNav.ids.indexOf(speciesId) - 1]);
     if ($('#speciesNavNext')) $('#speciesNavNext').onclick = () => goSpecies(speciesFicheNav.ids[speciesFicheNav.ids.indexOf(speciesId) + 1]);
+    prefetchFiche(speciesFicheNav, speciesId, id => ficheGet(`/api/pokedex/${encodeURIComponent(id)}`), d => d.species && d.species.sprite_url);
     const showSprite = () => { $('#speciesSprite').src = showingShiny ? sp.shiny_sprite_url : sp.sprite_url; };
     $('#speciesSpriteStyle').onchange = async e => {
       try {
@@ -5760,6 +5788,8 @@ async function openSpeciesDex(speciesId) {
 
 function closeSpeciesDex() {
   speciesFicheNav = null;
+  speciesOpenSeq++;
+  $('#speciesOverlay').innerHTML = '';
   $('#speciesOverlay').classList.add('hidden');
   document.body.classList.remove('no-scroll');
   render('dex');
@@ -5839,6 +5869,16 @@ function evoReadyHtml(p) {
 
 // Navigation précédent/suivant dans la fiche. La liste (ordre affiché dans la
 // boîte ou le Pokédex) est fixée au clic, puis gardée tant que la fiche est ouverte.
+// Précharge les données et les sprites du précédent et du suivant.
+function prefetchFiche(nav, id, load, imageOf) {
+  if (!nav) return;
+  const i = nav.ids.indexOf(id);
+  if (i < 0) return;
+  for (const j of [i - 1, i + 1]) {
+    if (j < 0 || j >= nav.ids.length) continue;
+    load(nav.ids[j]).then(d => { const url = imageOf(d); if (url) new Image().src = url; }).catch(() => {});
+  }
+}
 let pokeFicheNav = null;
 let speciesFicheNav = null;
 function ficheNavHtml(nav, id, prefix) {
@@ -5854,10 +5894,12 @@ async function openPokemon(ownedId, notice) {
   const overlay = $('#pokemonOverlay');
   overlay.classList.remove('hidden');
   document.body.classList.add('no-scroll');
-  overlay.innerHTML = `<div class="pokemon-detail muted">${tr('team.loading_pokemon')}</div>`;
+  if (!overlay.querySelector('.pokemon-detail')) overlay.innerHTML = `<div class="pokemon-detail muted">${tr('team.loading_pokemon')}</div>`;
+  const seq = ++pokeOpenSeq;
   try {
-    const [p, t, buddyInfo, training] = await Promise.all([api(`/api/team/${encodeURIComponent(ownedId)}`), api('/api/team'), api('/api/buddy'),
-      api('/api/training').catch(() => ({ unlocked: false }))]);
+    const [p, t, buddyInfo, training] = await Promise.all([ficheGet(`/api/team/${encodeURIComponent(ownedId)}`), ficheGet('/api/team'), ficheGet('/api/buddy'),
+      ficheGet('/api/training').catch(() => ({ unlocked: false }))]);
+    if (seq !== pokeOpenSeq) return;
     const isBuddy = !!buddyInfo.pokemon && buddyInfo.pokemon.id === ownedId;
     const sp = p.species || {};
     const evoHtml = evoLineHtml(p.evolution_line || { species: [], transitions: [] });
@@ -5932,6 +5974,7 @@ async function openPokemon(ownedId, notice) {
       <div class="card"><h3>${tr('pokedex.evolution')}</h3><div class="evo-line">${evoHtml}</div></div>
     </div>`;
     drawIvChart(p.ivs || {}, p.min_ivs || {});
+    prefetchFiche(pokeFicheNav, ownedId, id => ficheGet(`/api/team/${encodeURIComponent(id)}`), d => d.species && d.species.sprite_url);
     $('#closePokemon').onclick = closePokemon;
     const goPokemon = id => { overlay.scrollTop = 0; openPokemon(id); };
     if ($('#pokeNavPrev')) $('#pokeNavPrev').onclick = () => goPokemon(pokeFicheNav.ids[pokeFicheNav.ids.indexOf(ownedId) - 1]);
@@ -6045,6 +6088,8 @@ async function openPokemon(ownedId, notice) {
 
 function closePokemon() {
   pokeFicheNav = null;
+  pokeOpenSeq++;
+  $('#pokemonOverlay').innerHTML = '';
   $('#pokemonOverlay').classList.add('hidden');
   document.body.classList.remove('no-scroll');
   render('team');
@@ -6185,6 +6230,19 @@ function closeItemInfo() {
     const overlay = $('#' + id);
     overlay.addEventListener('click', e => { if (e.target === overlay) closeFn(); });
   });
+// Flèches ← → : précédent / suivant dans la fiche ouverte (boîte ou Pokédex).
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (e.target && e.target.closest && e.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (!$('#dialogOverlay').classList.contains('hidden')) return;
+  if (['moveOverlay', 'abilityOverlay', 'itemOverlay', 'enemyOverlay'].some(id => !$('#' + id).classList.contains('hidden'))) return;
+  const left = e.key === 'ArrowLeft';
+  let btn = null;
+  if (!$('#pokemonOverlay').classList.contains('hidden')) btn = $(left ? '#pokeNavPrev' : '#pokeNavNext');
+  else if (!$('#speciesOverlay').classList.contains('hidden')) btn = $(left ? '#speciesNavPrev' : '#speciesNavNext');
+  if (btn) { e.preventDefault(); btn.click(); }
+});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('#enemyOverlay').classList.contains('hidden')) closeEnemySummary();
