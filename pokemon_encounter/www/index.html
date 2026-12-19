@@ -260,14 +260,13 @@
   .modal-backdrop .pokemon-detail { max-width: 640px; }
   .move-detail { max-width: 360px; padding: 16px; margin: 0 auto; }
   .move-detail h3 { margin: 0 0 10px; }
-  /* Fiche Pokémon / Pokédex : flèches précédent-suivant à cheval sur le bord,
-     centrées en hauteur. Pas de défilement interne : c'est le fond qui défile. */
-  #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { position: relative; max-height: none; overflow: visible; }
-  #pokemonOverlay, #speciesOverlay { padding-left: 48px; padding-right: 48px; }
-  button.fiche-nav-btn { position: fixed; top: 50%; margin-top: -17px; z-index: 2; width: 34px; height: 34px;
-    padding: 0; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; }
-  button.fiche-nav-prev { left: 8px; }
-  button.fiche-nav-next { right: 8px; }
+  /* Fiche Pokémon / Pokédex : barre du haut, Retour à gauche, flèches à droite. */
+  #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { max-height: none; overflow: visible; }
+  .fiche-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .fiche-nav { display: flex; gap: 6px; margin-left: auto; }
+  button.fiche-nav-btn { width: 34px; height: 34px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; }
+  button.fiche-nav-btn svg { display: block; width: 16px; height: 16px; }
+  button.fiche-nav-btn:disabled { opacity: .35; cursor: default; }
   #profileOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 46; overflow-y: auto; }
   .secBtn.active { border-color: var(--accent); color: var(--accent); }
   /* Auto-rule editor (Settings > Auto rules). */
@@ -324,7 +323,7 @@
   /* Desktop browsers: the Pokémon summary (own Pokémon + Pokédex entry) uses
      the available window instead of the phone-sized 640px column. */
   @media (min-width: 900px) {
-    #pokemonOverlay, #speciesOverlay { padding: 24px 56px; }
+    #pokemonOverlay, #speciesOverlay { padding: 24px 32px; }
     #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { max-width: min(1200px, 100%); max-height: none; padding: 20px 24px; }
     #pokemonOverlay .detail-head > img, #speciesOverlay .detail-head > img { width: 176px; height: 176px; }
     #pokemonOverlay .detail-grid { grid-template-columns: minmax(260px, 1fr) minmax(260px, 1fr) minmax(320px, 1.3fr); align-items: start; }
@@ -5738,7 +5737,7 @@ async function openSpeciesDex(speciesId) {
     const applicableSpriteStyles = availableSpriteStyles.filter(g => g >= sp.generation);
     let showingShiny = false;
     overlay.innerHTML = `<div class="pokemon-detail">
-      ${ficheNavHtml(speciesFicheNav, speciesId, 'speciesNav')}<button class="ghost action" id="closeSpeciesDex">${tr('common.back')}</button>
+      <div class="fiche-bar"><button class="ghost action" id="closeSpeciesDex">${tr('common.back')}</button><div class="fiche-nav">${ficheNavHtml(speciesFicheNav, speciesId, 'speciesNav')}</div></div>
       <div class="detail-head">
         <img id="speciesSprite" class="${d.caught ? '' : 'seen-only'}" src="${esc(sp.sprite_url)}" alt="">
         <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(speciesName(sp))}</h2>
@@ -5881,13 +5880,16 @@ function prefetchFiche(nav, id, load, imageOf) {
 }
 let pokeFicheNav = null;
 let speciesFicheNav = null;
+const FICHE_CHEVRON = dir => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir === 'l' ? 'M15 6 L9 12 L15 18' : 'M9 6 L15 12 L9 18'}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Précédent / suivant : les deux boutons sont toujours là (désactivés aux extrémités),
+// pour que la barre ne change pas de taille.
 function ficheNavHtml(nav, id, prefix) {
   if (!nav || nav.ids.length < 2) return '';
   const i = nav.ids.indexOf(id);
   if (i < 0) return '';
-  const prev = i > 0 ? `<button class="ghost action fiche-nav-btn fiche-nav-prev" id="${prefix}Prev" title="${esc(tr('common.prev'))}">←</button>` : '';
-  const next = i < nav.ids.length - 1 ? `<button class="ghost action fiche-nav-btn fiche-nav-next" id="${prefix}Next" title="${esc(tr('common.next'))}">→</button>` : '';
-  return prev + next;
+  const prev = esc(tr('common.prev')), next = esc(tr('common.next'));
+  return `<button class="ghost action fiche-nav-btn" id="${prefix}Prev" title="${prev}" aria-label="${prev}"${i > 0 ? '' : ' disabled'}>${FICHE_CHEVRON('l')}</button>`
+    + `<button class="ghost action fiche-nav-btn" id="${prefix}Next" title="${next}" aria-label="${next}"${i < nav.ids.length - 1 ? '' : ' disabled'}>${FICHE_CHEVRON('r')}</button>`;
 }
 
 async function openPokemon(ownedId, notice) {
@@ -5912,7 +5914,7 @@ async function openPokemon(ownedId, notice) {
     const invOptions = Object.entries(t.held_inventory)
       .map(([k, n]) => `<option value="${esc(k)}">${esc(localizedName(t.held_items[k]) !== '?' ? localizedName(t.held_items[k]) : k)} (${esc(n)})</option>`).join('');
     overlay.innerHTML = `<div class="pokemon-detail">
-      ${ficheNavHtml(pokeFicheNav, ownedId, 'pokeNav')}<button class="ghost action" id="closePokemon">${tr('common.back')}</button>
+      <div class="fiche-bar"><button class="ghost action" id="closePokemon">${tr('common.back')}</button><div class="fiche-nav">${ficheNavHtml(pokeFicheNav, ownedId, 'pokeNav')}</div></div>
       <div class="detail-head">
         ${sp.sprite_url ? `<img id="pokeDetailSprite" src="${esc(showingShiny && sp.shiny_sprite_url ? sp.shiny_sprite_url : sp.sprite_url)}" alt="">` : ''}
         <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(monName(p))} ${p.gender ? `<span title="${esc(genderLabel(p.gender))}">${genderSymbol(p.gender)}</span>` : ''}${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${p.locked ? lockMark() : ''}</h2>
