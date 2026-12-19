@@ -260,6 +260,14 @@
   .modal-backdrop .pokemon-detail { max-width: 640px; }
   .move-detail { max-width: 360px; padding: 16px; margin: 0 auto; }
   .move-detail h3 { margin: 0 0 10px; }
+  /* Fiche Pokémon / Pokédex : flèches précédent-suivant à cheval sur le bord,
+     centrées en hauteur. Pas de défilement interne : c'est le fond qui défile. */
+  #pokemonOverlay .pokemon-detail, #speciesOverlay .pokemon-detail { position: relative; max-height: none; overflow: visible; }
+  #pokemonOverlay, #speciesOverlay { padding-left: 22px; padding-right: 22px; }
+  button.fiche-nav-btn { position: absolute; top: 50%; margin-top: -17px; z-index: 2; width: 34px; height: 34px;
+    padding: 0; font-size: 16px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  button.fiche-nav-prev { left: -17px; }
+  button.fiche-nav-next { right: -17px; }
   #profileOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 46; overflow-y: auto; }
   .secBtn.active { border-color: var(--accent); color: var(--accent); }
   /* Auto-rule editor (Settings > Auto rules). */
@@ -5312,7 +5320,10 @@ async function renderSpeciesDex(el) {
       </div>`;
     }).join('') || `<div class="muted">${tr('pokedex.none_match_filters')}</div>`}</div>`;
     $('#dexGrid').querySelectorAll('.dex-entry[data-id]').forEach(card => {
-      if (!card.classList.contains('unseen')) card.onclick = () => openSpeciesDex(Number(card.dataset.id));
+      if (!card.classList.contains('unseen')) card.onclick = () => {
+        speciesFicheNav = { ids: [...$('#dexGrid').querySelectorAll('.dex-entry[data-id]:not(.unseen)')].map(c => Number(c.dataset.id)) };
+        openSpeciesDex(Number(card.dataset.id));
+      };
     });
   };
   wireBoxFilters(el, dexFilter, 'dex', draw);
@@ -5700,7 +5711,7 @@ async function openSpeciesDex(speciesId) {
     const applicableSpriteStyles = availableSpriteStyles.filter(g => g >= sp.generation);
     let showingShiny = false;
     overlay.innerHTML = `<div class="pokemon-detail">
-      <button class="ghost action" id="closeSpeciesDex">${tr('common.back')}</button>
+      ${ficheNavHtml(speciesFicheNav, speciesId, 'speciesNav')}<button class="ghost action" id="closeSpeciesDex">${tr('common.back')}</button>
       <div class="detail-head">
         <img id="speciesSprite" class="${d.caught ? '' : 'seen-only'}" src="${esc(sp.sprite_url)}" alt="">
         <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(speciesName(sp))}</h2>
@@ -5722,6 +5733,9 @@ async function openSpeciesDex(speciesId) {
       <div class="card"><h3>${tr('pokedex.evolution')}</h3><div class="evo-line">${evoLineHtml(d.evolution_line)}</div></div>
     </div>`;
     $('#closeSpeciesDex').onclick = closeSpeciesDex;
+    const goSpecies = id => { overlay.scrollTop = 0; openSpeciesDex(id); };
+    if ($('#speciesNavPrev')) $('#speciesNavPrev').onclick = () => goSpecies(speciesFicheNav.ids[speciesFicheNav.ids.indexOf(speciesId) - 1]);
+    if ($('#speciesNavNext')) $('#speciesNavNext').onclick = () => goSpecies(speciesFicheNav.ids[speciesFicheNav.ids.indexOf(speciesId) + 1]);
     const showSprite = () => { $('#speciesSprite').src = showingShiny ? sp.shiny_sprite_url : sp.sprite_url; };
     $('#speciesSpriteStyle').onchange = async e => {
       try {
@@ -5745,6 +5759,7 @@ async function openSpeciesDex(speciesId) {
 }
 
 function closeSpeciesDex() {
+  speciesFicheNav = null;
   $('#speciesOverlay').classList.add('hidden');
   document.body.classList.remove('no-scroll');
   render('dex');
@@ -5822,6 +5837,19 @@ function evoReadyHtml(p) {
   </div>`;
 }
 
+// Navigation précédent/suivant dans la fiche. La liste (ordre affiché dans la
+// boîte ou le Pokédex) est fixée au clic, puis gardée tant que la fiche est ouverte.
+let pokeFicheNav = null;
+let speciesFicheNav = null;
+function ficheNavHtml(nav, id, prefix) {
+  if (!nav || nav.ids.length < 2) return '';
+  const i = nav.ids.indexOf(id);
+  if (i < 0) return '';
+  const prev = i > 0 ? `<button class="ghost action fiche-nav-btn fiche-nav-prev" id="${prefix}Prev" title="${esc(tr('common.prev'))}">←</button>` : '';
+  const next = i < nav.ids.length - 1 ? `<button class="ghost action fiche-nav-btn fiche-nav-next" id="${prefix}Next" title="${esc(tr('common.next'))}">→</button>` : '';
+  return prev + next;
+}
+
 async function openPokemon(ownedId, notice) {
   const overlay = $('#pokemonOverlay');
   overlay.classList.remove('hidden');
@@ -5842,7 +5870,7 @@ async function openPokemon(ownedId, notice) {
     const invOptions = Object.entries(t.held_inventory)
       .map(([k, n]) => `<option value="${esc(k)}">${esc(localizedName(t.held_items[k]) !== '?' ? localizedName(t.held_items[k]) : k)} (${esc(n)})</option>`).join('');
     overlay.innerHTML = `<div class="pokemon-detail">
-      <button class="ghost action" id="closePokemon">${tr('common.back')}</button>
+      ${ficheNavHtml(pokeFicheNav, ownedId, 'pokeNav')}<button class="ghost action" id="closePokemon">${tr('common.back')}</button>
       <div class="detail-head">
         ${sp.sprite_url ? `<img id="pokeDetailSprite" src="${esc(showingShiny && sp.shiny_sprite_url ? sp.shiny_sprite_url : sp.sprite_url)}" alt="">` : ''}
         <div><span class="muted">#${esc(sp.id)}</span><h2>${esc(monName(p))} ${p.gender ? `<span title="${esc(genderLabel(p.gender))}">${genderSymbol(p.gender)}</span>` : ''}${p.shiny ? shinyMark() : ''}${p.favorite ? favMark() : ''}${p.locked ? lockMark() : ''}</h2>
@@ -5905,6 +5933,9 @@ async function openPokemon(ownedId, notice) {
     </div>`;
     drawIvChart(p.ivs || {}, p.min_ivs || {});
     $('#closePokemon').onclick = closePokemon;
+    const goPokemon = id => { overlay.scrollTop = 0; openPokemon(id); };
+    if ($('#pokeNavPrev')) $('#pokeNavPrev').onclick = () => goPokemon(pokeFicheNav.ids[pokeFicheNav.ids.indexOf(ownedId) - 1]);
+    if ($('#pokeNavNext')) $('#pokeNavNext').onclick = () => goPokemon(pokeFicheNav.ids[pokeFicheNav.ids.indexOf(ownedId) + 1]);
     const pokeAbilityPill = overlay.querySelector('.ability-pill');
     if (pokeAbilityPill) pokeAbilityPill.onclick = event => { event.stopPropagation(); openAbilityInfo(p.ability_info); };
     const afterTeamChange = async fn => {
@@ -6013,6 +6044,7 @@ async function openPokemon(ownedId, notice) {
 }
 
 function closePokemon() {
+  pokeFicheNav = null;
   $('#pokemonOverlay').classList.add('hidden');
   document.body.classList.remove('no-scroll');
   render('team');
@@ -6503,7 +6535,10 @@ async function renderTeam() {
     body.querySelectorAll('.box-slot[data-id]').forEach(slot => {
       slot.onclick = () => {
         const id = Number(slot.dataset.id);
-        if (!boxView.select) return openPokemon(id);
+        if (!boxView.select) {
+          pokeFicheNav = { ids: [...body.querySelectorAll('.box-slot[data-id]')].map(s => Number(s.dataset.id)) };
+          return openPokemon(id);
+        }
         setBoxSlotSelected(slot, !boxSelection.has(id));
         refreshBoxSelectionBar(t.box);
       };
@@ -6609,7 +6644,7 @@ async function renderTeam() {
     const id = Number(card.dataset.id);
     card.style.cursor = 'pointer';
     card.onclick = event => {
-      if (!event.target.closest('button, select, input, .move-pill, .ability-pill')) openPokemon(id);
+      if (!event.target.closest('button, select, input, .move-pill, .ability-pill')) { pokeFicheNav = null; openPokemon(id); }
     };
     const mon = t.party.find(x => x.id === id);
     card.querySelectorAll('.move-pill').forEach(pillEl => {
