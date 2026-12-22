@@ -110,6 +110,7 @@ SETTING_GROUPS: dict[str, tuple[str, ...]] = {
         "ev_max_per_stat", "ev_max_total", "ev_battle_gain_enabled",
     ),
     "activity": ("buddy_steps_per_level", "buddy_find_chance", "buddy_find_pool", "daycare_egg_minutes", "egg_passive_steps_per_hour"),
+    "weather": ("weather_mode", "weather_per_fight"),
 }
 OTHER_SETTINGS_GROUP = "other"
 
@@ -672,7 +673,8 @@ def _settings_groups() -> list[dict[str, Any]]:
             value = current.get(key, default)
             entries.append({
                 "key": key,
-                "type": _setting_type(default),
+                "type": "choice" if key in db.SETTING_CHOICES else _setting_type(default),
+                "choices": list(db.SETTING_CHOICES.get(key, ())),
                 "value": value,
                 "default": default,
                 "modified": value != default,

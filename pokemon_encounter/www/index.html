@@ -2062,7 +2062,7 @@ function registerAdminView(key, labelKey, render) {
   ADM_VIEWS[key] = labelKey;
   ADM_EXT_RENDERERS[key] = render;
 }
-const ADM_SETTING_GROUPS = ['spawns', 'rarity', 'auto_battle', 'economy', 'battle', 'activity', 'other'];
+const ADM_SETTING_GROUPS = ['spawns', 'rarity', 'auto_battle', 'economy', 'battle', 'activity', 'weather', 'other'];
 
 // Wie api(), aber mit lesbaren Validierungsfehlern (FastAPI-422 = Liste).
 const admApi = (path, options) => fetch(BASE + path, {
@@ -2325,7 +2325,9 @@ async function admRenderGameSettings(box) {
       ? `<input type="checkbox" data-key="${esc(s.key)}"${s.value ? ' checked' : ''}>`
       : s.type === 'number'
         ? `<input type="number" step="any" data-key="${esc(s.key)}" value="${esc(s.value)}" size="8">`
-        : `<span class="muted">${esc(admJsonText(s.value))}</span>`;
+        : s.type === 'choice'
+          ? `<select data-key="${esc(s.key)}">${s.choices.map(c => `<option value="${esc(c)}"${c === s.value ? ' selected' : ''}>${esc(tr('settings.' + s.key + '.' + c))}</option>`).join('')}</select>`
+          : `<span class="muted">${esc(admJsonText(s.value))}</span>`;
     return `<div class="row" style="padding:6px 0" data-setting="${esc(s.key)}">
       <div class="grow">${esc(labelOf(s.key))}
         <div class="muted">${tr('admin.settings_default', { value: esc(fmtDefault(s)) })}</div></div>
@@ -2363,6 +2365,10 @@ async function admRenderGameSettings(box) {
       const value = input.type === 'checkbox' ? input.checked : input.value === '' ? null : Number(input.value);
       if (value === null || Number.isNaN(value)) { uiAlert(tr('admin.settings_invalid_number', { label: labelOf(s.key) })); return; }
       if (value !== s.value) payload[s.key] = value;
+    }
+    for (const select of box.querySelectorAll('select[data-key]')) {
+      const s = known[select.dataset.key];
+      if (select.value !== s.value) payload[s.key] = select.value;
     }
     if (!Object.keys(payload).length) { uiAlert(tr('admin.settings_nothing_changed')); return; }
     try {
