@@ -336,6 +336,8 @@
   "admin.view_spawn": "出現",
   "admin.view_triggers": "トリガー",
   "admin.view_zones": "ゾーンとバイオーム",
+  "admin.weather_debug": "天気デバッグ",
+  "admin.weather_debug_hint": "読み取り専用: サーバーが現在読んでいる値 (sun.sun, 天気エンティティ)。",
   "admin.wipe_confirm": "{who}のセーブデータを完全に削除しますか？\n\n全{count}匹のポケモン、持ち物、図鑑、バトル履歴が削除され、最初のポケモンの選択もリセットされます",
   "admin.wipe_confirm_delete_user": "ユーザーの登録も削除されます（次回アプリを開くと再作成されます）。",
   "admin.wipe_confirm_fields": "、{fields}は初期値にリセットされます",

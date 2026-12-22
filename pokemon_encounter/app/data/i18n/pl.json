@@ -336,6 +336,8 @@
   "admin.view_spawn": "Pojawienie",
   "admin.view_triggers": "Wyzwalacze",
   "admin.view_zones": "Strefy i biomy",
+  "admin.weather_debug": "Debug pogody",
+  "admin.weather_debug_hint": "Tylko odczyt: co serwer aktualnie odczytuje (sun.sun, encja pogody).",
   "admin.wipe_confirm": "TRWALE usunąć dane zapisu gracza {who}?\n\nZostaną usunięte wszystkie {count} Pokémony, ekwipunek, Pokédex i dziennik walk; wybór startera zostanie zresetowany",
   "admin.wipe_confirm_delete_user": "Wpis użytkownika zostanie również usunięty (zostanie odtworzony, gdy następnym razem otworzy aplikację).",
   "admin.wipe_confirm_fields": ", a {fields} zostanie zresetowane do wartości początkowej",

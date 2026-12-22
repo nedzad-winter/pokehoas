@@ -2085,6 +2085,21 @@ const admOpt = (value, label, selected) =>
   `<option value="${esc(value)}"${selected ? ' selected' : ''}>${esc(label)}</option>`;
 const admUserUrl = id => '/api/admin/users/' + encodeURIComponent(id);
 
+// Debug meteo: lecture seule de ce que le serveur lit (sun.sun, entite meteo).
+async function admRenderWeatherDebug(box) {
+  const st = await api('/api/status');
+  const d = st.daytime || (st.poller && st.poller.daytime) || null;
+  const row = (k, v) => `<div class="row" style="padding:4px 0"><div class="grow">${esc(k)}</div><code>${esc(v == null ? '—' : String(v))}</code></div>`;
+  box.innerHTML = `<div class="card">
+    <h3 style="margin:0">${tr('admin.weather_debug')}</h3>
+    <div class="muted">${tr('admin.weather_debug_hint')}</div>
+    ${d ? row('sun.sun', d.sun) + row('weather_entity', d.weather_entity) + row('weather', d.weather)
+        : '<div class="muted">daytime absent de /api/status</div>'}
+    <details style="margin-top:8px"><summary>JSON</summary><pre>${esc(JSON.stringify(st, null, 2))}</pre></details>
+  </div>`;
+}
+registerAdminView('weather_debug', 'admin.weather_debug', admRenderWeatherDebug);
+
 async function renderAdmin() {
   const el = $('#tab-admin');
   adminState.meta = await admApi('/api/admin/meta');
