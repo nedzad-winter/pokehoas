@@ -336,8 +336,6 @@
   "admin.view_spawn": "Spawnen",
   "admin.view_triggers": "Trigger",
   "admin.view_zones": "Zonen & Biome",
-  "admin.weather_debug": "Wetter-Debug",
-  "admin.weather_debug_hint": "Nur lesen: was der Server gerade liest (sun.sun, Wetter-Entität).",
   "admin.wipe_confirm": "Spielstand von {who} UNWIDERRUFLICH löschen?\n\nGelöscht werden alle {count} Pokémon, das Inventar, der Pokédex und das Kampf-Protokoll; die Starter-Wahl wird zurückgesetzt",
   "admin.wipe_confirm_delete_user": "Außerdem wird der Nutzer-Eintrag entfernt (er entsteht beim nächsten Öffnen neu).",
   "admin.wipe_confirm_fields": " und {fields} auf den Startwert gesetzt",

@@ -336,8 +336,6 @@
   "admin.view_spawn": "Spawn",
   "admin.view_triggers": "Triggers",
   "admin.view_zones": "Zones & Biomes",
-  "admin.weather_debug": "Weather debug",
-  "admin.weather_debug_hint": "Read-only: what the server currently reads (sun.sun, weather entity).",
   "admin.wipe_confirm": "PERMANENTLY delete {who}'s save data?\n\nThis deletes all {count} Pokémon, the inventory, the Pokédex and the battle log; the starter choice is reset",
   "admin.wipe_confirm_delete_user": "The user entry will also be removed (it's recreated the next time they open the app).",
   "admin.wipe_confirm_fields": " and {fields} is reset to its starting value",

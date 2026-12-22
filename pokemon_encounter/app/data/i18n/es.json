@@ -336,8 +336,6 @@
   "admin.view_spawn": "Generar",
   "admin.view_triggers": "Disparadores",
   "admin.view_zones": "Zonas y biomas",
-  "admin.weather_debug": "Depuración del clima",
-  "admin.weather_debug_hint": "Solo lectura: lo que lee ahora el servidor (sun.sun, entidad del clima).",
   "admin.wipe_confirm": "¿Eliminar DEFINITIVAMENTE los datos guardados de {who}?\n\nSe borrarán los {count} Pokémon, el inventario, la Pokédex y el registro de combates; la elección de inicial se restablece",
   "admin.wipe_confirm_delete_user": "La entrada de usuario también se eliminará (se vuelve a crear la próxima vez que abra la app).",
   "admin.wipe_confirm_fields": " y {fields} se restablece a su valor inicial",

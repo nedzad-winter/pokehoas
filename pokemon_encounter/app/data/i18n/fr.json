@@ -336,8 +336,6 @@
   "admin.view_spawn": "Apparition",
   "admin.view_triggers": "Déclencheurs",
   "admin.view_zones": "Zones et biomes",
-  "admin.weather_debug": "Debug météo",
-  "admin.weather_debug_hint": "Lecture seule : ce que le serveur lit actuellement (sun.sun, entité météo).",
   "admin.wipe_confirm": "Supprimer DÉFINITIVEMENT les données de sauvegarde de {who} ?\n\nCela supprime les {count} Pokémon, l'inventaire, le Pokédex et le journal de combat ; le choix du starter est réinitialisé",
   "admin.wipe_confirm_delete_user": "L'entrée utilisateur sera aussi supprimée (elle est recréée la prochaine fois qu'il ouvre l'application).",
   "admin.wipe_confirm_fields": " et {fields} est remis à sa valeur de départ",
