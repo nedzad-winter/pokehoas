@@ -25,6 +25,8 @@ log = logging.getLogger(__name__)
 # Repli sur l'horloge locale : nuit de 20 h a 5 h 59.
 FALLBACK_NIGHT_START = 20
 FALLBACK_NIGHT_END = 6
+# Evolutions (time_of_day) : nuit des 18 h, comme avant ce changement.
+EVOLUTION_NIGHT_START = 18
 
 SUN_ENTITY = "sun.sun"
 _SUN_VALUES = ("above_horizon", "below_horizon")
@@ -57,7 +59,10 @@ def is_night(now: datetime | None = None) -> bool:
 
 
 def time_of_day(now: datetime | None = None) -> str:
-    return "night" if is_night(now) else "day"
+    if now is None and _sun_state is not None:
+        return "night" if _sun_state == "below_horizon" else "day"
+    hour = (now or datetime.now().astimezone()).hour
+    return "night" if hour >= EVOLUTION_NIGHT_START or hour < FALLBACK_NIGHT_END else "day"
 
 
 async def _read_state(client: Any, entity_id: str) -> str | None:

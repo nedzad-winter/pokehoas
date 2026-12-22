@@ -93,6 +93,11 @@ check("evolution.current_time_of_day suit sun.sun",
       evolution.current_time_of_day() == "night")
 daytime._sun_state = None
 
+# Evolutions : 19 h = nuit (repli), captures : 19 h = jour
+check("evolution: 19 h = night (repli 18 h)",
+      daytime.time_of_day(datetime(2026, 1, 1, 19)) == "night")
+check("capture: 19 h = jour (repli 20 h)", not daytime.is_night(datetime(2026, 1, 1, 19)))
+
 print()
 if failures:
     print(f"{len(failures)} echec(s) : {failures}")
