@@ -766,6 +766,8 @@ class Battle:
     # owned_pokemon etc. - a language change mid-battle only affects the next
     # NEW battle.
     lang: str = "en"
+    # Meteo du combat (daytime.py), figee a la creation du combat.
+    weather: str | None = None
     # EXP breakdown per team member of the LAST settled battle (see
     # grant_exp/award_battle_exp) - for the battle history. Filled in the same
     # request and written away, therefore intentionally not in the saved session
