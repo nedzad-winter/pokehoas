@@ -61,7 +61,6 @@ BALLS: dict[str, dict[str, Any]] = {
 
 NET_BALL_TYPES = {"water", "bug"}
 DIVE_BALL_BIOMES = {"lake", "beach"}      # Water biomes from geo-triggers
-DUSK_NIGHT_START, DUSK_NIGHT_END = 20, 6  # Night = 20:00-05:59 local time
 NEST_BALL_MAX_LEVEL = 30
 # Hard level cap: no EXP, Rare Candy, buddy steps, spawn or catch may exceed it.
 MAX_LEVEL = 100
@@ -99,8 +98,10 @@ class CatchContext:
 
 
 def is_night(now: datetime | None = None) -> bool:
-    hour = (now or datetime.now().astimezone()).hour
-    return hour >= DUSK_NIGHT_START or hour < DUSK_NIGHT_END
+    # Soleil (sun.sun) si disponible, sinon horloge locale - voir daytime.py.
+    from . import daytime
+
+    return daytime.is_night(now)
 
 
 def ball_multiplier(ball_key: str, wild: Combatant, ctx: CatchContext | None = None) -> float:

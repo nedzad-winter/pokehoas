@@ -511,15 +511,14 @@ def living_dex_need(user_id: str, species_id: int, gender: str | None = None) ->
     return need
 
 
-# Time of day for level evolutions with `time_of_day` (e.g. Eevee ->
-# Espeon/Umbreon day/night). Local time of the add-on; 6-18 = day.
-DAY_START_HOUR = 6
-NIGHT_START_HOUR = 18
+# Moment de la journee pour les evolutions avec `time_of_day` (ex. Eevee ->
+# Espeon/Umbreon). Soleil (sun.sun) si disponible, sinon horloge - voir daytime.py.
 
 
 def current_time_of_day(now: datetime | None = None) -> str:
-    hour = (now or datetime.now().astimezone()).hour
-    return "day" if DAY_START_HOUR <= hour < NIGHT_START_HOUR else "night"
+    from . import daytime
+
+    return daytime.time_of_day(now)
 
 
 def _learned_moves(owned: dict[str, Any]) -> list[str]:

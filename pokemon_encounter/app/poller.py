@@ -16,7 +16,7 @@ import asyncio
 import logging
 from datetime import datetime
 
-from . import auto_rules, buddy, db, spawn, trigger_sync
+from . import auto_rules, buddy, daytime, db, spawn, trigger_sync
 from .config import settings
 from .ha_client import HomeAssistantClient, HomeAssistantError, minutes_ago, utcnow
 
@@ -75,6 +75,10 @@ class EncounterPoller:
         fled = spawn.expire_stale_encounters(now)
         if fled:
             log.info("%s encounters fled after retention expired", fled)
+
+        # Soleil et meteo pour les fonctions synchrones (daytime.py) - avant le
+        # retour anticipe ci-dessous, pour aussi tourner sans declencheur.
+        await daytime.refresh(self.client)
 
         # Sync automatic triggers from add-on config (at startup and each run).
         # An error here must not prevent polling existing triggers.
@@ -145,4 +149,5 @@ class EncounterPoller:
             "last_run_at": self.last_run_at.isoformat() if self.last_run_at else None,
             "last_created": self.last_created,
             "last_error": self.last_error,
+            "daytime": daytime.status(),
         }
