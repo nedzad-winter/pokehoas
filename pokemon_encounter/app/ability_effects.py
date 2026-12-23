@@ -282,3 +282,37 @@ def _sturdy(ctx: Ctx) -> None:
     if c.current_hp == c.max_hp and c.current_hp > 1 and ctx.value >= c.current_hp:
         ctx.value = c.current_hp - 1
         ctx.flags.add("endured")
+
+# --------------------------------------------------- Capacites de combat
+
+@on(Event.BEFORE_CRIT, "crit_immune")
+def _crit_immune(ctx: Ctx) -> None:
+    """Shell Armor: the holder can't be hit by critical hits."""
+    ctx.cancelled = True
+
+
+@on(Event.DAMAGE_TAKEN, "mummy")
+def _mummy(ctx: Ctx) -> None:
+    """Mummy: the attacker of a physical hit that lands gets this ability."""
+    attacker, move = ctx.other, ctx.move
+    if ctx.dry_run or attacker is None or move is None:
+        return
+    if ctx.dealt <= 0 or move.get("category") != "physical":
+        return
+    if attacker.ability in (None, "mummy"):
+        return
+    attacker.ability = "mummy"
+    ctx.log("battle.log.ability_changed", who=_who(ctx, attacker),
+            ability=abilities.label("mummy", ctx.battle.lang))
+
+
+@on(Event.EXTRA_HITS, "parental_bond")
+def _parental_bond(ctx: Ctx) -> None:
+    """Parental Bond: one extra hit with a quarter of the power (Gen 7+).
+    Not for status moves, nor for moves that already hit several times."""
+    move = ctx.move
+    if move is None or move.get("category") not in ("physical", "special"):
+        return
+    if any("hit" in key or "multi" in key for key in move):
+        return
+    ctx.value = 1

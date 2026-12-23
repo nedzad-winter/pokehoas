@@ -46,6 +46,8 @@ class Event(StrEnum):
     BEFORE_STATUS = "before_status"    # owner = target of the status
     BEFORE_STAT_CHANGE = "before_stat_change"  # owner = target, other = foe lowering it, value = stages
     BEFORE_FLINCH = "before_flinch"    # owner = Pokemon about to flinch
+    BEFORE_CRIT = "before_crit"        # owner = defender, other = attacker - veto of a critical hit
+    EXTRA_HITS = "extra_hits"          # owner = attacker, value = extra hits of this move (0 = none)
     # notify
     SWITCH_IN = "switch_in"            # owner = Pokemon entering the field, other = foe
     MOVE_IMMUNITY = "move_immunity"    # owner = defender a move had no effect on, other = attacker
