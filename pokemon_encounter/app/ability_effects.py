@@ -306,6 +306,10 @@ def _mummy(ctx: Ctx) -> None:
             ability=abilities.label("mummy", ctx.battle.lang))
 
 
+# Attaques qui frappent plusieurs fois : Parental Bond ne s'y applique pas (Gen 7+).
+MULTI_HIT_MOVES = frozenset({"double_hit", "twin_beam"})
+
+
 @on(Event.EXTRA_HITS, "parental_bond")
 def _parental_bond(ctx: Ctx) -> None:
     """Parental Bond: one extra hit with a quarter of the power (Gen 7+).
@@ -313,6 +317,6 @@ def _parental_bond(ctx: Ctx) -> None:
     move = ctx.move
     if move is None or move.get("category") not in ("physical", "special"):
         return
-    if any("hit" in key or "multi" in key for key in move):
+    if ctx.move_key in MULTI_HIT_MOVES:
         return
     ctx.value = 1

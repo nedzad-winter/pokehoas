@@ -63,6 +63,7 @@ class Ctx:
     other: Combatant | None = None
     battle: Battle | None = None
     move: dict[str, Any] | None = None
+    move_key: str | None = None
     value: float = 1.0
     status: str | None = None
     stat: str | None = None

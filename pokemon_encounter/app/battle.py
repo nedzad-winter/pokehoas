@@ -1273,7 +1273,8 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
 
     if dealt > 0 and defender.current_hp > 0:
         # Parental Bond & co.: coups supplementaires d'une meme attaque (EXTRA_HITS).
-        extra = emit(Event.EXTRA_HITS, attacker, defender, battle=b, move=move, value=0)
+        extra = emit(Event.EXTRA_HITS, attacker, defender, battle=b, move=move,
+                     move_key=move_key, value=0)
         for _ in range(int(extra.value)):
             if defender.current_hp <= 0 or attacker.current_hp <= 0:
                 break

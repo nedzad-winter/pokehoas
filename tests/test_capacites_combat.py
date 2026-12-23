@@ -50,9 +50,18 @@ check("Parental Bond: un coup de plus",
 check("Parental Bond: pas sur attaque de statut",
       ev.emit(ev.Event.EXTRA_HITS, mon("parental_bond"), mon(None),
               move={"category": "status", "power": None}, value=0).value == 0)
-check("Parental Bond: pas sur attaque multi-coups",
+check("Parental Bond: pas sur Coup Double (double_hit)",
       ev.emit(ev.Event.EXTRA_HITS, mon("parental_bond"), mon(None),
-              move={"category": "physical", "power": 25, "hits": 2}, value=0).value == 0)
+              move=phys, move_key="double_hit", value=0).value == 0)
+check("Parental Bond: pas sur Double Coup multi-coups (twin_beam)",
+      ev.emit(ev.Event.EXTRA_HITS, mon("parental_bond"), mon(None),
+              move=phys, move_key="twin_beam", value=0).value == 0)
+check("Parental Bond: attaque simple (tackle) reçoit un coup",
+      ev.emit(ev.Event.EXTRA_HITS, mon("parental_bond"), mon(None),
+              move=phys, move_key="tackle", value=0).value == 1)
+check("Multi-coups: toutes les cles existent dans moves.json",
+      all(k in json.loads((ROOT / "pokemon_encounter/app/data/moves.json").read_text(encoding="utf-8"))
+          for k in ("double_hit", "twin_beam")))
 check("sans Parental Bond: aucun coup de plus",
       ev.emit(ev.Event.EXTRA_HITS, mon(None), mon(None), move=phys, value=0).value == 0)
 
