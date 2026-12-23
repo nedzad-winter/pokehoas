@@ -1122,7 +1122,7 @@
     "name_de": "Mumie",
     "description": "Changes attacking Pokémon's abilities to Mummy on contact.",
     "description_de": "Überträgt bei Berührung die Fähigkeit Mumie auf den Angreifer.",
-    "inactive": "mechanic"
+    "effect": "mummy"
   },
   "mycelium_might": {
     "name": "Mycelium Might",
@@ -1214,9 +1214,9 @@
   "parental_bond": {
     "name": "Parental Bond",
     "name_de": "Familienbande",
-    "description": "Lets the bearer hit twice with damaging moves. The second hit has half power.",
+    "description": "Lets the bearer hit twice with damaging moves. The second hit has a quarter of the power.",
     "description_de": "Zwei Generationen setzen jeweils ein Mal zum Angriff an.",
-    "inactive": "mechanic"
+    "effect": "parental_bond"
   },
   "pastel_veil": {
     "name": "Pastel Veil",
@@ -1642,7 +1642,7 @@
     "name_de": "Panzerhaut",
     "description": "Protects against critical hits.",
     "description_de": "Wehrt gegnerische Volltreffer mit einem harten Panzer ab.",
-    "inactive": "todo"
+    "effect": "crit_immune"
   },
   "shield_dust": {
     "name": "Shield Dust",

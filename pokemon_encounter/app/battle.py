@@ -527,6 +527,8 @@ def calc_damage(
     base = (((2 * attacker.level / 5 + 2) * move["power"] * atk / dfn) / 50) + 2
 
     critical = random.random() < CRIT_CHANCE[_crit_stage(attacker, move)]
+    if critical and emit(Event.BEFORE_CRIT, defender, attacker).cancelled:
+        critical = False  # Shell Armor
     if critical:
         base *= 1.5
 
@@ -1269,6 +1271,21 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
             if not emit(Event.BEFORE_FLINCH, defender, attacker, battle=b).cancelled:
                 defender.flinched = True
 
+    if dealt > 0 and defender.current_hp > 0:
+        # Parental Bond & co.: coups supplementaires d'une meme attaque (EXTRA_HITS).
+        extra = emit(Event.EXTRA_HITS, attacker, defender, battle=b, move=move,
+                     move_key=move_key, value=0)
+        for _ in range(int(extra.value)):
+            if defender.current_hp <= 0 or attacker.current_hp <= 0:
+                break
+            second, _, _ = calc_damage(attacker, defender,
+                                       dict(move, power=max(1, int(move["power"] * 0.25))))
+            second = min(second, defender.current_hp)
+            if second <= 0:
+                break
+            _hurt(defender, second)
+            b.log.append(i18n.t(b.lang, "battle.log.parental_bond_hit",
+                                 who=who(defender, b.lang), amount=second))
     _check_berry(b, defender)
     _check_berry(b, attacker)
 
