@@ -156,6 +156,11 @@ def _to_state(b: battle.Battle, extra: dict[str, Any] | None = None) -> dict[str
         # welcher Form kaempft und ob die Seite ihre eine Mega-Entwicklung
         # schon genutzt hat. Wie Status reiner Kampfzustand, lebt nur hier.
         "mega_used": b.mega_used,
+        # Capacite changee en combat (Mummy), seulement si differente de la base.
+        "ability_overrides": {
+            str(m.owned_id): m.ability for m in b.team
+            if m.ability != m.base_ability and not m.mega
+        },
         "megas": {
             str(member.owned_id): member.mega for member in b.team if member.mega
         },
@@ -185,6 +190,7 @@ def _to_state(b: battle.Battle, extra: dict[str, Any] | None = None) -> dict[str
             "stat_stages": {k: v for k, v in b.wild.stat_stages.items() if v},
             "volatile": b.wild.volatile,
             "trapped": b.wild.trapped,
+            "ability": b.wild.ability,
         },
     })
     return state
@@ -201,7 +207,8 @@ def _load(session: dict[str, Any]) -> tuple[battle.Battle, dict[str, Any], dict[
 
     wild_state = state.get("wild", {})
     wild = battle.combatant_from_encounter(
-        dict(encounter, level=wild_state.get("level", encounter["level"]))
+        dict(encounter, level=wild_state.get("level", encounter["level"]),
+             ability=wild_state.get("ability", encounter.get("ability")))
     )
     if "current_hp" in wild_state:
         wild.current_hp = wild_state["current_hp"]
@@ -236,6 +243,7 @@ def _load(session: dict[str, Any]) -> tuple[battle.Battle, dict[str, Any], dict[
         member.status, member.status_counter = statuses.get(str(owned_id), (None, 0))
         member.stat_stages = {k: 0 for k in battle.STAT_STAGE_KEYS} | (stat_stages.get(str(owned_id)) or {})
         member.volatile = dict(volatiles.get(str(owned_id)) or {})
+        member.ability = (state.get("ability_overrides") or {}).get(str(owned_id), member.ability)
         battle.restore_mega(member, megas.get(str(owned_id)))
         team.append(member)
 
