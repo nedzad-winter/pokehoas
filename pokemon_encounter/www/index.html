@@ -3946,7 +3946,6 @@ function applyBattleConfirmPicker() {
 
 function renderBattleConfirmPickerScreen() {
   const el = $('#battleOverlay');
-  const shown = boxSorted(battleConfirmRoster.filter(p => boxFilterMatches(p, battleConfirmPickView)), battleConfirmPickView);
   el.innerHTML = `
     <div class="battle">
       <div class="row battle-confirm-head">
@@ -3959,16 +3958,26 @@ function renderBattleConfirmPickerScreen() {
         <div class="muted">${tr('battle.pick_team_hint', { max: battleConfirmPartySize })}</div>
         <div class="row card">
           ${boxFilterControlsHtml(battleConfirmPickView, 'bcp', { search: true })}
-          <span class="muted">${shown.length}/${battleConfirmRoster.length}</span>
+          <span class="muted" id="bcpCount"></span>
         </div>
-        ${shown.length ? `<div class="box-grid">${shown.map(p => boxSlotHtml(p, true, battleConfirmSelected)).join('')}</div>`
-          : `<div class="card muted">${tr('team.box_none_match')}</div>`}
+        <div id="bcpList"></div>
       </div>
     </div>`;
-  wireBoxFilters(el, battleConfirmPickView, 'bcp', renderBattleConfirmPickerScreen);
+  // Filters and search only redraw the list, so the search field keeps its focus while typing.
+  wireBoxFilters(el, battleConfirmPickView, 'bcp', drawBattleConfirmPickerList);
   $('#bPickCancel').onclick = () => { battleConfirmPicker = false; renderBattleConfirm(); };
   $('#bPickApply').onclick = applyBattleConfirmPicker;
-  el.querySelectorAll('.box-slot[data-id]').forEach(slot => {
+  drawBattleConfirmPickerList();
+}
+
+function drawBattleConfirmPickerList() {
+  const shown = boxSorted(battleConfirmRoster.filter(p => boxFilterMatches(p, battleConfirmPickView)), battleConfirmPickView);
+  $('#bcpCount').textContent = `${shown.length}/${battleConfirmRoster.length}`;
+  const listEl = $('#bcpList');
+  listEl.innerHTML = shown.length
+    ? `<div class="box-grid">${shown.map(p => boxSlotHtml(p, true, battleConfirmSelected)).join('')}</div>`
+    : `<div class="card muted">${tr('team.box_none_match')}</div>`;
+  listEl.querySelectorAll('.box-slot[data-id]').forEach(slot => {
     slot.onclick = () => {
       const id = Number(slot.dataset.id);
       if (battleConfirmSelected.has(id)) {
