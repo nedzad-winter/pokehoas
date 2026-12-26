@@ -1,11 +1,11 @@
 {
  "metadata":{
-  "generated_at":"2026-12-15T07:13:27.144672+00:00",
-  "source_tree_hash":"a173dd35b8d0b07dd4d18037ee667b656ffd31d9f5f629079144e72e66bcaaa8",
+  "generated_at":"2026-12-26T22:10:40.125135+00:00",
+  "source_tree_hash":"7f552c17ca8b5b44149d98adba4a4f45be40340e20374d0c0a88e8db356f44a7",
   "repo_name":".codeboarding-target",
   "depth_level":2,
   "depth_cap":2,
-  "file_coverage_summary":{"total_files":200,"analyzed":77,"not_analyzed":123,"not_analyzed_by_reason":{"other":41,"codeboardingignore":82}},
+  "file_coverage_summary":{"total_files":204,"analyzed":78,"not_analyzed":126,"not_analyzed_by_reason":{"other":41,"codeboardingignore":85}},
   "tree_spec":{
    "version":5,
    "scopes":{
@@ -30,13 +30,13 @@
        "name":"around db",
        "origin":"calls",
        "prefixes":[
-        ["pokemon_encounter","app","abilities.py"],
         ["pokemon_encounter","app","autoheal.py"],
         ["pokemon_encounter","app","backup.py"],
         ["pokemon_encounter","app","battle_history.py"],
         ["pokemon_encounter","app","breeding.py"],
         ["pokemon_encounter","app","buddy.py"],
         ["pokemon_encounter","app","config.py"],
+        ["pokemon_encounter","app","daytime.py"],
         ["pokemon_encounter","app","db.py"],
         ["pokemon_encounter","app","economy.py"],
         ["pokemon_encounter","app","evolution.py"],
@@ -100,7 +100,7 @@
        "id":"1.5",
        "name":"around ability_effects",
        "origin":"calls",
-       "prefixes":[["pokemon_encounter","app","ability_effects.py"],["pokemon_encounter","app","battle_events.py"]]
+       "prefixes":[["pokemon_encounter","app","abilities.py"],["pokemon_encounter","app","ability_effects.py"],["pokemon_encounter","app","battle_events.py"]]
       },
       {"id":"1.6","name":"around auth","origin":"calls","prefixes":[["pokemon_encounter","app","admin.py"],["pokemon_encounter","app","auth.py"]]}
      ]
@@ -166,9 +166,9 @@
        "name":"around buddy",
        "origin":"calls",
        "prefixes":[
-        ["pokemon_encounter","app","abilities.py"],
         ["pokemon_encounter","app","backup.py"],
         ["pokemon_encounter","app","buddy.py"],
+        ["pokemon_encounter","app","daytime.py"],
         ["pokemon_encounter","app","ha_client.py"],
         ["pokemon_encounter","app","main.py"],
         ["pokemon_encounter","app","poller.py"],
@@ -236,7 +236,16 @@
       {"id":"1.4.3","name":"team_code.py","origin":"files","prefixes":[["pokemon_encounter","app","team_code.py"],["pokemon_encounter","app","name_tables.py"]]}
      ]
     },
-    "1.5":{"rung":"leaf","leaf_reason":"one part: the files split's second-largest child holds 6 functions","last_id":0,"rules":[]},
+    "1.5":{
+     "rung":"files",
+     "leaf_reason":"",
+     "last_id":3,
+     "rules":[
+      {"id":"1.5.1","name":"ability_effects.py","origin":"files","prefixes":[["pokemon_encounter","app","ability_effects.py"]]},
+      {"id":"1.5.2","name":"abilities.py","origin":"files","prefixes":[["pokemon_encounter","app","abilities.py"]]},
+      {"id":"1.5.3","name":"battle_events.py","origin":"files","prefixes":[["pokemon_encounter","app","battle_events.py"]]}
+     ]
+    },
     "1.6":{
      "rung":"files",
      "leaf_reason":"",
@@ -263,9 +272,17 @@
     "2.15":{"rung":"leaf","leaf_reason":"no split has evidence","last_id":0,"rules":[]}
    }
   },
-  "format_version":"v1"
+  "format_version":"v1",
+  "built_with":{
+   "static_tag":"v22",
+   "static_keys":{"python":"1"},
+   "grouping_version":1,
+   "llm_version":1,
+   "model":"openrouter/google/gemini-3.8-flash",
+   "output_version":1
+  }
  },
- "description":"Pokemon Encounter provides a Pokemon encounter, capture, and battle system designed for Home Assistant environments. The application bootstraps via container entrypoint, exposes HTTP REST APIs for frontends and game events, executes core battle and encounter state management in backend services, and uses offline data preparation scripts to populate game reference catalogs.",
+ "description":"Architecture of the PokeHOAS Pokémon encounter application, comprising container bootstrap configuration, data build scripts, FastAPI REST endpoints, and backend game simulation mechanics.",
  "files":{
   "pokemon_encounter/app/abilities.py":{
    "content_hash":"26bc29300d09972c",
@@ -289,8 +306,8 @@
    }
   },
   "pokemon_encounter/app/ability_effects.py":{
-   "content_hash":"f565982477d275e5",
-   "module_hash":"8721322bb3392369",
+   "content_hash":"a56b9b2519f950f6",
+   "module_hash":"8d069f63915af05b",
    "methods":{
     "pokemon_encounter.app.ability_effects._ability_name":[18,19,"FUNCTION","f38c93e429b3860d","_vBC8OEuADJw"],
     "pokemon_encounter.app.ability_effects._who":[22,23,"FUNCTION","e2a460cc33d758f2","VdpOllfF3IZc"],
@@ -318,7 +335,10 @@
     "pokemon_encounter.app.ability_effects._absorb_weakness":[249,253,"FUNCTION","828df555fb1151aa","SF1bSjYnI6V8"],
     "pokemon_encounter.app.ability_effects._flash_fire":[257,266,"FUNCTION","90098fe768aa2ec7","skWyQKCmTlPO"],
     "pokemon_encounter.app.ability_effects._flash_fire_boost":[270,273,"FUNCTION","7f8ca14261494b02","RKgz6hC-7PPL"],
-    "pokemon_encounter.app.ability_effects._sturdy":[279,284,"FUNCTION","c6f628848d946d42","U1rTQ1lASbHE"]
+    "pokemon_encounter.app.ability_effects._sturdy":[279,284,"FUNCTION","c6f628848d946d42","U1rTQ1lASbHE"],
+    "pokemon_encounter.app.ability_effects._crit_immune":[289,291,"FUNCTION","01ac6ba4d2a40854","g0PVZtOxSM5s"],
+    "pokemon_encounter.app.ability_effects._mummy":[295,306,"FUNCTION","feb278676176835e","0vHZleTK9B8_"],
+    "pokemon_encounter.app.ability_effects._parental_bond":[314,322,"FUNCTION","a58a449f4d90c83c","8GYYWrDiSYGN"]
    }
   },
   "pokemon_encounter/app/achievements.py":{
@@ -526,119 +546,119 @@
    }
   },
   "pokemon_encounter/app/battle.py":{
-   "content_hash":"b91c145ddb1c8bc0",
-   "module_hash":"8c36ec5349ba479a",
+   "content_hash":"e19e712ef252b223",
+   "module_hash":"4836fe3a42c6ce4e",
    "methods":{
-    "pokemon_encounter.app.battle.ball_label":[73,77,"FUNCTION","92ebf0eab49eb55e","ek5DqTXkR8w6"],
-    "pokemon_encounter.app.battle.CatchContext":[81,98,"CLASS","3a7c04fda1ceb986","w4kXi36nyJRn"],
-    "pokemon_encounter.app.battle.is_night":[101,103,"FUNCTION","867b019df1343013","B-nUj5ULQcL7"],
-    "pokemon_encounter.app.battle.ball_multiplier":[106,139,"FUNCTION","0c24df9bf8538870","MWgkNmgUCF_e"],
-    "pokemon_encounter.app.battle.ball_options":[142,158,"FUNCTION","f3e83f80d7a13455","-ZT-nemSZi9b"],
-    "pokemon_encounter.app.battle.status_verb":[178,179,"FUNCTION","d69a2d57c0b009e8","ivFBuUcEe-WB"],
-    "pokemon_encounter.app.battle.stat_hp":[225,228,"FUNCTION","827fa81c2bef456b","7zxoR_YaBQ_7"],
-    "pokemon_encounter.app.battle.stat_other":[231,232,"FUNCTION","f2d66f38f3a31a47","xmXVKqH1tAWc"],
-    "pokemon_encounter.app.battle.stat_stage_multiplier":[242,244,"FUNCTION","41663dfd4c105a1e","TJph-0YoP1ia"],
-    "pokemon_encounter.app.battle.Combatant":[248,360,"CLASS","47a5b38e7bc8b423","zoaAYZ-3yvDB"],
-    "pokemon_encounter.app.battle.Combatant.__post_init__":[308,317,"METHOD","c69df3a26847a831","480jPtUzyll7"],
-    "pokemon_encounter.app.battle.Combatant.fainted":[320,321,"METHOD","062bd8b1109fda58","xaUeiQoOjybw"],
-    "pokemon_encounter.app.battle.Combatant.name":[324,325,"METHOD","1312f6d1822ceeff","KM53h0OtyjjL"],
-    "pokemon_encounter.app.battle.Combatant.name_in":[327,329,"METHOD","44ce9479a7f29790","emaExQhKt5NS"],
-    "pokemon_encounter.app.battle.Combatant.stat":[331,333,"METHOD","6d5406d3f0a21c9c","OQqIRc0OWVPB"],
-    "pokemon_encounter.app.battle.Combatant.base_species":[336,339,"METHOD","4e026b16f525d989","xrlRf1dKCKxU"],
-    "pokemon_encounter.app.battle.Combatant.base_ability":[342,344,"METHOD","378dcd73ddc19dfd","qCG3qWiXcWrb"],
-    "pokemon_encounter.app.battle.Combatant.refresh_after_level":[346,360,"METHOD","3a9d9d418d285591","mpuJsV8nXRHE"],
-    "pokemon_encounter.app.battle._as_ivs":[363,367,"FUNCTION","b90488322515d76a","F06G2Athh3Tj"],
-    "pokemon_encounter.app.battle._as_evs":[370,376,"FUNCTION","d3621b0d4c02e4ca","hB-PsMi83OgW"],
-    "pokemon_encounter.app.battle.combatant_from_encounter":[379,388,"FUNCTION","efd48d0eafa8e1ae","zC8x2AAHHLC0"],
-    "pokemon_encounter.app.battle.combatant_from_owned":[391,415,"FUNCTION","41b787068bf2b13a","YwFpqjgNXxYU"],
-    "pokemon_encounter.app.battle.type_effectiveness":[420,425,"FUNCTION","7c513f61bde887d0","WynGi-S0ciSr"],
-    "pokemon_encounter.app.battle._type_effectiveness_for":[428,439,"FUNCTION","5225423b47e2990b","z_R2Hcq5el-y"],
-    "pokemon_encounter.app.battle._ability_blocks_status":[442,446,"FUNCTION","be37b8c99a05abc9","HqCVdzdMd2n9"],
-    "pokemon_encounter.app.battle._stab_multiplier":[449,453,"FUNCTION","8359950ad7412a5a","KdYJ9iZIM6eP"],
-    "pokemon_encounter.app.battle.effective_stat":[460,475,"FUNCTION","4ca2d1cfc48dc07b","UCJvDcttwuRW"],
-    "pokemon_encounter.app.battle._item_damage_multiplier":[478,486,"FUNCTION","d6428ab3d6be75f6","7Ed-F0D5gKI5"],
-    "pokemon_encounter.app.battle._ability_damage_multiplier":[489,492,"FUNCTION","83c82da98effc218","xnsDIzaFBlje"],
-    "pokemon_encounter.app.battle._ability_defense_multiplier":[495,501,"FUNCTION","aaf54ece49584071","JEp8cAVhX_hN"],
-    "pokemon_encounter.app.battle._crit_stage":[504,510,"FUNCTION","ab0cb51e987adcda","3267mZkVuwuy"],
-    "pokemon_encounter.app.battle.calc_damage":[513,544,"FUNCTION","f0aff750c74c2fd2","6c4i5rEUvbgH"],
-    "pokemon_encounter.app.battle.damage":[547,560,"FUNCTION","57c796c8e809c848","MZDemVtTEs8m"],
-    "pokemon_encounter.app.battle.exp_for_level":[565,567,"FUNCTION","00294959886d4129","MBxU53DNyWCW"],
-    "pokemon_encounter.app.battle.exp_gain":[570,572,"FUNCTION","c4ce691a3ea3e564","beDX9PSQ8gFf"],
-    "pokemon_encounter.app.battle.apply_exp":[575,600,"FUNCTION","e882563c12cc4121","I4B3ckxIDfcv"],
-    "pokemon_encounter.app.battle.dex_caught_count":[605,610,"FUNCTION","0f6446c879ca7976","owyz-F8MWQeE"],
-    "pokemon_encounter.app.battle.critical_catch_chance":[613,627,"FUNCTION","2310dbf63de68507","wAlIj2REndTK"],
-    "pokemon_encounter.app.battle.lead_level":[630,637,"FUNCTION","623202d7f0ac54da","LZihg8Ju59XG"],
-    "pokemon_encounter.app.battle.catch_context":[640,658,"FUNCTION","ee48724d2e6aff9e","UhYbhYRCKisY"],
-    "pokemon_encounter.app.battle.catch_probability":[661,682,"FUNCTION","7d62b08744709acc","VMKm4u28lxyr"],
-    "pokemon_encounter.app.battle.CatchResult":[686,691,"CLASS","4c970ab9c86114a2","bXOyLRGGC9Eu"],
-    "pokemon_encounter.app.battle.throw_ball":[694,730,"FUNCTION","accdb1e3c29ab663","_BSPdsRaPK0v"],
-    "pokemon_encounter.app.battle.Battle":[740,782,"CLASS","7b95fef2b1582fa2","V1JUySEyQBMv"],
-    "pokemon_encounter.app.battle.Battle.__post_init__":[774,775,"METHOD","9178e30fc8d5c24b","GCPXWS6PizNU"],
-    "pokemon_encounter.app.battle.Battle.active_mon":[778,779,"METHOD","9e9b758e31e8f0d6","7yuwRrfWGkeY"],
-    "pokemon_encounter.app.battle.Battle.alive_indexes":[781,782,"METHOD","0685be4729ba8a82","nvvpX8WdRR2O"],
-    "pokemon_encounter.app.battle._german_genitive":[785,786,"FUNCTION","ad85e2affc1066ef","48lnAoeBeNK2"],
-    "pokemon_encounter.app.battle.who":[789,794,"FUNCTION","8d8809269f6b7040","Vrsc5r9MANo9"],
-    "pokemon_encounter.app.battle.move_label":[797,800,"FUNCTION","b31dc424ef124892","eE-MoWPqOkq0"],
-    "pokemon_encounter.app.battle.available_moves":[803,807,"FUNCTION","f9286771e6501115","J7YL_iBpdsCg"],
-    "pokemon_encounter.app.battle.expected_damage":[813,896,"FUNCTION","1cafa2e85f257b35","pVQXYUIWPzk9"],
-    "pokemon_encounter.app.battle.ai_choose_move":[899,910,"FUNCTION","6c09917b509241e0","F43jh-yzwJzM"],
-    "pokemon_encounter.app.battle.wild_choose_move":[913,919,"FUNCTION","24f3eaed0b8a1a19","yHb2oZ2xkM53"],
-    "pokemon_encounter.app.battle._heal":[922,927,"FUNCTION","2c252d8e83959236","WqpFzwwUez1j"],
-    "pokemon_encounter.app.battle._hurt":[930,931,"FUNCTION","fe1d7acd39021535","QG8Do5iYhCGf"],
-    "pokemon_encounter.app.battle._consume_item":[934,936,"FUNCTION","60a6d10cb4f88e0a","2V5LAsZhgMC6"],
-    "pokemon_encounter.app.battle._check_berry":[939,952,"FUNCTION","4ce9c019d8455161","7FrZqvW86wgL"],
-    "pokemon_encounter.app.battle.inflict_status":[955,971,"FUNCTION","83543722e4c88cc8","BQel5jdXkPpR"],
-    "pokemon_encounter.app.battle.stat_name":[974,975,"FUNCTION","9c468a90ec072127","UWZ1SSHsEZjL"],
-    "pokemon_encounter.app.battle.apply_stat_change":[987,1017,"FUNCTION","ee0b14a6fb76d619","kqN3w93R9Tcc"],
-    "pokemon_encounter.app.battle._status_prevents_action":[1020,1041,"FUNCTION","d137a809919a8426","w5sl6560WW0T"],
-    "pokemon_encounter.app.battle._tick_status":[1044,1064,"FUNCTION","59917a2d755feaaa","D34Hhkl5FnOC"],
-    "pokemon_encounter.app.battle.player_goes_first":[1067,1088,"FUNCTION","0b29484bfbdce9a4","pN4Z4lTnzGIu"],
-    "pokemon_encounter.app.battle.player_goes_first.quick_claw":[1074,1077,"FUNCTION","6df5fcbf1f4736b6","AE540wRfXEm6"],
-    "pokemon_encounter.app.battle._move_had_no_effect":[1091,1099,"FUNCTION","57ee789137843a4b","yBp472QWfzY0"],
-    "pokemon_encounter.app.battle.use_move":[1102,1273,"FUNCTION","d56f4e6b7105ce8a","bPeoSQfk9by-"],
-    "pokemon_encounter.app.battle._try_ability_cure_status":[1276,1278,"FUNCTION","c85326cd7e6392a2","n1H1PNibr3xO"],
-    "pokemon_encounter.app.battle.end_of_turn":[1281,1294,"FUNCTION","cd793ff27cee6d4b","LgNvXFyQHSv0"],
-    "pokemon_encounter.app.battle.wild_gain_exp":[1297,1312,"FUNCTION","d037a8fc16e0f5e2","X7MD1nyX_sPu"],
-    "pokemon_encounter.app.battle._check_faints":[1315,1352,"FUNCTION","ec8505e3e915b453","E1g3XLQIX1oD"],
-    "pokemon_encounter.app.battle._roamer_escapes":[1355,1363,"FUNCTION","aada5ff782562aee","sUQRhM1FlcS3"],
-    "pokemon_encounter.app.battle.run_turn":[1366,1409,"FUNCTION","df50983f3d7bbbe7","VvfSLZrQ_Z2E"],
-    "pokemon_encounter.app.battle.switch_is_free":[1412,1414,"FUNCTION","a4d83f1ab3b5e227","JjDtzRzVj5Ee"],
-    "pokemon_encounter.app.battle.switch_to":[1417,1444,"FUNCTION","bb16ed6e79b34a53","WspJeXTv62Ng"],
-    "pokemon_encounter.app.battle.enter_field":[1447,1451,"FUNCTION","37a70faf769d845f","P1w5TQvzVOSN"],
-    "pokemon_encounter.app.battle.battle_start_effects":[1454,1462,"FUNCTION","cc1ed906ba2cb5c6","k61F1UHzjXDw"],
-    "pokemon_encounter.app.battle.mega_candidate":[1469,1475,"FUNCTION","a1a90ee849813348","-R0nbWjLxkBN"],
-    "pokemon_encounter.app.battle.side_used_mega":[1478,1479,"FUNCTION","991a24316e514a34","88RTNcEBDtl6"],
-    "pokemon_encounter.app.battle.can_mega_evolve":[1482,1486,"FUNCTION","32b20e0d43bcf4c9","wbg9KPwn6JPM"],
-    "pokemon_encounter.app.battle.apply_mega":[1489,1505,"FUNCTION","d02bd2da5272c88e","104crr55fj9y"],
-    "pokemon_encounter.app.battle.restore_mega":[1508,1514,"FUNCTION","7a8df15f40267c1e","a_jAEQswlipQ"],
-    "pokemon_encounter.app.battle.mega_evolve":[1517,1538,"FUNCTION","ad5358472251a955","QBvvYumvndCB"],
-    "pokemon_encounter.app.battle.ai_mega_evolve":[1541,1546,"FUNCTION","556da9d219fb781f","7x1K9qnOGZSy"],
-    "pokemon_encounter.app.battle.mega_view":[1549,1558,"FUNCTION","402d4ba2b291423a","hmj61gfK31sR"],
-    "pokemon_encounter.app.battle.describe":[1561,1588,"FUNCTION","2761e1c5bf99da66","GEySESt7QMxE"],
-    "pokemon_encounter.app.battle.start_log":[1591,1594,"FUNCTION","f89b4ba16547bcea","kk3o4VbgDI20"],
-    "pokemon_encounter.app.battle.save_team":[1597,1607,"FUNCTION","612dc3a4f278fe8d","e1z9XODM2TXP"],
-    "pokemon_encounter.app.battle.exp_shares":[1610,1633,"FUNCTION","f2cb21c097fa0f18","BcSyURhS9PZ0"],
-    "pokemon_encounter.app.battle.grant_exp":[1636,1682,"FUNCTION","9d819190d947843e","sxR4kVnQm_Oy"],
-    "pokemon_encounter.app.battle.award_battle_exp":[1685,1694,"FUNCTION","973bd39d04d21d1c","emG_ZFTJRR7y"],
-    "pokemon_encounter.app.battle.on_battle_won":[1697,1731,"FUNCTION","c53b211abc6a8534","A6fd5rlBnQs1"],
-    "pokemon_encounter.app.battle.party":[1736,1744,"FUNCTION","e9e23c7a3f089827","ndbS4qAdE7pE"],
-    "pokemon_encounter.app.battle.owned_selection":[1747,1764,"FUNCTION","005cb8ebe0ca3126","JhrXu-tbjGZ2"],
-    "pokemon_encounter.app.battle.species_is_known":[1767,1772,"FUNCTION","d0bd4f841c70f706","UFHiLso7ZOVD"],
-    "pokemon_encounter.app.battle.auto_battle":[1775,1824,"FUNCTION","cee724b64cd58803","GcT3yKYaK02l"]
+    "pokemon_encounter.app.battle.ball_label":[72,76,"FUNCTION","92ebf0eab49eb55e","ek5DqTXkR8w6"],
+    "pokemon_encounter.app.battle.CatchContext":[80,97,"CLASS","3a7c04fda1ceb986","w4kXi36nyJRn"],
+    "pokemon_encounter.app.battle.is_night":[100,104,"FUNCTION","de72175cb7ce736e","B-nUj5ULQcL7"],
+    "pokemon_encounter.app.battle.ball_multiplier":[107,140,"FUNCTION","0c24df9bf8538870","MWgkNmgUCF_e"],
+    "pokemon_encounter.app.battle.ball_options":[143,159,"FUNCTION","f3e83f80d7a13455","-ZT-nemSZi9b"],
+    "pokemon_encounter.app.battle.status_verb":[179,180,"FUNCTION","d69a2d57c0b009e8","ivFBuUcEe-WB"],
+    "pokemon_encounter.app.battle.stat_hp":[226,229,"FUNCTION","827fa81c2bef456b","7zxoR_YaBQ_7"],
+    "pokemon_encounter.app.battle.stat_other":[232,233,"FUNCTION","f2d66f38f3a31a47","xmXVKqH1tAWc"],
+    "pokemon_encounter.app.battle.stat_stage_multiplier":[243,245,"FUNCTION","41663dfd4c105a1e","TJph-0YoP1ia"],
+    "pokemon_encounter.app.battle.Combatant":[249,361,"CLASS","47a5b38e7bc8b423","zoaAYZ-3yvDB"],
+    "pokemon_encounter.app.battle.Combatant.__post_init__":[309,318,"METHOD","c69df3a26847a831","480jPtUzyll7"],
+    "pokemon_encounter.app.battle.Combatant.fainted":[321,322,"METHOD","062bd8b1109fda58","xaUeiQoOjybw"],
+    "pokemon_encounter.app.battle.Combatant.name":[325,326,"METHOD","1312f6d1822ceeff","KM53h0OtyjjL"],
+    "pokemon_encounter.app.battle.Combatant.name_in":[328,330,"METHOD","44ce9479a7f29790","emaExQhKt5NS"],
+    "pokemon_encounter.app.battle.Combatant.stat":[332,334,"METHOD","6d5406d3f0a21c9c","OQqIRc0OWVPB"],
+    "pokemon_encounter.app.battle.Combatant.base_species":[337,340,"METHOD","4e026b16f525d989","xrlRf1dKCKxU"],
+    "pokemon_encounter.app.battle.Combatant.base_ability":[343,345,"METHOD","378dcd73ddc19dfd","qCG3qWiXcWrb"],
+    "pokemon_encounter.app.battle.Combatant.refresh_after_level":[347,361,"METHOD","3a9d9d418d285591","mpuJsV8nXRHE"],
+    "pokemon_encounter.app.battle._as_ivs":[364,368,"FUNCTION","b90488322515d76a","F06G2Athh3Tj"],
+    "pokemon_encounter.app.battle._as_evs":[371,377,"FUNCTION","d3621b0d4c02e4ca","hB-PsMi83OgW"],
+    "pokemon_encounter.app.battle.combatant_from_encounter":[380,389,"FUNCTION","efd48d0eafa8e1ae","zC8x2AAHHLC0"],
+    "pokemon_encounter.app.battle.combatant_from_owned":[392,416,"FUNCTION","41b787068bf2b13a","YwFpqjgNXxYU"],
+    "pokemon_encounter.app.battle.type_effectiveness":[421,426,"FUNCTION","7c513f61bde887d0","WynGi-S0ciSr"],
+    "pokemon_encounter.app.battle._type_effectiveness_for":[429,440,"FUNCTION","5225423b47e2990b","z_R2Hcq5el-y"],
+    "pokemon_encounter.app.battle._ability_blocks_status":[443,447,"FUNCTION","be37b8c99a05abc9","HqCVdzdMd2n9"],
+    "pokemon_encounter.app.battle._stab_multiplier":[450,454,"FUNCTION","8359950ad7412a5a","KdYJ9iZIM6eP"],
+    "pokemon_encounter.app.battle.effective_stat":[461,476,"FUNCTION","4ca2d1cfc48dc07b","UCJvDcttwuRW"],
+    "pokemon_encounter.app.battle._item_damage_multiplier":[479,487,"FUNCTION","d6428ab3d6be75f6","7Ed-F0D5gKI5"],
+    "pokemon_encounter.app.battle._ability_damage_multiplier":[490,493,"FUNCTION","83c82da98effc218","xnsDIzaFBlje"],
+    "pokemon_encounter.app.battle._ability_defense_multiplier":[496,502,"FUNCTION","aaf54ece49584071","JEp8cAVhX_hN"],
+    "pokemon_encounter.app.battle._crit_stage":[505,511,"FUNCTION","ab0cb51e987adcda","3267mZkVuwuy"],
+    "pokemon_encounter.app.battle.calc_damage":[514,547,"FUNCTION","b2ab88bc269a295a","6c4i5rEUvbgH"],
+    "pokemon_encounter.app.battle.damage":[550,563,"FUNCTION","57c796c8e809c848","MZDemVtTEs8m"],
+    "pokemon_encounter.app.battle.exp_for_level":[568,570,"FUNCTION","00294959886d4129","MBxU53DNyWCW"],
+    "pokemon_encounter.app.battle.exp_gain":[573,575,"FUNCTION","c4ce691a3ea3e564","beDX9PSQ8gFf"],
+    "pokemon_encounter.app.battle.apply_exp":[578,603,"FUNCTION","e882563c12cc4121","I4B3ckxIDfcv"],
+    "pokemon_encounter.app.battle.dex_caught_count":[608,613,"FUNCTION","0f6446c879ca7976","owyz-F8MWQeE"],
+    "pokemon_encounter.app.battle.critical_catch_chance":[616,630,"FUNCTION","2310dbf63de68507","wAlIj2REndTK"],
+    "pokemon_encounter.app.battle.lead_level":[633,640,"FUNCTION","623202d7f0ac54da","LZihg8Ju59XG"],
+    "pokemon_encounter.app.battle.catch_context":[643,661,"FUNCTION","ee48724d2e6aff9e","UhYbhYRCKisY"],
+    "pokemon_encounter.app.battle.catch_probability":[664,685,"FUNCTION","7d62b08744709acc","VMKm4u28lxyr"],
+    "pokemon_encounter.app.battle.CatchResult":[689,694,"CLASS","4c970ab9c86114a2","bXOyLRGGC9Eu"],
+    "pokemon_encounter.app.battle.throw_ball":[697,733,"FUNCTION","accdb1e3c29ab663","_BSPdsRaPK0v"],
+    "pokemon_encounter.app.battle.Battle":[743,787,"CLASS","26f8708fe3e04e27","V1JUySEyQBMv"],
+    "pokemon_encounter.app.battle.Battle.__post_init__":[779,780,"METHOD","9178e30fc8d5c24b","GCPXWS6PizNU"],
+    "pokemon_encounter.app.battle.Battle.active_mon":[783,784,"METHOD","9e9b758e31e8f0d6","7yuwRrfWGkeY"],
+    "pokemon_encounter.app.battle.Battle.alive_indexes":[786,787,"METHOD","0685be4729ba8a82","nvvpX8WdRR2O"],
+    "pokemon_encounter.app.battle._german_genitive":[790,791,"FUNCTION","ad85e2affc1066ef","48lnAoeBeNK2"],
+    "pokemon_encounter.app.battle.who":[794,799,"FUNCTION","8d8809269f6b7040","Vrsc5r9MANo9"],
+    "pokemon_encounter.app.battle.move_label":[802,805,"FUNCTION","b31dc424ef124892","eE-MoWPqOkq0"],
+    "pokemon_encounter.app.battle.available_moves":[808,812,"FUNCTION","f9286771e6501115","J7YL_iBpdsCg"],
+    "pokemon_encounter.app.battle.expected_damage":[818,901,"FUNCTION","1cafa2e85f257b35","pVQXYUIWPzk9"],
+    "pokemon_encounter.app.battle.ai_choose_move":[904,915,"FUNCTION","6c09917b509241e0","F43jh-yzwJzM"],
+    "pokemon_encounter.app.battle.wild_choose_move":[918,924,"FUNCTION","24f3eaed0b8a1a19","yHb2oZ2xkM53"],
+    "pokemon_encounter.app.battle._heal":[927,932,"FUNCTION","2c252d8e83959236","WqpFzwwUez1j"],
+    "pokemon_encounter.app.battle._hurt":[935,936,"FUNCTION","fe1d7acd39021535","QG8Do5iYhCGf"],
+    "pokemon_encounter.app.battle._consume_item":[939,941,"FUNCTION","60a6d10cb4f88e0a","2V5LAsZhgMC6"],
+    "pokemon_encounter.app.battle._check_berry":[944,957,"FUNCTION","4ce9c019d8455161","7FrZqvW86wgL"],
+    "pokemon_encounter.app.battle.inflict_status":[960,976,"FUNCTION","83543722e4c88cc8","BQel5jdXkPpR"],
+    "pokemon_encounter.app.battle.stat_name":[979,980,"FUNCTION","9c468a90ec072127","UWZ1SSHsEZjL"],
+    "pokemon_encounter.app.battle.apply_stat_change":[992,1022,"FUNCTION","ee0b14a6fb76d619","kqN3w93R9Tcc"],
+    "pokemon_encounter.app.battle._status_prevents_action":[1025,1046,"FUNCTION","d137a809919a8426","w5sl6560WW0T"],
+    "pokemon_encounter.app.battle._tick_status":[1049,1069,"FUNCTION","59917a2d755feaaa","D34Hhkl5FnOC"],
+    "pokemon_encounter.app.battle.player_goes_first":[1072,1093,"FUNCTION","0b29484bfbdce9a4","pN4Z4lTnzGIu"],
+    "pokemon_encounter.app.battle.player_goes_first.quick_claw":[1079,1082,"FUNCTION","6df5fcbf1f4736b6","AE540wRfXEm6"],
+    "pokemon_encounter.app.battle._move_had_no_effect":[1096,1104,"FUNCTION","57ee789137843a4b","yBp472QWfzY0"],
+    "pokemon_encounter.app.battle.use_move":[1107,1293,"FUNCTION","f4d891bdef78a2b4","bPeoSQfk9by-"],
+    "pokemon_encounter.app.battle._try_ability_cure_status":[1296,1298,"FUNCTION","c85326cd7e6392a2","n1H1PNibr3xO"],
+    "pokemon_encounter.app.battle.end_of_turn":[1301,1314,"FUNCTION","cd793ff27cee6d4b","LgNvXFyQHSv0"],
+    "pokemon_encounter.app.battle.wild_gain_exp":[1317,1332,"FUNCTION","d037a8fc16e0f5e2","X7MD1nyX_sPu"],
+    "pokemon_encounter.app.battle._check_faints":[1335,1372,"FUNCTION","ec8505e3e915b453","E1g3XLQIX1oD"],
+    "pokemon_encounter.app.battle._roamer_escapes":[1375,1383,"FUNCTION","aada5ff782562aee","sUQRhM1FlcS3"],
+    "pokemon_encounter.app.battle.run_turn":[1386,1429,"FUNCTION","df50983f3d7bbbe7","VvfSLZrQ_Z2E"],
+    "pokemon_encounter.app.battle.switch_is_free":[1432,1434,"FUNCTION","a4d83f1ab3b5e227","JjDtzRzVj5Ee"],
+    "pokemon_encounter.app.battle.switch_to":[1437,1464,"FUNCTION","bb16ed6e79b34a53","WspJeXTv62Ng"],
+    "pokemon_encounter.app.battle.enter_field":[1467,1471,"FUNCTION","37a70faf769d845f","P1w5TQvzVOSN"],
+    "pokemon_encounter.app.battle.battle_start_effects":[1474,1482,"FUNCTION","cc1ed906ba2cb5c6","k61F1UHzjXDw"],
+    "pokemon_encounter.app.battle.mega_candidate":[1489,1495,"FUNCTION","a1a90ee849813348","-R0nbWjLxkBN"],
+    "pokemon_encounter.app.battle.side_used_mega":[1498,1499,"FUNCTION","991a24316e514a34","88RTNcEBDtl6"],
+    "pokemon_encounter.app.battle.can_mega_evolve":[1502,1506,"FUNCTION","32b20e0d43bcf4c9","wbg9KPwn6JPM"],
+    "pokemon_encounter.app.battle.apply_mega":[1509,1525,"FUNCTION","d02bd2da5272c88e","104crr55fj9y"],
+    "pokemon_encounter.app.battle.restore_mega":[1528,1534,"FUNCTION","7a8df15f40267c1e","a_jAEQswlipQ"],
+    "pokemon_encounter.app.battle.mega_evolve":[1537,1558,"FUNCTION","ad5358472251a955","QBvvYumvndCB"],
+    "pokemon_encounter.app.battle.ai_mega_evolve":[1561,1566,"FUNCTION","556da9d219fb781f","7x1K9qnOGZSy"],
+    "pokemon_encounter.app.battle.mega_view":[1569,1578,"FUNCTION","402d4ba2b291423a","hmj61gfK31sR"],
+    "pokemon_encounter.app.battle.describe":[1581,1608,"FUNCTION","2761e1c5bf99da66","GEySESt7QMxE"],
+    "pokemon_encounter.app.battle.start_log":[1611,1614,"FUNCTION","f89b4ba16547bcea","kk3o4VbgDI20"],
+    "pokemon_encounter.app.battle.save_team":[1617,1627,"FUNCTION","612dc3a4f278fe8d","e1z9XODM2TXP"],
+    "pokemon_encounter.app.battle.exp_shares":[1630,1653,"FUNCTION","f2cb21c097fa0f18","BcSyURhS9PZ0"],
+    "pokemon_encounter.app.battle.grant_exp":[1656,1702,"FUNCTION","9d819190d947843e","sxR4kVnQm_Oy"],
+    "pokemon_encounter.app.battle.award_battle_exp":[1705,1714,"FUNCTION","973bd39d04d21d1c","emG_ZFTJRR7y"],
+    "pokemon_encounter.app.battle.on_battle_won":[1717,1751,"FUNCTION","c53b211abc6a8534","A6fd5rlBnQs1"],
+    "pokemon_encounter.app.battle.party":[1756,1764,"FUNCTION","e9e23c7a3f089827","ndbS4qAdE7pE"],
+    "pokemon_encounter.app.battle.owned_selection":[1767,1784,"FUNCTION","005cb8ebe0ca3126","JhrXu-tbjGZ2"],
+    "pokemon_encounter.app.battle.species_is_known":[1787,1792,"FUNCTION","d0bd4f841c70f706","UFHiLso7ZOVD"],
+    "pokemon_encounter.app.battle.auto_battle":[1795,1844,"FUNCTION","cee724b64cd58803","GcT3yKYaK02l"]
    }
   },
   "pokemon_encounter/app/battle_events.py":{
-   "content_hash":"bcc1f33e239ecf37",
+   "content_hash":"fb8e1e9c735b6d6c",
    "module_hash":"493c7bb6b4bbc67a",
    "methods":{
-    "pokemon_encounter.app.battle_events.Event":[37,55,"CLASS","5ed376d6d2ae1283","iAO1__8qXOUC"],
-    "pokemon_encounter.app.battle_events.Ctx":[59,85,"CLASS","3980e97c45136a24","TAyHPaB-ec0s"],
-    "pokemon_encounter.app.battle_events.Ctx.dry_run":[79,81,"METHOD","5c8199bdfe5728ca","xfgMeWRY_CpF"],
-    "pokemon_encounter.app.battle_events.Ctx.log":[83,85,"METHOD","3d24568951c2ab20","FI9v7LJ8GqKd"],
-    "pokemon_encounter.app.battle_events.on":[100,105,"FUNCTION","a86eefdaf525d08c","z9BYlvRcJpxE"],
-    "pokemon_encounter.app.battle_events.on.deco":[102,104,"FUNCTION","96eee25993e2f9d9","EYUc4P3p3pR1"],
-    "pokemon_encounter.app.battle_events._sources":[108,112,"FUNCTION","643cfe6c929de87b","V1sMDKhRVg2k"],
-    "pokemon_encounter.app.battle_events.emit":[115,141,"FUNCTION","6b442b3399f5e5ee","UCcQb3JP-5Yz"]
+    "pokemon_encounter.app.battle_events.Event":[37,57,"CLASS","19db395fadc86c1f","iAO1__8qXOUC"],
+    "pokemon_encounter.app.battle_events.Ctx":[61,88,"CLASS","107b40e5fc3b5d12","TAyHPaB-ec0s"],
+    "pokemon_encounter.app.battle_events.Ctx.dry_run":[82,84,"METHOD","5c8199bdfe5728ca","xfgMeWRY_CpF"],
+    "pokemon_encounter.app.battle_events.Ctx.log":[86,88,"METHOD","3d24568951c2ab20","FI9v7LJ8GqKd"],
+    "pokemon_encounter.app.battle_events.on":[103,108,"FUNCTION","a86eefdaf525d08c","z9BYlvRcJpxE"],
+    "pokemon_encounter.app.battle_events.on.deco":[105,107,"FUNCTION","96eee25993e2f9d9","EYUc4P3p3pR1"],
+    "pokemon_encounter.app.battle_events._sources":[111,115,"FUNCTION","643cfe6c929de87b","V1sMDKhRVg2k"],
+    "pokemon_encounter.app.battle_events.emit":[118,144,"FUNCTION","6b442b3399f5e5ee","UCcQb3JP-5Yz"]
    }
   },
   "pokemon_encounter/app/battle_history.py":{
@@ -652,8 +672,8 @@
    }
   },
   "pokemon_encounter/app/battle_session.py":{
-   "content_hash":"5713807ecb9a7b20",
-   "module_hash":"188d6939e1eb06b7",
+   "content_hash":"d9e30abc502ae4c8",
+   "module_hash":"7c1c890a4f685d9b",
    "methods":{
     "pokemon_encounter.app.battle_session._now":[52,53,"FUNCTION","47a22cfb2c81b898","qKNOI7gYEJTK"],
     "pokemon_encounter.app.battle_session.ongoing_for_encounter":[58,63,"FUNCTION","868c60ee721cd505","7-6viXbUzbIO"],
@@ -663,17 +683,18 @@
     "pokemon_encounter.app.battle_session.close_own":[104,110,"FUNCTION","534c4fa07be93e14","s8XSJP8Z4d0g"],
     "pokemon_encounter.app.battle_session.release_stale_battles":[113,127,"FUNCTION","d779a0f90dbda16d","z4P44d0zdxjz"],
     "pokemon_encounter.app.battle_session._release_encounter":[130,135,"FUNCTION","a7728a643e2bf3b2","lxSaMyaLTQSo"],
-    "pokemon_encounter.app.battle_session._to_state":[140,189,"FUNCTION","460878cd080b2a0c","Fghl738lHIe0"],
-    "pokemon_encounter.app.battle_session._load":[192,248,"FUNCTION","3cae1393e2ebbbc3","94FkdVN8ozYM"],
-    "pokemon_encounter.app.battle_session._save":[251,262,"FUNCTION","23be8a2f5f3e2a63","Y-YaCeyTLZGq"],
-    "pokemon_encounter.app.battle_session._view":[267,299,"FUNCTION","bbb792dacefb5ecc","-GZHLP3OQupE"],
-    "pokemon_encounter.app.battle_session.get_view":[302,309,"FUNCTION","8766a635726f7f77","l0xjB9S5W2q6"],
-    "pokemon_encounter.app.battle_session.current_view":[312,317,"FUNCTION","2a188307349c188b","6F3YujRDI5tE"],
-    "pokemon_encounter.app.battle_session.start":[322,384,"FUNCTION","f0bb12fe357969ae","241d9ehNGrQa"],
-    "pokemon_encounter.app.battle_session._catch_context":[389,396,"FUNCTION","b04f6a10e4cf180e","tXMM_0FIiTCD"],
-    "pokemon_encounter.app.battle_session._throw":[399,443,"FUNCTION","fbd1a902882dedf3","ZQ1ov9AkMqQw"],
-    "pokemon_encounter.app.battle_session._finish":[446,483,"FUNCTION","cd8153699f9a674c","7LedMJqisb-h"],
-    "pokemon_encounter.app.battle_session.act":[486,538,"FUNCTION","70367e4c5f033a55","ldaB-chG89G6"]
+    "pokemon_encounter.app.battle_session._to_state":[140,196,"FUNCTION","2d172f3bdca72fe8","Fghl738lHIe0"],
+    "pokemon_encounter.app.battle_session._load":[199,258,"FUNCTION","b813da61df17079b","94FkdVN8ozYM"],
+    "pokemon_encounter.app.battle_session._save":[261,272,"FUNCTION","23be8a2f5f3e2a63","Y-YaCeyTLZGq"],
+    "pokemon_encounter.app.battle_session._view":[277,309,"FUNCTION","bbb792dacefb5ecc","-GZHLP3OQupE"],
+    "pokemon_encounter.app.battle_session.get_view":[312,319,"FUNCTION","8766a635726f7f77","l0xjB9S5W2q6"],
+    "pokemon_encounter.app.battle_session.current_view":[322,327,"FUNCTION","2a188307349c188b","6F3YujRDI5tE"],
+    "pokemon_encounter.app.battle_session._roll_weather":[332,337,"FUNCTION","cad11e87df5e1fa3","SzNt1x-qDgYL"],
+    "pokemon_encounter.app.battle_session.start":[340,403,"FUNCTION","d251038e025be45e","241d9ehNGrQa"],
+    "pokemon_encounter.app.battle_session._catch_context":[408,415,"FUNCTION","b04f6a10e4cf180e","tXMM_0FIiTCD"],
+    "pokemon_encounter.app.battle_session._throw":[418,462,"FUNCTION","fbd1a902882dedf3","ZQ1ov9AkMqQw"],
+    "pokemon_encounter.app.battle_session._finish":[465,502,"FUNCTION","cd8153699f9a674c","7LedMJqisb-h"],
+    "pokemon_encounter.app.battle_session.act":[505,557,"FUNCTION","70367e4c5f033a55","ldaB-chG89G6"]
    }
   },
   "pokemon_encounter/app/breeding.py":{
@@ -769,104 +790,121 @@
    }
   },
   "pokemon_encounter/app/config.py":{
-   "content_hash":"0f095861ebe3c4f2",
+   "content_hash":"c1e0f328d535047f",
    "module_hash":"94d737bbb12b522a",
    "methods":{
-    "pokemon_encounter.app.config.Settings":[11,26,"CLASS","d4f914231a6f3a6f","D6WQmqORBdYe"],
-    "pokemon_encounter.app.config.Settings.db_path":[24,26,"METHOD","cd4662e9f8565477","JM5xglxGiJkc"],
-    "pokemon_encounter.app.config._split_list":[29,32,"FUNCTION","e149b4019d9eeed6","PPEQ-5IuSwm4"],
-    "pokemon_encounter.app.config.load_settings":[35,50,"FUNCTION","62605526a5f2f881","8Sqf-Uv7z_mm"]
+    "pokemon_encounter.app.config.Settings":[11,28,"CLASS","6bf7a9198fdc8135","D6WQmqORBdYe"],
+    "pokemon_encounter.app.config.Settings.db_path":[26,28,"METHOD","cd4662e9f8565477","JM5xglxGiJkc"],
+    "pokemon_encounter.app.config._split_list":[31,34,"FUNCTION","e149b4019d9eeed6","PPEQ-5IuSwm4"],
+    "pokemon_encounter.app.config.load_settings":[37,53,"FUNCTION","859eab5edd2ad763","8Sqf-Uv7z_mm"]
+   }
+  },
+  "pokemon_encounter/app/daytime.py":{
+   "content_hash":"82768655adadf5d2",
+   "module_hash":"317ba5c440809c0a",
+   "methods":{
+    "pokemon_encounter.app.daytime.valid_weather_entity":[41,43,"FUNCTION","bebe5fab6c01f664","LaShoqJDCtgi"],
+    "pokemon_encounter.app.daytime.weather_entity":[46,47,"FUNCTION","b9afbe13d8cf9c62","r93cL6TAsjvG"],
+    "pokemon_encounter.app.daytime._clock_is_night":[50,52,"FUNCTION","01966cb68d7c6b87","IVhsW6qgyu8y"],
+    "pokemon_encounter.app.daytime.is_night":[55,58,"FUNCTION","f83ad3a492f06477","HwrazNBc5uzE"],
+    "pokemon_encounter.app.daytime.time_of_day":[61,65,"FUNCTION","16f6c484e002e7a2","ZvE94HhmVv-h"],
+    "pokemon_encounter.app.daytime._read_state":[68,75,"FUNCTION","c527d79868bfd9c3","rD0elcygujjF"],
+    "pokemon_encounter.app.daytime.refresh":[78,84,"FUNCTION","fdf1ec6efe380387","gkLTKx9L_sZp"],
+    "pokemon_encounter.app.daytime.status":[87,88,"FUNCTION","e0dda8dd24b3734e","EQRGK5dO8SHd"],
+    "pokemon_encounter.app.daytime.game_weather_from_ha":[119,123,"FUNCTION","db3cab63a5b18449","AFTwpUGu9EMz"],
+    "pokemon_encounter.app.daytime.random_weather":[126,136,"FUNCTION","d4be544d8adb08c9","9g2ReUUGKRXK"],
+    "pokemon_encounter.app.daytime.weather_for":[139,145,"FUNCTION","80743630d45e5431","pIp6nCwsW9qn"]
    }
   },
   "pokemon_encounter/app/db.py":{
-   "content_hash":"106398606f70eb8a",
-   "module_hash":"5ed65b5911363d35",
+   "content_hash":"76165dfa998367d9",
+   "module_hash":"396cfc2c0bbcdbe8",
    "methods":{
-    "pokemon_encounter.app.db._dict_factory":[607,609,"FUNCTION","c5354cdb43305d69","3zrU9h-ujZW9"],
-    "pokemon_encounter.app.db.connect":[612,620,"FUNCTION","cca8169ba6acbfdf","_I5LMVGZ8ZYN"],
-    "pokemon_encounter.app.db.cursor":[624,635,"FUNCTION","70f7a786b1fd9e20","9X3QEz1SNmJ-"],
-    "pokemon_encounter.app.db._table_columns":[638,641,"FUNCTION","84b4476f8d978304","hW5s9YsON9K0"],
-    "pokemon_encounter.app.db._now_iso":[644,645,"FUNCTION","7c38b9fa5e6c4cdf","jlarT2TUfe27"],
-    "pokemon_encounter.app.db._ensure_legacy_user":[648,655,"FUNCTION","eaea790624fcd028","4F90IqKdtUdV"],
-    "pokemon_encounter.app.db._migrate_multiuser":[658,735,"FUNCTION","554085cd82823e27","GQMlzqo69O0x"],
-    "pokemon_encounter.app.db._migrate_trigger_source":[738,760,"FUNCTION","dd820d75eb55e57d","bdzmgRBAt2VW"],
-    "pokemon_encounter.app.db._migrate_economy":[763,776,"FUNCTION","fd4d389e7e46b641","Rnu4vLNXTfGy"],
-    "pokemon_encounter.app.db._migrate_battle":[779,804,"FUNCTION","6703800d93d2dd98","HAzK5doJMIXC"],
-    "pokemon_encounter.app.db._migrate_abilities":[807,821,"FUNCTION","cf215bae755d905e","jb4VbLjUF8p3"],
-    "pokemon_encounter.app.db._migrate_i18n":[824,837,"FUNCTION","4a01e63b81e81c33","0t7vHvdUCHXy"],
-    "pokemon_encounter.app.db._migrate_retired_items":[847,887,"FUNCTION","f03f2a0e5249149c","uq_7EFgmzWDc"],
-    "pokemon_encounter.app.db._migrate_encounter_user":[890,909,"FUNCTION","be0654c266891bc2","t5vTeT2JGetb"],
-    "pokemon_encounter.app.db._migrate_battle_history":[912,931,"FUNCTION","6e6a4b879d2a12e9","Mmb8I5Lo5c9-"],
-    "pokemon_encounter.app.db._migrate_buddy":[934,959,"FUNCTION","67b8c68d4d21be86","E5AGuhkle6Oh"],
-    "pokemon_encounter.app.db._migrate_region_lock":[968,983,"FUNCTION","16f90ac6868643ba","yHk_ZxqywCKv"],
-    "pokemon_encounter.app.db._migrate_battle_style":[990,1003,"FUNCTION","b08c81ddc774965b","jpwjJQxPhmNo"],
-    "pokemon_encounter.app.db._migrate_gym_difficulty":[1010,1028,"FUNCTION","64fca313a6beaeb0","dwh-OR5VBy2b"],
-    "pokemon_encounter.app.db._migrate_animation_speed":[1037,1053,"FUNCTION","8d673c2b4c610738","RmfSJCFW_2_y"],
-    "pokemon_encounter.app.db._migrate_auto_heal":[1056,1069,"FUNCTION","ffedf16ea0719c54","IlVPTQd_1h4J"],
-    "pokemon_encounter.app.db._migrate_auto_rules":[1072,1117,"FUNCTION","6aaf5cf4ee15d78d","NAM_pc1_2LX2"],
-    "pokemon_encounter.app.db._migrate_species_min_ivs":[1120,1129,"FUNCTION","cca3ba1c0b32f995","NFHGLHf7Z7J-"],
-    "pokemon_encounter.app.db._migrate_breeding":[1132,1147,"FUNCTION","53b1849da4393142","N9aXOkINpGaw"],
-    "pokemon_encounter.app.db._migrate_encounter_owner":[1150,1161,"FUNCTION","979d396304f3024d","Himysza9DtT4"],
-    "pokemon_encounter.app.db._migrate_tms":[1164,1182,"FUNCTION","cfe1328f0e747f67","wF13Vgfl46Bf"],
-    "pokemon_encounter.app.db._migrate_evs":[1185,1195,"FUNCTION","602b44c71a092595","2Sc3sy1r7RDI"],
-    "pokemon_encounter.app.db._migrate_ev_yield":[1198,1209,"FUNCTION","c4f58ed8e6c1c6bf","F5ui9plmyQnw"],
-    "pokemon_encounter.app.db._migrate_show_team_ivs":[1212,1222,"FUNCTION","d6a5bd4b1e2b73a8","dN_36Uagg8m6"],
-    "pokemon_encounter.app.db._migrate_sprite_style":[1225,1232,"FUNCTION","5102f90a884f217c","67QxCvmF9Zho"],
-    "pokemon_encounter.app.db._migrate_species_sprite_style":[1235,1249,"FUNCTION","d6555b82234364e2","ny-mpKtqE1FP"],
-    "pokemon_encounter.app.db._migrate_box_item_return":[1252,1263,"FUNCTION","287356203781a07a","Ksay-BX3zgwV"],
-    "pokemon_encounter.app.db._migrate_auto_lock_first_catch":[1266,1279,"FUNCTION","24a751464230f032","6C5QH9WS4KvM"],
-    "pokemon_encounter.app.db._migrate_auto_lock_shiny":[1282,1294,"FUNCTION","eca5f4445704c97d","lfUWFvwl9gUC"],
-    "pokemon_encounter.app.db._migrate_auto_lock_living_dex":[1297,1310,"FUNCTION","f8ddb669c23c70e2","beoOMLgqZ3pK"],
-    "pokemon_encounter.app.db._migrate_god_mode":[1313,1318,"FUNCTION","569cdc3b38c08f2d","xj0qIyDfa76M"],
-    "pokemon_encounter.app.db._migrate_favorite":[1321,1327,"FUNCTION","0a26a9734f7109ab","DFbNrKq77woP"],
-    "pokemon_encounter.app.db._migrate_locked":[1330,1341,"FUNCTION","7841849ebb63c835","vK03ALsKVNAh"],
-    "pokemon_encounter.app.db._migrate_rarity_weight_scale":[1355,1383,"FUNCTION","9b9d2d401cbdb13e","ar3vSaV1S3HC"],
-    "pokemon_encounter.app.db._migrate_genderless_species":[1386,1402,"FUNCTION","3d4fcceda168d3f1","8EzDXbWS60Im"],
-    "pokemon_encounter.app.db._migrate_egg_moves":[1405,1417,"FUNCTION","734c8873de560a23","T_nHBmJRQcKq"],
-    "pokemon_encounter.app.db._migrate_real_learnsets":[1420,1446,"FUNCTION","6a95730d319cf1d9","mUSDDbTagtEA"],
-    "pokemon_encounter.app.db._migrate_species_names":[1449,1456,"FUNCTION","47502ad16b34c56e","jfJMTqfb-Fsx"],
-    "pokemon_encounter.app.db.init_db":[1459,1521,"FUNCTION","856305b0fce0bec6","XhoQu4bG8RrR"],
-    "pokemon_encounter.app.db.get_user":[1526,1527,"FUNCTION","93f49a4f3748813c","WQNoSNHVhEDi"],
-    "pokemon_encounter.app.db.user_language":[1530,1535,"FUNCTION","453c1228e5fcc550","hZEbHzYCrfaj"],
-    "pokemon_encounter.app.db.set_user_language":[1538,1542,"FUNCTION","2e717d2efe37c8db","Wg3PK83ffECh"],
-    "pokemon_encounter.app.db._migrate_move_lock":[1545,1552,"FUNCTION","ffa07801bf2838eb","RO8gRIqqCfVS"],
-    "pokemon_encounter.app.db.user_move_lock":[1555,1560,"FUNCTION","00da45e667b48c9b","OrP3B7P4PspL"],
-    "pokemon_encounter.app.db.set_user_move_lock":[1563,1569,"FUNCTION","0c2796aaa781f733","rKK_lTkPVhmC"],
-    "pokemon_encounter.app.db.user_region_lock":[1572,1576,"FUNCTION","7c4f8b6a95fac479","OXC4x8lpMO4_"],
-    "pokemon_encounter.app.db.set_user_region_lock":[1579,1585,"FUNCTION","0e6b75444f2e9d7a","AvbThJ4FVs91"],
-    "pokemon_encounter.app.db.user_show_team_ivs":[1588,1592,"FUNCTION","616517c908b52798","H_NTWCQTBpud"],
-    "pokemon_encounter.app.db.set_user_show_team_ivs":[1595,1599,"FUNCTION","91ff4514e86dcdab","mgdNU3FhPYyu"],
-    "pokemon_encounter.app.db.user_species_sprite_styles":[1602,1614,"FUNCTION","65a393fd9a8e9d24","-KUhpuIY1Ewu"],
-    "pokemon_encounter.app.db.set_species_sprite_style":[1617,1623,"FUNCTION","cb448b5fec370c5f","JGimIj2s8BBW"],
-    "pokemon_encounter.app.db.user_box_item_return":[1626,1631,"FUNCTION","2fd348481de5c2c6","Df5AxRDqC2Ma"],
-    "pokemon_encounter.app.db.set_user_box_item_return":[1634,1638,"FUNCTION","99cd7661a2106b61","aFFu06RG5Jgi"],
-    "pokemon_encounter.app.db.user_auto_lock_first_catch":[1641,1646,"FUNCTION","92dffebb4e74a3ef","2SPOWYuCUFxs"],
-    "pokemon_encounter.app.db.set_user_auto_lock_first_catch":[1649,1653,"FUNCTION","8b42a29dfa24c828","p7k3ybmd5vtT"],
-    "pokemon_encounter.app.db.user_auto_lock_shiny":[1656,1661,"FUNCTION","77038f6d456efb58","lyarXA4rfuiR"],
-    "pokemon_encounter.app.db.set_user_auto_lock_shiny":[1664,1668,"FUNCTION","e631d8ceafabc3bb","Vldra8ayKAI1"],
-    "pokemon_encounter.app.db.user_auto_lock_living_dex":[1671,1676,"FUNCTION","c4f88b1cc60da81e","vDPrLljAX3zA"],
-    "pokemon_encounter.app.db.set_user_auto_lock_living_dex":[1679,1683,"FUNCTION","28ed38bba7515117","YJSDLHxG9msT"],
-    "pokemon_encounter.app.db.user_battle_style":[1686,1690,"FUNCTION","9ee0275ecbb471ab","5DTohloxY77B"],
-    "pokemon_encounter.app.db.set_user_battle_style":[1693,1699,"FUNCTION","7a7f2be3deeb40d4","-YZJ8Zif8UwD"],
-    "pokemon_encounter.app.db.user_gym_difficulty":[1702,1706,"FUNCTION","64bcbfa8803689a5","aC5C9aBfJz3I"],
-    "pokemon_encounter.app.db.set_user_gym_difficulty":[1709,1715,"FUNCTION","70f18c73137647b3","2fuD1iWm7ycb"],
-    "pokemon_encounter.app.db.user_animation_speed":[1718,1722,"FUNCTION","267cd4dc0c790dcf","nTqe-TsEOBXs"],
-    "pokemon_encounter.app.db.set_user_animation_speed":[1725,1731,"FUNCTION","e8ae03944aa242cc","SeOpiELVfV4g"],
-    "pokemon_encounter.app.db.user_auto_heal":[1734,1740,"FUNCTION","e3c02d70b4f61736","mPPUIXtYM4zw"],
-    "pokemon_encounter.app.db.set_user_auto_heal":[1743,1759,"FUNCTION","66055bae89a753b2","3xAB1kIz8HXE"],
-    "pokemon_encounter.app.db.upsert_user":[1762,1785,"FUNCTION","c36b914671f99ef1","xvyscNOYvpFa"],
-    "pokemon_encounter.app.db.list_users":[1788,1789,"FUNCTION","8ca55ad3fdbcdfeb","5ga2xseOMMGE"],
-    "pokemon_encounter.app.db._seen_within":[1797,1804,"FUNCTION","8032edf58f58e63d","ttWH63WNzcus"],
-    "pokemon_encounter.app.db.eligible_users":[1807,1822,"FUNCTION","10120d3cc117027a","ZG-OsPe1yf3b"],
-    "pokemon_encounter.app.db.species_display_name":[1824,1834,"FUNCTION","0654e142eeaa729f","5ykJPOSoqAPI"],
-    "pokemon_encounter.app.db.species_name_tables":[1837,1851,"FUNCTION","9c0718342b7cda00","nb9I33kQxaQE"],
-    "pokemon_encounter.app.db.get_setting":[1856,1862,"FUNCTION","1ab5ebab85e0cff0","50YEdJijlA7l"],
-    "pokemon_encounter.app.db.set_setting":[1865,1871,"FUNCTION","365a8c71e903aaba","qPVS5Lw6aloV"],
-    "pokemon_encounter.app.db.all_settings":[1874,1878,"FUNCTION","cfa321619aa3e0f8","JGDKTyhFWkt9"],
-    "pokemon_encounter.app.db.has_fresh_ongoing_session":[1883,1906,"FUNCTION","fabf92319ca9f673","pQPL9ECs2sXO"],
-    "pokemon_encounter.app.db.query":[1911,1914,"FUNCTION","11ca40f59c9bf00b","kWY6G5OSr4nI"],
-    "pokemon_encounter.app.db.query_one":[1917,1920,"FUNCTION","41c6da96e970466d","PAtlnfdo9sJX"],
-    "pokemon_encounter.app.db.execute":[1923,1926,"FUNCTION","13f3ea73717bb416","AJ1zM8ledBDK"]
+    "pokemon_encounter.app.db._dict_factory":[615,617,"FUNCTION","c5354cdb43305d69","3zrU9h-ujZW9"],
+    "pokemon_encounter.app.db.connect":[620,628,"FUNCTION","cca8169ba6acbfdf","_I5LMVGZ8ZYN"],
+    "pokemon_encounter.app.db.cursor":[632,643,"FUNCTION","70f7a786b1fd9e20","9X3QEz1SNmJ-"],
+    "pokemon_encounter.app.db._table_columns":[646,649,"FUNCTION","84b4476f8d978304","hW5s9YsON9K0"],
+    "pokemon_encounter.app.db._now_iso":[652,653,"FUNCTION","7c38b9fa5e6c4cdf","jlarT2TUfe27"],
+    "pokemon_encounter.app.db._ensure_legacy_user":[656,663,"FUNCTION","eaea790624fcd028","4F90IqKdtUdV"],
+    "pokemon_encounter.app.db._migrate_multiuser":[666,743,"FUNCTION","554085cd82823e27","GQMlzqo69O0x"],
+    "pokemon_encounter.app.db._migrate_trigger_source":[746,768,"FUNCTION","dd820d75eb55e57d","bdzmgRBAt2VW"],
+    "pokemon_encounter.app.db._migrate_economy":[771,784,"FUNCTION","fd4d389e7e46b641","Rnu4vLNXTfGy"],
+    "pokemon_encounter.app.db._migrate_battle":[787,812,"FUNCTION","6703800d93d2dd98","HAzK5doJMIXC"],
+    "pokemon_encounter.app.db._migrate_abilities":[815,829,"FUNCTION","cf215bae755d905e","jb4VbLjUF8p3"],
+    "pokemon_encounter.app.db._migrate_i18n":[832,845,"FUNCTION","4a01e63b81e81c33","0t7vHvdUCHXy"],
+    "pokemon_encounter.app.db._migrate_retired_items":[855,895,"FUNCTION","f03f2a0e5249149c","uq_7EFgmzWDc"],
+    "pokemon_encounter.app.db._migrate_encounter_user":[898,917,"FUNCTION","be0654c266891bc2","t5vTeT2JGetb"],
+    "pokemon_encounter.app.db._migrate_battle_history":[920,939,"FUNCTION","6e6a4b879d2a12e9","Mmb8I5Lo5c9-"],
+    "pokemon_encounter.app.db._migrate_buddy":[942,967,"FUNCTION","67b8c68d4d21be86","E5AGuhkle6Oh"],
+    "pokemon_encounter.app.db._migrate_region_lock":[976,991,"FUNCTION","16f90ac6868643ba","yHk_ZxqywCKv"],
+    "pokemon_encounter.app.db._migrate_battle_style":[998,1011,"FUNCTION","b08c81ddc774965b","jpwjJQxPhmNo"],
+    "pokemon_encounter.app.db._migrate_gym_difficulty":[1018,1036,"FUNCTION","64fca313a6beaeb0","dwh-OR5VBy2b"],
+    "pokemon_encounter.app.db._migrate_animation_speed":[1045,1061,"FUNCTION","8d673c2b4c610738","RmfSJCFW_2_y"],
+    "pokemon_encounter.app.db._migrate_auto_heal":[1064,1077,"FUNCTION","ffedf16ea0719c54","IlVPTQd_1h4J"],
+    "pokemon_encounter.app.db._migrate_auto_rules":[1080,1125,"FUNCTION","6aaf5cf4ee15d78d","NAM_pc1_2LX2"],
+    "pokemon_encounter.app.db._migrate_species_min_ivs":[1128,1137,"FUNCTION","cca3ba1c0b32f995","NFHGLHf7Z7J-"],
+    "pokemon_encounter.app.db._migrate_breeding":[1140,1155,"FUNCTION","53b1849da4393142","N9aXOkINpGaw"],
+    "pokemon_encounter.app.db._migrate_encounter_owner":[1158,1169,"FUNCTION","979d396304f3024d","Himysza9DtT4"],
+    "pokemon_encounter.app.db._migrate_tms":[1172,1190,"FUNCTION","cfe1328f0e747f67","wF13Vgfl46Bf"],
+    "pokemon_encounter.app.db._migrate_evs":[1193,1203,"FUNCTION","602b44c71a092595","2Sc3sy1r7RDI"],
+    "pokemon_encounter.app.db._migrate_ev_yield":[1206,1217,"FUNCTION","c4f58ed8e6c1c6bf","F5ui9plmyQnw"],
+    "pokemon_encounter.app.db._migrate_show_team_ivs":[1220,1230,"FUNCTION","d6a5bd4b1e2b73a8","dN_36Uagg8m6"],
+    "pokemon_encounter.app.db._migrate_sprite_style":[1233,1240,"FUNCTION","5102f90a884f217c","67QxCvmF9Zho"],
+    "pokemon_encounter.app.db._migrate_species_sprite_style":[1243,1257,"FUNCTION","d6555b82234364e2","ny-mpKtqE1FP"],
+    "pokemon_encounter.app.db._migrate_box_item_return":[1260,1271,"FUNCTION","287356203781a07a","Ksay-BX3zgwV"],
+    "pokemon_encounter.app.db._migrate_auto_lock_first_catch":[1274,1287,"FUNCTION","24a751464230f032","6C5QH9WS4KvM"],
+    "pokemon_encounter.app.db._migrate_auto_lock_shiny":[1290,1302,"FUNCTION","eca5f4445704c97d","lfUWFvwl9gUC"],
+    "pokemon_encounter.app.db._migrate_auto_lock_living_dex":[1305,1318,"FUNCTION","f8ddb669c23c70e2","beoOMLgqZ3pK"],
+    "pokemon_encounter.app.db._migrate_god_mode":[1321,1326,"FUNCTION","569cdc3b38c08f2d","xj0qIyDfa76M"],
+    "pokemon_encounter.app.db._migrate_favorite":[1329,1335,"FUNCTION","0a26a9734f7109ab","DFbNrKq77woP"],
+    "pokemon_encounter.app.db._migrate_locked":[1338,1349,"FUNCTION","7841849ebb63c835","vK03ALsKVNAh"],
+    "pokemon_encounter.app.db._migrate_rarity_weight_scale":[1363,1391,"FUNCTION","9b9d2d401cbdb13e","ar3vSaV1S3HC"],
+    "pokemon_encounter.app.db._migrate_genderless_species":[1394,1410,"FUNCTION","3d4fcceda168d3f1","8EzDXbWS60Im"],
+    "pokemon_encounter.app.db._migrate_egg_moves":[1413,1425,"FUNCTION","734c8873de560a23","T_nHBmJRQcKq"],
+    "pokemon_encounter.app.db._migrate_real_learnsets":[1428,1454,"FUNCTION","6a95730d319cf1d9","mUSDDbTagtEA"],
+    "pokemon_encounter.app.db._migrate_species_names":[1457,1464,"FUNCTION","47502ad16b34c56e","jfJMTqfb-Fsx"],
+    "pokemon_encounter.app.db.init_db":[1467,1529,"FUNCTION","856305b0fce0bec6","XhoQu4bG8RrR"],
+    "pokemon_encounter.app.db.get_user":[1534,1535,"FUNCTION","93f49a4f3748813c","WQNoSNHVhEDi"],
+    "pokemon_encounter.app.db.user_language":[1538,1543,"FUNCTION","453c1228e5fcc550","hZEbHzYCrfaj"],
+    "pokemon_encounter.app.db.set_user_language":[1546,1550,"FUNCTION","2e717d2efe37c8db","Wg3PK83ffECh"],
+    "pokemon_encounter.app.db._migrate_move_lock":[1553,1560,"FUNCTION","ffa07801bf2838eb","RO8gRIqqCfVS"],
+    "pokemon_encounter.app.db.user_move_lock":[1563,1568,"FUNCTION","00da45e667b48c9b","OrP3B7P4PspL"],
+    "pokemon_encounter.app.db.set_user_move_lock":[1571,1577,"FUNCTION","0c2796aaa781f733","rKK_lTkPVhmC"],
+    "pokemon_encounter.app.db.user_region_lock":[1580,1584,"FUNCTION","7c4f8b6a95fac479","OXC4x8lpMO4_"],
+    "pokemon_encounter.app.db.set_user_region_lock":[1587,1593,"FUNCTION","0e6b75444f2e9d7a","AvbThJ4FVs91"],
+    "pokemon_encounter.app.db.user_show_team_ivs":[1596,1600,"FUNCTION","616517c908b52798","H_NTWCQTBpud"],
+    "pokemon_encounter.app.db.set_user_show_team_ivs":[1603,1607,"FUNCTION","91ff4514e86dcdab","mgdNU3FhPYyu"],
+    "pokemon_encounter.app.db.user_species_sprite_styles":[1610,1622,"FUNCTION","65a393fd9a8e9d24","-KUhpuIY1Ewu"],
+    "pokemon_encounter.app.db.set_species_sprite_style":[1625,1631,"FUNCTION","cb448b5fec370c5f","JGimIj2s8BBW"],
+    "pokemon_encounter.app.db.user_box_item_return":[1634,1639,"FUNCTION","2fd348481de5c2c6","Df5AxRDqC2Ma"],
+    "pokemon_encounter.app.db.set_user_box_item_return":[1642,1646,"FUNCTION","99cd7661a2106b61","aFFu06RG5Jgi"],
+    "pokemon_encounter.app.db.user_auto_lock_first_catch":[1649,1654,"FUNCTION","92dffebb4e74a3ef","2SPOWYuCUFxs"],
+    "pokemon_encounter.app.db.set_user_auto_lock_first_catch":[1657,1661,"FUNCTION","8b42a29dfa24c828","p7k3ybmd5vtT"],
+    "pokemon_encounter.app.db.user_auto_lock_shiny":[1664,1669,"FUNCTION","77038f6d456efb58","lyarXA4rfuiR"],
+    "pokemon_encounter.app.db.set_user_auto_lock_shiny":[1672,1676,"FUNCTION","e631d8ceafabc3bb","Vldra8ayKAI1"],
+    "pokemon_encounter.app.db.user_auto_lock_living_dex":[1679,1684,"FUNCTION","c4f88b1cc60da81e","vDPrLljAX3zA"],
+    "pokemon_encounter.app.db.set_user_auto_lock_living_dex":[1687,1691,"FUNCTION","28ed38bba7515117","YJSDLHxG9msT"],
+    "pokemon_encounter.app.db.user_battle_style":[1694,1698,"FUNCTION","9ee0275ecbb471ab","5DTohloxY77B"],
+    "pokemon_encounter.app.db.set_user_battle_style":[1701,1707,"FUNCTION","7a7f2be3deeb40d4","-YZJ8Zif8UwD"],
+    "pokemon_encounter.app.db.user_gym_difficulty":[1710,1714,"FUNCTION","64bcbfa8803689a5","aC5C9aBfJz3I"],
+    "pokemon_encounter.app.db.set_user_gym_difficulty":[1717,1723,"FUNCTION","70f18c73137647b3","2fuD1iWm7ycb"],
+    "pokemon_encounter.app.db.user_animation_speed":[1726,1730,"FUNCTION","267cd4dc0c790dcf","nTqe-TsEOBXs"],
+    "pokemon_encounter.app.db.set_user_animation_speed":[1733,1739,"FUNCTION","e8ae03944aa242cc","SeOpiELVfV4g"],
+    "pokemon_encounter.app.db.user_auto_heal":[1742,1748,"FUNCTION","e3c02d70b4f61736","mPPUIXtYM4zw"],
+    "pokemon_encounter.app.db.set_user_auto_heal":[1751,1767,"FUNCTION","66055bae89a753b2","3xAB1kIz8HXE"],
+    "pokemon_encounter.app.db.upsert_user":[1770,1793,"FUNCTION","c36b914671f99ef1","xvyscNOYvpFa"],
+    "pokemon_encounter.app.db.list_users":[1796,1797,"FUNCTION","8ca55ad3fdbcdfeb","5ga2xseOMMGE"],
+    "pokemon_encounter.app.db._seen_within":[1805,1812,"FUNCTION","8032edf58f58e63d","ttWH63WNzcus"],
+    "pokemon_encounter.app.db.eligible_users":[1815,1830,"FUNCTION","10120d3cc117027a","ZG-OsPe1yf3b"],
+    "pokemon_encounter.app.db.species_display_name":[1832,1842,"FUNCTION","0654e142eeaa729f","5ykJPOSoqAPI"],
+    "pokemon_encounter.app.db.species_name_tables":[1845,1859,"FUNCTION","9c0718342b7cda00","nb9I33kQxaQE"],
+    "pokemon_encounter.app.db.get_setting":[1864,1870,"FUNCTION","1ab5ebab85e0cff0","50YEdJijlA7l"],
+    "pokemon_encounter.app.db.set_setting":[1873,1879,"FUNCTION","365a8c71e903aaba","qPVS5Lw6aloV"],
+    "pokemon_encounter.app.db.all_settings":[1882,1886,"FUNCTION","cfa321619aa3e0f8","JGDKTyhFWkt9"],
+    "pokemon_encounter.app.db.has_fresh_ongoing_session":[1891,1914,"FUNCTION","fabf92319ca9f673","pQPL9ECs2sXO"],
+    "pokemon_encounter.app.db.query":[1919,1922,"FUNCTION","11ca40f59c9bf00b","kWY6G5OSr4nI"],
+    "pokemon_encounter.app.db.query_one":[1925,1928,"FUNCTION","41c6da96e970466d","PAtlnfdo9sJX"],
+    "pokemon_encounter.app.db.execute":[1931,1934,"FUNCTION","13f3ea73717bb416","AJ1zM8ledBDK"]
    }
   },
   "pokemon_encounter/app/economy.py":{
@@ -926,8 +964,8 @@
    }
   },
   "pokemon_encounter/app/evolution.py":{
-   "content_hash":"e22155daf2a67319",
-   "module_hash":"39b0bc4b4bddd523",
+   "content_hash":"5fb37e30e487a096",
+   "module_hash":"7fab8a5f734cb6f1",
    "methods":{
     "pokemon_encounter.app.evolution._id_from_url":[87,88,"FUNCTION","6227f148e41b6eea","BSLPJhd6PPFy"],
     "pokemon_encounter.app.evolution._item_key":[91,92,"FUNCTION","3dc86348a9276c6d","0I-J306chyGL"],
@@ -952,18 +990,18 @@
     "pokemon_encounter.app.evolution.living_dex_need.reach":[478,481,"FUNCTION","20b5880e2a8482b6","1jKmDWOE-wT0"],
     "pokemon_encounter.app.evolution.living_dex_need.augment":[486,494,"FUNCTION","fb886772c350bcea","4_ft13Yx9TRB"],
     "pokemon_encounter.app.evolution.living_dex_need.add":[496,498,"FUNCTION","00188be0407b0a96","DB7Pm9QH-UYL"],
-    "pokemon_encounter.app.evolution.current_time_of_day":[520,522,"FUNCTION","1b85217527dac273","EjvyWiTnjMvx"],
-    "pokemon_encounter.app.evolution._learned_moves":[525,531,"FUNCTION","82612cf6564670b6","HN0YlXsajSRp"],
-    "pokemon_encounter.app.evolution._has_party_species":[534,540,"FUNCTION","a7cd7ff303b3ded9","qXEdYKLbYzB-"],
-    "pokemon_encounter.app.evolution._level_condition_ok":[543,561,"FUNCTION","3369b9ff9c78e21c","MsZHYBwAGeC5"],
-    "pokemon_encounter.app.evolution.level_evolutions":[564,610,"FUNCTION","a622003e90cc34e3","zkzsgSsXS4oW"],
-    "pokemon_encounter.app.evolution.stage_of":[613,624,"FUNCTION","11124a87282db980","cph8wwADBMj1"],
-    "pokemon_encounter.app.evolution._evolve":[627,705,"FUNCTION","dbdde9283c9fc94a","32eM6ki3D30C"],
-    "pokemon_encounter.app.evolution._spawn_shedinja":[708,767,"FUNCTION","016e5b8fa1c6ef6b","Vwj9jRjvZBAx"],
-    "pokemon_encounter.app.evolution._own_or_404":[770,776,"FUNCTION","aafb4c6630f77f43","G40AMBAhCG_o"],
-    "pokemon_encounter.app.evolution.use_item":[779,808,"FUNCTION","7589c7f770ee0c38","foSNJThFeQmd"],
-    "pokemon_encounter.app.evolution.evolve_by_level":[811,831,"FUNCTION","35ee09521b6da1da","GpOgLl3fK_hX"],
-    "pokemon_encounter.app.evolution.evolve_many_by_level":[834,859,"FUNCTION","765ef1ab984003e1","MZyBz0TzyezP"]
+    "pokemon_encounter.app.evolution.current_time_of_day":[518,521,"FUNCTION","43830ed1fc1e4a6e","EjvyWiTnjMvx"],
+    "pokemon_encounter.app.evolution._learned_moves":[524,530,"FUNCTION","82612cf6564670b6","HN0YlXsajSRp"],
+    "pokemon_encounter.app.evolution._has_party_species":[533,539,"FUNCTION","a7cd7ff303b3ded9","qXEdYKLbYzB-"],
+    "pokemon_encounter.app.evolution._level_condition_ok":[542,560,"FUNCTION","3369b9ff9c78e21c","MsZHYBwAGeC5"],
+    "pokemon_encounter.app.evolution.level_evolutions":[563,609,"FUNCTION","a622003e90cc34e3","zkzsgSsXS4oW"],
+    "pokemon_encounter.app.evolution.stage_of":[612,623,"FUNCTION","11124a87282db980","cph8wwADBMj1"],
+    "pokemon_encounter.app.evolution._evolve":[626,704,"FUNCTION","dbdde9283c9fc94a","32eM6ki3D30C"],
+    "pokemon_encounter.app.evolution._spawn_shedinja":[707,766,"FUNCTION","016e5b8fa1c6ef6b","Vwj9jRjvZBAx"],
+    "pokemon_encounter.app.evolution._own_or_404":[769,775,"FUNCTION","aafb4c6630f77f43","G40AMBAhCG_o"],
+    "pokemon_encounter.app.evolution.use_item":[778,807,"FUNCTION","7589c7f770ee0c38","foSNJThFeQmd"],
+    "pokemon_encounter.app.evolution.evolve_by_level":[810,830,"FUNCTION","35ee09521b6da1da","GpOgLl3fK_hX"],
+    "pokemon_encounter.app.evolution.evolve_many_by_level":[833,858,"FUNCTION","765ef1ab984003e1","MZyBz0TzyezP"]
    }
   },
   "pokemon_encounter/app/evs.py":{
@@ -1168,17 +1206,17 @@
    }
   },
   "pokemon_encounter/app/poller.py":{
-   "content_hash":"b53b2101f72004ab",
-   "module_hash":"844f7c1ba1bba4f6",
+   "content_hash":"db5547aeb68e4c05",
+   "module_hash":"2ce61ba18c88ab30",
    "methods":{
-    "pokemon_encounter.app.poller.EncounterPoller":[26,148,"CLASS","870921e840da51cd","cjyTAWQ0Qy9A"],
+    "pokemon_encounter.app.poller.EncounterPoller":[26,153,"CLASS","535bca22d7ff5354","cjyTAWQ0Qy9A"],
     "pokemon_encounter.app.poller.EncounterPoller.__init__":[27,35,"METHOD","926f5df0f040c3e0","S0em60bkucpB"],
     "pokemon_encounter.app.poller.EncounterPoller.start":[39,43,"METHOD","85f0a23648499562","ROlV6bu5bji3"],
     "pokemon_encounter.app.poller.EncounterPoller.stop":[45,53,"METHOD","725739c31d01f698","TEiJYOFzfAYC"],
     "pokemon_encounter.app.poller.EncounterPoller._loop":[55,66,"METHOD","5d0b822e6c9c9b83","pTh4oPsL4JWB"],
-    "pokemon_encounter.app.poller.EncounterPoller.run_once":[70,127,"METHOD","3816a42d960a5ab8","ixjrN7kOhERU"],
-    "pokemon_encounter.app.poller.EncounterPoller._push_rule_notifications":[129,136,"METHOD","36a3142b2c70a41a","bLZiKbVw5oeO"],
-    "pokemon_encounter.app.poller.EncounterPoller.status":[140,148,"METHOD","b37b34af9aea65d9","39wUM0KqAdOP"]
+    "pokemon_encounter.app.poller.EncounterPoller.run_once":[70,131,"METHOD","e1b278205dcf77aa","ixjrN7kOhERU"],
+    "pokemon_encounter.app.poller.EncounterPoller._push_rule_notifications":[133,140,"METHOD","36a3142b2c70a41a","bLZiKbVw5oeO"],
+    "pokemon_encounter.app.poller.EncounterPoller.status":[144,153,"METHOD","6056033d9cebccec","39wUM0KqAdOP"]
    }
   },
   "pokemon_encounter/app/profiles.py":{
@@ -1503,86 +1541,86 @@
    "methods":{"pokemon_encounter.app.api.abilitydex.get_abilitydex":[22,55,"FUNCTION","d195835d8a8d7ed5","_p0lW1_U7uX0"]}
   },
   "pokemon_encounter/app/api/admin.py":{
-   "content_hash":"b2ef8365e441b072",
-   "module_hash":"ba3e5a15b61d1a39",
+   "content_hash":"e671e621a85a5d9b",
+   "module_hash":"cab3e7b997629f99",
    "methods":{
-    "pokemon_encounter.app.api.admin.SpawnIn":[123,129,"CLASS","fd18d2e91629ee2a","joQUgVAUoBGw"],
-    "pokemon_encounter.app.api.admin.GiveIn":[132,134,"CLASS","d8d4081070904098","vsaPhMPIDNjX"],
-    "pokemon_encounter.app.api.admin.PokemonPatch":[137,160,"CLASS","aeb6772ddda94917","1P4bacbPDKRB"],
-    "pokemon_encounter.app.api.admin.DexEntryIn":[163,166,"CLASS","54772ec6fbb19bc8","Jo9EK2uRNfSA"],
-    "pokemon_encounter.app.api.admin.DexBulkIn":[169,173,"CLASS","89767564ca22600f","Vk6wHpRUPZbK"],
-    "pokemon_encounter.app.api.admin.AchievementIn":[176,179,"CLASS","8273ee071bc41a57","2fugzD9GAcnn"],
-    "pokemon_encounter.app.api.admin.AchievementBulkIn":[182,183,"CLASS","84c905a1b82c1ebf","kY0MaphgO1dx"],
-    "pokemon_encounter.app.api.admin.StarterResetIn":[186,189,"CLASS","80b7a5ed9939f9f3","AOjxOD2Vof-e"],
-    "pokemon_encounter.app.api.admin.InventoryIn":[192,193,"CLASS","fdb0ee00800e1c38","jiguxPwZOtp7"],
-    "pokemon_encounter.app.api.admin.SettingsResetIn":[196,199,"CLASS","4b1d8f2420ff7b35","PLvENOm8I_BS"],
-    "pokemon_encounter.app.api.admin.RawRowIn":[202,205,"CLASS","228e5622445cdb15","mELhbHA0-Jme"],
-    "pokemon_encounter.app.api.admin._now":[210,211,"FUNCTION","299ac326e365965e","Jea8CJ_bDcHW"],
-    "pokemon_encounter.app.api.admin._species_or_404":[214,218,"FUNCTION","9fc108ee93a56424","7jLNArCySUFN"],
-    "pokemon_encounter.app.api.admin._user_or_404":[221,225,"FUNCTION","cd039dd3e60b8048","UMaemC6pc3WT"],
-    "pokemon_encounter.app.api.admin._pokemon_or_404":[228,232,"FUNCTION","959bfd6e92151200","hNjUrgZyl-UD"],
-    "pokemon_encounter.app.api.admin._wild_spawnable_ids":[235,243,"FUNCTION","4a683abb9d21f286","2dItB4s6l8wM"],
-    "pokemon_encounter.app.api.admin._check_nature":[246,248,"FUNCTION","0c1f84388cc715e7","JjTsF8pOhW6E"],
-    "pokemon_encounter.app.api.admin._gender_for":[251,255,"FUNCTION","165baf5108057be3","Ur_VNS6y6CPD"],
-    "pokemon_encounter.app.api.admin._check_gender":[258,260,"FUNCTION","281530775f870683","uhQg1M2zel1y"],
-    "pokemon_encounter.app.api.admin._merge_ivs":[263,271,"FUNCTION","7fafec37e01fdeef","LYB_M77Uz9nO"],
-    "pokemon_encounter.app.api.admin._max_hp":[274,277,"FUNCTION","95e90d71714c9aec","Ctt1otZNw2Fz"],
-    "pokemon_encounter.app.api.admin._json_list":[280,285,"FUNCTION","681d77a0471edf8b","e55440Dn-D4a"],
-    "pokemon_encounter.app.api.admin._level_for_exp":[288,292,"FUNCTION","3779d09113ca5728","-f1XMLJ0qu34"],
-    "pokemon_encounter.app.api.admin._check_evs":[295,307,"FUNCTION","1047c0752fc8bd3b","APf4-yPhej3L"],
-    "pokemon_encounter.app.api.admin._known_ability":[310,313,"FUNCTION","4e5d3fc382c7ee7c","32hFB4bcdUy4"],
-    "pokemon_encounter.app.api.admin._grant_moves":[316,323,"FUNCTION","61ba7960b370ccd1","ynmK-a0iejEt"],
-    "pokemon_encounter.app.api.admin._decorate_owned":[326,347,"FUNCTION","937e8ef977ff0ae7","g0NDP34R76Rk"],
-    "pokemon_encounter.app.api.admin._existing_user_columns":[350,351,"FUNCTION","39fefd404a0d8240","ewmrdJ2qZDgz"],
-    "pokemon_encounter.app.api.admin._editable_fields":[354,361,"FUNCTION","08d412ab0f57019f","mUxPQShcePU2"],
-    "pokemon_encounter.app.api.admin._coerce_field":[364,391,"FUNCTION","a326add6f23b549b","w1DLuPmeGTyN"],
-    "pokemon_encounter.app.api.admin._tables":[394,396,"FUNCTION","631d484733e1a3d6","E9MjHjvgL1wI"],
-    "pokemon_encounter.app.api.admin._columns":[399,401,"FUNCTION","405f232fc7a37bc3","aAS67Zgb5X39"],
-    "pokemon_encounter.app.api.admin._referencing_columns":[404,420,"FUNCTION","d9a370a4482fc5ad","24FbNLW5lgGZ"],
-    "pokemon_encounter.app.api.admin._delete_rows":[423,443,"FUNCTION","149d7a3d55fa0df1","KWMy0hiNxZjq"],
-    "pokemon_encounter.app.api.admin._delete_owned":[446,448,"FUNCTION","4f4b0bc602d00fb1","r0td-UnmVvv3"],
-    "pokemon_encounter.app.api.admin._free_party_slot":[451,453,"FUNCTION","2f179f45c37c86f1","LusxZ6g-xEgZ"],
-    "pokemon_encounter.app.api.admin._mark_caught":[456,471,"FUNCTION","c2efb8ae9d505951","IjRNUB2bMNl3"],
-    "pokemon_encounter.app.api.admin.meta":[477,514,"FUNCTION","91cf96a6ffd7a8ef","VRXSZMM7Bo3C"],
-    "pokemon_encounter.app.api.admin.search_species":[518,537,"FUNCTION","09d748e5f68e3db8","rnE97xSBCZon"],
-    "pokemon_encounter.app.api.admin.random_species":[541,553,"FUNCTION","329354cf3cd60529","O1D-xLCE5jNF"],
-    "pokemon_encounter.app.api.admin.species_info":[557,645,"FUNCTION","0fbc74cc006ee851","1P6bAgo6YZNj"],
-    "pokemon_encounter.app.api.admin.species_info._brief":[570,573,"FUNCTION","e99397baf4ab6655","wUihrUd8m0WR"],
-    "pokemon_encounter.app.api.admin._setting_type":[650,655,"FUNCTION","e4baae84d00424f5","q0vsu6BSD1ej"],
-    "pokemon_encounter.app.api.admin._settings_groups":[658,682,"FUNCTION","b06e46a84837af63","XoE61hFxWMKU"],
-    "pokemon_encounter.app.api.admin.admin_settings":[686,688,"FUNCTION","ffa3698041c33657","GhvXcSZMvNG7"],
-    "pokemon_encounter.app.api.admin.reset_settings":[692,706,"FUNCTION","63738c4b7f670e18","_If6l089rQhz"],
-    "pokemon_encounter.app.api.admin.spawn_encounter":[712,750,"FUNCTION","a5af52269a76fc36","kRcmLjxI_Cd6"],
-    "pokemon_encounter.app.api.admin.give_pokemon":[754,789,"FUNCTION","42dad05fd333fec0","AIyXzKXlPjP1"],
-    "pokemon_encounter.app.api.admin.list_users":[795,809,"FUNCTION","e2a53ae11660e947","mjZu_XVYCoMD"],
-    "pokemon_encounter.app.api.admin.get_user_detail":[813,839,"FUNCTION","a5cbd75df21d9a52","wmpQPKMqlKPf"],
-    "pokemon_encounter.app.api.admin.patch_user":[843,862,"FUNCTION","e0fdb93740a0281f","WJJg7T7HcQ-u"],
-    "pokemon_encounter.app.api.admin.reset_starter":[866,886,"FUNCTION","d4a011fc0264a9e0","SSjJRbbKdAko"],
-    "pokemon_encounter.app.api.admin.set_inventory":[890,908,"FUNCTION","e6ce26b2a6f072bd","9t02d3kzu2y2"],
-    "pokemon_encounter.app.api.admin.get_dex":[914,933,"FUNCTION","85e2e482b1eb7527","7ZKLgymADdTl"],
-    "pokemon_encounter.app.api.admin._write_dex":[936,960,"FUNCTION","617d94f3ca7ecca7","IBIvaGubMSD5"],
-    "pokemon_encounter.app.api.admin.set_dex_entry":[964,972,"FUNCTION","054146b6de113b71","wT7PGmXQgm2s"],
-    "pokemon_encounter.app.api.admin.bulk_dex":[976,996,"FUNCTION","c489576c74efef62","OuIkd8dJ2FKp"],
-    "pokemon_encounter.app.api.admin.get_achievements":[1002,1013,"FUNCTION","fa2683c80301aebe","3IpzaU5ewJdB"],
-    "pokemon_encounter.app.api.admin._set_achievements":[1016,1032,"FUNCTION","cf70109c23bee084","hTXX0u0XNVML"],
-    "pokemon_encounter.app.api.admin.set_achievement":[1036,1041,"FUNCTION","c5d85b4605a50318","LZ8Xk-VGHCst"],
-    "pokemon_encounter.app.api.admin.bulk_achievements":[1045,1049,"FUNCTION","f538782344af87a6","fxKpEUBAk6Gw"],
-    "pokemon_encounter.app.api.admin._raw_tables":[1069,1080,"FUNCTION","1ddf632cd94db66c","898qAKO51jIg"],
-    "pokemon_encounter.app.api.admin._raw_table_or_404":[1083,1087,"FUNCTION","520a9803580056a0","XrgZ4s0jkCqN"],
-    "pokemon_encounter.app.api.admin._owner_where":[1090,1091,"FUNCTION","9d198c74c2980e65","ob1diiZ8rdzJ"],
-    "pokemon_encounter.app.api.admin._raw_columns":[1094,1099,"FUNCTION","f5229749a1b0458b","SMdb45ecpZzu"],
-    "pokemon_encounter.app.api.admin._coerce_raw":[1102,1124,"FUNCTION","c38775e9ef47e1dd","fPJib5XfUB0X"],
-    "pokemon_encounter.app.api.admin._raw_values":[1127,1135,"FUNCTION","a691e82440a4c8c1","nhWKpRiTdSG4"],
-    "pokemon_encounter.app.api.admin._raw_write":[1138,1144,"FUNCTION","d5f6c893d3dd2859","W3bj5LW0tgtS"],
-    "pokemon_encounter.app.api.admin.raw_tables":[1148,1158,"FUNCTION","804eb0558262c419","GWZOeNJHedlX"],
-    "pokemon_encounter.app.api.admin.raw_rows":[1162,1178,"FUNCTION","5a9c19c4093ac013","U-OqDR60xjMj"],
-    "pokemon_encounter.app.api.admin.raw_update":[1182,1195,"FUNCTION","86832c4f1ab08a79","WcyCcsdjo1uM"],
-    "pokemon_encounter.app.api.admin.raw_insert":[1199,1209,"FUNCTION","52342b9f96070a19","smPAarPVzc8a"],
-    "pokemon_encounter.app.api.admin.raw_delete":[1213,1225,"FUNCTION","2c8dda9d454bd9be","npK-iPlGYfuk"],
-    "pokemon_encounter.app.api.admin.wipe_user":[1229,1276,"FUNCTION","f09124dbd08183d5","nwXEJfuCWQqH"],
-    "pokemon_encounter.app.api.admin.patch_pokemon":[1282,1394,"FUNCTION","c06205e21afd3e8b","zKoI_GwugAT4"],
-    "pokemon_encounter.app.api.admin.release_pokemon":[1398,1402,"FUNCTION","a5eb863f998baf56","vnk175AFm6tI"],
-    "pokemon_encounter.app.api.admin.download_backup":[1408,1416,"FUNCTION","c32abb85983225c8","6oOJUPkTAxwb"]
+    "pokemon_encounter.app.api.admin.SpawnIn":[124,130,"CLASS","fd18d2e91629ee2a","joQUgVAUoBGw"],
+    "pokemon_encounter.app.api.admin.GiveIn":[133,135,"CLASS","d8d4081070904098","vsaPhMPIDNjX"],
+    "pokemon_encounter.app.api.admin.PokemonPatch":[138,161,"CLASS","aeb6772ddda94917","1P4bacbPDKRB"],
+    "pokemon_encounter.app.api.admin.DexEntryIn":[164,167,"CLASS","54772ec6fbb19bc8","Jo9EK2uRNfSA"],
+    "pokemon_encounter.app.api.admin.DexBulkIn":[170,174,"CLASS","89767564ca22600f","Vk6wHpRUPZbK"],
+    "pokemon_encounter.app.api.admin.AchievementIn":[177,180,"CLASS","8273ee071bc41a57","2fugzD9GAcnn"],
+    "pokemon_encounter.app.api.admin.AchievementBulkIn":[183,184,"CLASS","84c905a1b82c1ebf","kY0MaphgO1dx"],
+    "pokemon_encounter.app.api.admin.StarterResetIn":[187,190,"CLASS","80b7a5ed9939f9f3","AOjxOD2Vof-e"],
+    "pokemon_encounter.app.api.admin.InventoryIn":[193,194,"CLASS","fdb0ee00800e1c38","jiguxPwZOtp7"],
+    "pokemon_encounter.app.api.admin.SettingsResetIn":[197,200,"CLASS","4b1d8f2420ff7b35","PLvENOm8I_BS"],
+    "pokemon_encounter.app.api.admin.RawRowIn":[203,206,"CLASS","228e5622445cdb15","mELhbHA0-Jme"],
+    "pokemon_encounter.app.api.admin._now":[211,212,"FUNCTION","299ac326e365965e","Jea8CJ_bDcHW"],
+    "pokemon_encounter.app.api.admin._species_or_404":[215,219,"FUNCTION","9fc108ee93a56424","7jLNArCySUFN"],
+    "pokemon_encounter.app.api.admin._user_or_404":[222,226,"FUNCTION","cd039dd3e60b8048","UMaemC6pc3WT"],
+    "pokemon_encounter.app.api.admin._pokemon_or_404":[229,233,"FUNCTION","959bfd6e92151200","hNjUrgZyl-UD"],
+    "pokemon_encounter.app.api.admin._wild_spawnable_ids":[236,244,"FUNCTION","4a683abb9d21f286","2dItB4s6l8wM"],
+    "pokemon_encounter.app.api.admin._check_nature":[247,249,"FUNCTION","0c1f84388cc715e7","JjTsF8pOhW6E"],
+    "pokemon_encounter.app.api.admin._gender_for":[252,256,"FUNCTION","165baf5108057be3","Ur_VNS6y6CPD"],
+    "pokemon_encounter.app.api.admin._check_gender":[259,261,"FUNCTION","281530775f870683","uhQg1M2zel1y"],
+    "pokemon_encounter.app.api.admin._merge_ivs":[264,272,"FUNCTION","7fafec37e01fdeef","LYB_M77Uz9nO"],
+    "pokemon_encounter.app.api.admin._max_hp":[275,278,"FUNCTION","95e90d71714c9aec","Ctt1otZNw2Fz"],
+    "pokemon_encounter.app.api.admin._json_list":[281,286,"FUNCTION","681d77a0471edf8b","e55440Dn-D4a"],
+    "pokemon_encounter.app.api.admin._level_for_exp":[289,293,"FUNCTION","3779d09113ca5728","-f1XMLJ0qu34"],
+    "pokemon_encounter.app.api.admin._check_evs":[296,308,"FUNCTION","1047c0752fc8bd3b","APf4-yPhej3L"],
+    "pokemon_encounter.app.api.admin._known_ability":[311,314,"FUNCTION","4e5d3fc382c7ee7c","32hFB4bcdUy4"],
+    "pokemon_encounter.app.api.admin._grant_moves":[317,324,"FUNCTION","61ba7960b370ccd1","ynmK-a0iejEt"],
+    "pokemon_encounter.app.api.admin._decorate_owned":[327,348,"FUNCTION","937e8ef977ff0ae7","g0NDP34R76Rk"],
+    "pokemon_encounter.app.api.admin._existing_user_columns":[351,352,"FUNCTION","39fefd404a0d8240","ewmrdJ2qZDgz"],
+    "pokemon_encounter.app.api.admin._editable_fields":[355,362,"FUNCTION","08d412ab0f57019f","mUxPQShcePU2"],
+    "pokemon_encounter.app.api.admin._coerce_field":[365,392,"FUNCTION","a326add6f23b549b","w1DLuPmeGTyN"],
+    "pokemon_encounter.app.api.admin._tables":[395,397,"FUNCTION","631d484733e1a3d6","E9MjHjvgL1wI"],
+    "pokemon_encounter.app.api.admin._columns":[400,402,"FUNCTION","405f232fc7a37bc3","aAS67Zgb5X39"],
+    "pokemon_encounter.app.api.admin._referencing_columns":[405,421,"FUNCTION","d9a370a4482fc5ad","24FbNLW5lgGZ"],
+    "pokemon_encounter.app.api.admin._delete_rows":[424,444,"FUNCTION","149d7a3d55fa0df1","KWMy0hiNxZjq"],
+    "pokemon_encounter.app.api.admin._delete_owned":[447,449,"FUNCTION","4f4b0bc602d00fb1","r0td-UnmVvv3"],
+    "pokemon_encounter.app.api.admin._free_party_slot":[452,454,"FUNCTION","2f179f45c37c86f1","LusxZ6g-xEgZ"],
+    "pokemon_encounter.app.api.admin._mark_caught":[457,472,"FUNCTION","c2efb8ae9d505951","IjRNUB2bMNl3"],
+    "pokemon_encounter.app.api.admin.meta":[478,515,"FUNCTION","91cf96a6ffd7a8ef","VRXSZMM7Bo3C"],
+    "pokemon_encounter.app.api.admin.search_species":[519,538,"FUNCTION","09d748e5f68e3db8","rnE97xSBCZon"],
+    "pokemon_encounter.app.api.admin.random_species":[542,554,"FUNCTION","329354cf3cd60529","O1D-xLCE5jNF"],
+    "pokemon_encounter.app.api.admin.species_info":[558,646,"FUNCTION","0fbc74cc006ee851","1P6bAgo6YZNj"],
+    "pokemon_encounter.app.api.admin.species_info._brief":[571,574,"FUNCTION","e99397baf4ab6655","wUihrUd8m0WR"],
+    "pokemon_encounter.app.api.admin._setting_type":[651,656,"FUNCTION","e4baae84d00424f5","q0vsu6BSD1ej"],
+    "pokemon_encounter.app.api.admin._settings_groups":[659,684,"FUNCTION","5e637974bcc399af","XoE61hFxWMKU"],
+    "pokemon_encounter.app.api.admin.admin_settings":[688,690,"FUNCTION","ffa3698041c33657","GhvXcSZMvNG7"],
+    "pokemon_encounter.app.api.admin.reset_settings":[694,708,"FUNCTION","63738c4b7f670e18","_If6l089rQhz"],
+    "pokemon_encounter.app.api.admin.spawn_encounter":[714,752,"FUNCTION","a5af52269a76fc36","kRcmLjxI_Cd6"],
+    "pokemon_encounter.app.api.admin.give_pokemon":[756,791,"FUNCTION","42dad05fd333fec0","AIyXzKXlPjP1"],
+    "pokemon_encounter.app.api.admin.list_users":[797,811,"FUNCTION","e2a53ae11660e947","mjZu_XVYCoMD"],
+    "pokemon_encounter.app.api.admin.get_user_detail":[815,841,"FUNCTION","a5cbd75df21d9a52","wmpQPKMqlKPf"],
+    "pokemon_encounter.app.api.admin.patch_user":[845,864,"FUNCTION","e0fdb93740a0281f","WJJg7T7HcQ-u"],
+    "pokemon_encounter.app.api.admin.reset_starter":[868,888,"FUNCTION","d4a011fc0264a9e0","SSjJRbbKdAko"],
+    "pokemon_encounter.app.api.admin.set_inventory":[892,910,"FUNCTION","e6ce26b2a6f072bd","9t02d3kzu2y2"],
+    "pokemon_encounter.app.api.admin.get_dex":[916,935,"FUNCTION","85e2e482b1eb7527","7ZKLgymADdTl"],
+    "pokemon_encounter.app.api.admin._write_dex":[938,962,"FUNCTION","617d94f3ca7ecca7","IBIvaGubMSD5"],
+    "pokemon_encounter.app.api.admin.set_dex_entry":[966,974,"FUNCTION","054146b6de113b71","wT7PGmXQgm2s"],
+    "pokemon_encounter.app.api.admin.bulk_dex":[978,998,"FUNCTION","c489576c74efef62","OuIkd8dJ2FKp"],
+    "pokemon_encounter.app.api.admin.get_achievements":[1004,1015,"FUNCTION","fa2683c80301aebe","3IpzaU5ewJdB"],
+    "pokemon_encounter.app.api.admin._set_achievements":[1018,1034,"FUNCTION","cf70109c23bee084","hTXX0u0XNVML"],
+    "pokemon_encounter.app.api.admin.set_achievement":[1038,1043,"FUNCTION","c5d85b4605a50318","LZ8Xk-VGHCst"],
+    "pokemon_encounter.app.api.admin.bulk_achievements":[1047,1051,"FUNCTION","f538782344af87a6","fxKpEUBAk6Gw"],
+    "pokemon_encounter.app.api.admin._raw_tables":[1071,1082,"FUNCTION","1ddf632cd94db66c","898qAKO51jIg"],
+    "pokemon_encounter.app.api.admin._raw_table_or_404":[1085,1089,"FUNCTION","520a9803580056a0","XrgZ4s0jkCqN"],
+    "pokemon_encounter.app.api.admin._owner_where":[1092,1093,"FUNCTION","9d198c74c2980e65","ob1diiZ8rdzJ"],
+    "pokemon_encounter.app.api.admin._raw_columns":[1096,1101,"FUNCTION","f5229749a1b0458b","SMdb45ecpZzu"],
+    "pokemon_encounter.app.api.admin._coerce_raw":[1104,1126,"FUNCTION","c38775e9ef47e1dd","fPJib5XfUB0X"],
+    "pokemon_encounter.app.api.admin._raw_values":[1129,1137,"FUNCTION","a691e82440a4c8c1","nhWKpRiTdSG4"],
+    "pokemon_encounter.app.api.admin._raw_write":[1140,1146,"FUNCTION","d5f6c893d3dd2859","W3bj5LW0tgtS"],
+    "pokemon_encounter.app.api.admin.raw_tables":[1150,1160,"FUNCTION","804eb0558262c419","GWZOeNJHedlX"],
+    "pokemon_encounter.app.api.admin.raw_rows":[1164,1180,"FUNCTION","5a9c19c4093ac013","U-OqDR60xjMj"],
+    "pokemon_encounter.app.api.admin.raw_update":[1184,1197,"FUNCTION","86832c4f1ab08a79","WcyCcsdjo1uM"],
+    "pokemon_encounter.app.api.admin.raw_insert":[1201,1211,"FUNCTION","52342b9f96070a19","smPAarPVzc8a"],
+    "pokemon_encounter.app.api.admin.raw_delete":[1215,1227,"FUNCTION","2c8dda9d454bd9be","npK-iPlGYfuk"],
+    "pokemon_encounter.app.api.admin.wipe_user":[1231,1278,"FUNCTION","f09124dbd08183d5","nwXEJfuCWQqH"],
+    "pokemon_encounter.app.api.admin.patch_pokemon":[1284,1396,"FUNCTION","c06205e21afd3e8b","zKoI_GwugAT4"],
+    "pokemon_encounter.app.api.admin.release_pokemon":[1400,1404,"FUNCTION","a5eb863f998baf56","vnk175AFm6tI"],
+    "pokemon_encounter.app.api.admin.download_backup":[1410,1418,"FUNCTION","c32abb85983225c8","6oOJUPkTAxwb"]
    }
   },
   "pokemon_encounter/app/api/auto_rules.py":{
@@ -1657,8 +1695,8 @@
    }
   },
   "pokemon_encounter/app/api/config_routes.py":{
-   "content_hash":"fc54952b8e98bd30",
-   "module_hash":"33d345c6b9835785",
+   "content_hash":"e6c43fec6eef6cc5",
+   "module_hash":"4d3e9e468a6c2a88",
    "methods":{
     "pokemon_encounter.app.api.config_routes.TriggerIn":[37,44,"CLASS","18aa8748dd8ef88e","cCy8qkW_Kloc"],
     "pokemon_encounter.app.api.config_routes.TriggerBulkIn":[47,49,"CLASS","a341069e9b7c0baf","Jddsh4Y-3tQN"],
@@ -1677,19 +1715,20 @@
     "pokemon_encounter.app.api.config_routes.delete_zone_biome":[250,252,"FUNCTION","1438b323ca962c83","W8YuLJudA9Bo"],
     "pokemon_encounter.app.api.config_routes.get_settings":[258,259,"FUNCTION","9b556447d063e4e3","0A5xGx6TWXNO"],
     "pokemon_encounter.app.api.config_routes._same_setting_type":[262,268,"FUNCTION","5f55faefd8556148","WnN8du7gzr9q"],
-    "pokemon_encounter.app.api.config_routes.patch_settings":[272,297,"FUNCTION","c35e583f78e1a91e","pflsKmRoZ7Ec"],
-    "pokemon_encounter.app.api.config_routes._validate_rarity_weights":[300,316,"FUNCTION","a7bcea067a2b8656","H_2KYAL0YOkf"],
-    "pokemon_encounter.app.api.config_routes._validate_maxed_ivs_spawn_weight_factor":[319,324,"FUNCTION","1636e5869a2a2ea4","NjfI4N8kM2g5"],
-    "pokemon_encounter.app.api.config_routes._validate_generation_perks":[327,332,"FUNCTION","a927efb4e24aec97","sl-QRezYY7RK"],
-    "pokemon_encounter.app.api.config_routes._validate_pvp_money":[335,340,"FUNCTION","6e7c8ba2d6790a32","-ACGWmjsac1o"],
-    "pokemon_encounter.app.api.config_routes._validate_buddy_steps":[343,350,"FUNCTION","9ce2dd87c4be9096","KvdMGczeYJ-y"],
-    "pokemon_encounter.app.api.config_routes._validate_buddy_finds":[353,369,"FUNCTION","04ab0e9c95897cfe","X7JJFTiCjJcW"],
-    "pokemon_encounter.app.api.config_routes._validate_wild_levels":[372,387,"FUNCTION","de9570e6f5027a1c","qkO4HE5jFbQC"],
-    "pokemon_encounter.app.api.config_routes._validate_breeding":[390,399,"FUNCTION","162dc25e53833dab","FleMbN7FTzi4"],
-    "pokemon_encounter.app.api.config_routes._validate_ev_limits":[402,420,"FUNCTION","fc76b83699dc96e4","25K0VFixMQ1m"],
-    "pokemon_encounter.app.api.config_routes._validate_iv_repeat_catch":[423,438,"FUNCTION","dcfa166ae38791c8","IdfhH91dxPhj"],
-    "pokemon_encounter.app.api.config_routes.status":[444,472,"FUNCTION","b748e8ab19c68069","LgzhUmb0KEit"],
-    "pokemon_encounter.app.api.config_routes.poll_now":[476,479,"FUNCTION","43196ce705745bda","26GbwegI0Ql3"]
+    "pokemon_encounter.app.api.config_routes.patch_settings":[272,298,"FUNCTION","65f12e2e71901215","pflsKmRoZ7Ec"],
+    "pokemon_encounter.app.api.config_routes._validate_choices":[301,305,"FUNCTION","1e5d922902d31039","2N6OqipDSWET"],
+    "pokemon_encounter.app.api.config_routes._validate_rarity_weights":[308,324,"FUNCTION","a7bcea067a2b8656","H_2KYAL0YOkf"],
+    "pokemon_encounter.app.api.config_routes._validate_maxed_ivs_spawn_weight_factor":[327,332,"FUNCTION","1636e5869a2a2ea4","NjfI4N8kM2g5"],
+    "pokemon_encounter.app.api.config_routes._validate_generation_perks":[335,340,"FUNCTION","a927efb4e24aec97","sl-QRezYY7RK"],
+    "pokemon_encounter.app.api.config_routes._validate_pvp_money":[343,348,"FUNCTION","6e7c8ba2d6790a32","-ACGWmjsac1o"],
+    "pokemon_encounter.app.api.config_routes._validate_buddy_steps":[351,358,"FUNCTION","9ce2dd87c4be9096","KvdMGczeYJ-y"],
+    "pokemon_encounter.app.api.config_routes._validate_buddy_finds":[361,377,"FUNCTION","04ab0e9c95897cfe","X7JJFTiCjJcW"],
+    "pokemon_encounter.app.api.config_routes._validate_wild_levels":[380,395,"FUNCTION","de9570e6f5027a1c","qkO4HE5jFbQC"],
+    "pokemon_encounter.app.api.config_routes._validate_breeding":[398,407,"FUNCTION","162dc25e53833dab","FleMbN7FTzi4"],
+    "pokemon_encounter.app.api.config_routes._validate_ev_limits":[410,428,"FUNCTION","fc76b83699dc96e4","25K0VFixMQ1m"],
+    "pokemon_encounter.app.api.config_routes._validate_iv_repeat_catch":[431,446,"FUNCTION","dcfa166ae38791c8","IdfhH91dxPhj"],
+    "pokemon_encounter.app.api.config_routes.status":[452,480,"FUNCTION","b748e8ab19c68069","LgzhUmb0KEit"],
+    "pokemon_encounter.app.api.config_routes.poll_now":[484,487,"FUNCTION","43196ce705745bda","26GbwegI0Ql3"]
    }
   },
   "pokemon_encounter/app/api/encounters.py":{
@@ -1984,35 +2023,11 @@
  },
  "components":[
   {
-   "name":"Core Game Logic and Services",
+   "name":"Game Logic and State Engine",
    "component_id":"1",
-   "description":"Implements core Pokemon game mechanics, battle simulations, database access, state management, and Home Assistant integrations.",
+   "description":"Core game domain logic, battle simulation, database persistence, and background tasks.",
    "key_entities":[
-    {"qualified_name":"pokemon_encounter.app.db.query","reference_file":"pokemon_encounter/app/db.py","reference_start_line":1911,"reference_end_line":1914},
-    {
-     "qualified_name":"pokemon_encounter.app.auth.get_current_user",
-     "reference_file":"pokemon_encounter/app/auth.py",
-     "reference_start_line":222,
-     "reference_end_line":272
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.abilities.catalog",
-     "reference_file":"pokemon_encounter/app/abilities.py",
-     "reference_start_line":71,
-     "reference_end_line":76
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.auto_rules._finish_catch",
-     "reference_file":"pokemon_encounter/app/auto_rules.py",
-     "reference_start_line":773,
-     "reference_end_line":786
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.battle_session._throw",
-     "reference_file":"pokemon_encounter/app/battle_session.py",
-     "reference_start_line":399,
-     "reference_end_line":443
-    }
+    {"qualified_name":"pokemon_encounter.app.db.init_db","reference_file":"pokemon_encounter/app/db.py","reference_start_line":1467,"reference_end_line":1529}
    ],
    "source_cluster_ids":[
     "0",
@@ -2061,25 +2076,38 @@
     "61",
     "62",
     "63",
-    "64"
+    "64",
+    "65"
    ],
    "can_expand":true,
    "components":[
     {
-     "name":"Entity Lifecycle and World Management",
+     "name":"Core Progression and State Storage",
      "component_id":"1.1",
-     "description":"Manages database persistence, application lifecycle, wild Pokémon spawning, breeding, evolution, and economic systems.",
+     "description":"Provides application lifecycle management, SQLite persistence, Home Assistant integrations, and world mechanics such as spawning, breeding, trading, and economy.",
      "key_entities":[
-      {"qualified_name":"pokemon_encounter.app.db.query","reference_file":"pokemon_encounter/app/db.py","reference_start_line":1911,"reference_end_line":1914},
+      {"qualified_name":"pokemon_encounter.app.db.cursor","reference_file":"pokemon_encounter/app/db.py","reference_start_line":632,"reference_end_line":643},
+      {"qualified_name":"pokemon_encounter.app.db.query","reference_file":"pokemon_encounter/app/db.py","reference_start_line":1919,"reference_end_line":1922},
+      {
+       "qualified_name":"pokemon_encounter.app.main.lifespan",
+       "reference_file":"pokemon_encounter/app/main.py",
+       "reference_start_line":62,
+       "reference_end_line":102
+      },
       {
        "qualified_name":"pokemon_encounter.app.breeding.hatch",
        "reference_file":"pokemon_encounter/app/breeding.py",
        "reference_start_line":530,
        "reference_end_line":618
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.economy.catalog_by_key",
+       "reference_file":"pokemon_encounter/app/economy.py",
+       "reference_start_line":82,
+       "reference_end_line":83
       }
      ],
      "source_cluster_ids":[
-      "1.0",
       "1.6",
       "1.7",
       "1.10",
@@ -2088,37 +2116,23 @@
       "1.15",
       "1.16",
       "1.17",
-      "1.19",
-      "1.21",
+      "1.18",
+      "1.20",
       "1.22",
       "1.23",
       "1.24",
-      "1.27",
-      "1.32",
-      "1.35",
-      "1.37",
+      "1.25",
+      "1.28",
+      "1.33",
+      "1.36",
       "1.38",
       "1.39",
-      "1.42",
-      "1.46"
+      "1.40",
+      "1.43",
+      "1.47"
      ],
      "can_expand":true,
      "file_methods":[
-      "fU_POSzDN-0Q",
-      "6rLwopYVfKJ1",
-      "VH4nLedvAzDM",
-      "VMcBMniwjviR",
-      "he7JF_1PWZ_J",
-      "_PzCCpN39kXn",
-      "BpSag-xmgUw0",
-      "-M9nn3x9NL43",
-      "c1MqRyCYC1pE",
-      "XMyQ3xCZHc4r",
-      "ANjqpgoXdN6b",
-      "19muhTRU3zds",
-      "RRRUyUOCMyre",
-      "rtIa1g2e7CiX",
-      "fkgHnG3GqZ3v",
       "lx71lm3f4rC7",
       "KFk-Y1f1diyc",
       "1dKSmIlE0qbw",
@@ -2203,6 +2217,17 @@
       "JM5xglxGiJkc",
       "PPEQ-5IuSwm4",
       "8Sqf-Uv7z_mm",
+      "LaShoqJDCtgi",
+      "r93cL6TAsjvG",
+      "IVhsW6qgyu8y",
+      "HwrazNBc5uzE",
+      "ZvE94HhmVv-h",
+      "rD0elcygujjF",
+      "gkLTKx9L_sZp",
+      "EQRGK5dO8SHd",
+      "AFTwpUGu9EMz",
+      "9g2ReUUGKRXK",
+      "pIp6nCwsW9qn",
       "3zrU9h-ujZW9",
       "_I5LMVGZ8ZYN",
       "9X3QEz1SNmJ-",
@@ -2520,16 +2545,29 @@
     {
      "name":"Combat and Encounter Engine",
      "component_id":"1.2",
-     "description":"Executes combat simulations, auto-catch rules, encounter states, and PvP duels alongside localization and battle inventory.",
+     "description":"Executes turn-based encounters, battle calculations, PvP matches, combat item effects, and automated combat rules.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.battle.Combatant",
        "reference_file":"pokemon_encounter/app/battle.py",
-       "reference_start_line":248,
-       "reference_end_line":360
-      }
+       "reference_start_line":249,
+       "reference_end_line":361
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.pvp.snapshot_for_user",
+       "reference_file":"pokemon_encounter/app/pvp.py",
+       "reference_start_line":45,
+       "reference_end_line":72
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.auto_rules.Actions",
+       "reference_file":"pokemon_encounter/app/auto_rules.py",
+       "reference_start_line":148,
+       "reference_end_line":195
+      },
+      {"qualified_name":"pokemon_encounter.app.i18n.t","reference_file":"pokemon_encounter/app/i18n.py","reference_start_line":65,"reference_end_line":78}
      ],
-     "source_cluster_ids":["1.5","1.8","1.11","1.18","1.20","1.25","1.26","1.28","1.29","1.34"],
+     "source_cluster_ids":["1.5","1.8","1.11","1.19","1.21","1.26","1.27","1.29","1.30","1.35"],
      "can_expand":true,
      "file_methods":[
       "gba_evqSqBh8",
@@ -2722,6 +2760,7 @@
       "-GZHLP3OQupE",
       "l0xjB9S5W2q6",
       "6F3YujRDI5tE",
+      "SzNt1x-qDgYL",
       "241d9ehNGrQa",
       "tXMM_0FIiTCD",
       "ZQ1ov9AkMqQw",
@@ -2835,7 +2874,7 @@
     {
      "name":"Trainer Progression and Challenges",
      "component_id":"1.3",
-     "description":"Handles trainer profiles, milestone achievements, gym challenges, custom training regimens, and quest rewards.",
+     "description":"Tracks player achievements, trainer battle encounters, training regimes, gym rewards, and progression challenges.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.achievements.check_level100",
@@ -2844,13 +2883,25 @@
        "reference_end_line":582
       },
       {
+       "qualified_name":"pokemon_encounter.app.challenge.overview",
+       "reference_file":"pokemon_encounter/app/challenge.py",
+       "reference_start_line":207,
+       "reference_end_line":222
+      },
+      {
        "qualified_name":"pokemon_encounter.app.rewards.grant",
        "reference_file":"pokemon_encounter/app/rewards.py",
        "reference_start_line":107,
        "reference_end_line":117
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.trainer_battle.preview_member",
+       "reference_file":"pokemon_encounter/app/trainer_battle.py",
+       "reference_start_line":608,
+       "reference_end_line":623
       }
      ],
-     "source_cluster_ids":["1.2","1.14","1.33","1.36","1.43","1.44","1.45"],
+     "source_cluster_ids":["1.2","1.14","1.34","1.37","1.44","1.45","1.46"],
      "can_expand":true,
      "file_methods":[
       "J69P2Q8WUAKI",
@@ -2972,9 +3023,9 @@
      "components_relations":[]
     },
     {
-     "name":"Move Catalog and Team Sharing",
+     "name":"Move Sets and Team Configuration",
      "component_id":"1.4",
-     "description":"Provides move data lookups, technical machine catalogs, localized naming tables, and team export/import encoding.",
+     "description":"Maintains move learnsets, TM inventories, team import and export formats, and localized name tables.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.moves.moveset_for",
@@ -2982,6 +3033,7 @@
        "reference_start_line":207,
        "reference_end_line":240
       },
+      {"qualified_name":"pokemon_encounter.app.moves.get","reference_file":"pokemon_encounter/app/moves.py","reference_start_line":94,"reference_end_line":97},
       {
        "qualified_name":"pokemon_encounter.app.tms.for_gym",
        "reference_file":"pokemon_encounter/app/tms.py",
@@ -2989,13 +3041,13 @@
        "reference_end_line":132
       },
       {
-       "qualified_name":"pokemon_encounter.app.name_tables.lookup",
-       "reference_file":"pokemon_encounter/app/name_tables.py",
-       "reference_start_line":25,
-       "reference_end_line":29
+       "qualified_name":"pokemon_encounter.app.team_code._mon_from_entry",
+       "reference_file":"pokemon_encounter/app/team_code.py",
+       "reference_start_line":146,
+       "reference_end_line":199
       }
      ],
-     "source_cluster_ids":["1.30","1.31","1.40","1.41"],
+     "source_cluster_ids":["1.31","1.32","1.41","1.42"],
      "can_expand":true,
      "file_methods":[
       "1nwAyNhC10kI",
@@ -3066,20 +3118,47 @@
      "components_relations":[]
     },
     {
-     "name":"Battle Ability and Event Triggers",
+     "name":"Passive Abilities and Battle Events",
      "component_id":"1.5",
-     "description":"Dispatches battle-time event hooks and calculates special passive ability effects during active combat.",
+     "description":"Handles Pokémon passive abilities, event emission hooks, and specialized battle ability effect triggers.",
      "key_entities":[
+      {
+       "qualified_name":"pokemon_encounter.app.abilities.describe",
+       "reference_file":"pokemon_encounter/app/abilities.py",
+       "reference_start_line":110,
+       "reference_end_line":127
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.ability_effects._absorb",
+       "reference_file":"pokemon_encounter/app/ability_effects.py",
+       "reference_start_line":229,
+       "reference_end_line":245
+      },
       {
        "qualified_name":"pokemon_encounter.app.battle_events.emit",
        "reference_file":"pokemon_encounter/app/battle_events.py",
-       "reference_start_line":115,
-       "reference_end_line":141
+       "reference_start_line":118,
+       "reference_end_line":144
       }
      ],
-     "source_cluster_ids":["1.1","1.9"],
-     "can_expand":false,
+     "source_cluster_ids":["1.0","1.1","1.9"],
+     "can_expand":true,
      "file_methods":[
+      "fU_POSzDN-0Q",
+      "6rLwopYVfKJ1",
+      "VH4nLedvAzDM",
+      "VMcBMniwjviR",
+      "he7JF_1PWZ_J",
+      "_PzCCpN39kXn",
+      "BpSag-xmgUw0",
+      "-M9nn3x9NL43",
+      "c1MqRyCYC1pE",
+      "XMyQ3xCZHc4r",
+      "ANjqpgoXdN6b",
+      "19muhTRU3zds",
+      "RRRUyUOCMyre",
+      "rtIa1g2e7CiX",
+      "fkgHnG3GqZ3v",
       "_vBC8OEuADJw",
       "VdpOllfF3IZc",
       "mHJkPNSADU1w",
@@ -3107,6 +3186,9 @@
       "skWyQKCmTlPO",
       "RKgz6hC-7PPL",
       "U1rTQ1lASbHE",
+      "g0PVZtOxSM5s",
+      "0vHZleTK9B8_",
+      "8GYYWrDiSYGN",
       "iAO1__8qXOUC",
       "TAyHPaB-ec0s",
       "xfgMeWRY_CpF",
@@ -3120,9 +3202,9 @@
      "components_relations":[]
     },
     {
-     "name":"Authentication and Administration",
+     "name":"User Authentication and Administration",
      "component_id":"1.6",
-     "description":"Enforces user authentication, session security, language request resolution, and administrative endpoints.",
+     "description":"Provides authentication, credential validation, request language assignment, and administrative access control.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.auth.get_current_user",
@@ -3178,238 +3260,273 @@
    ],
    "components_relations":[
     {
-     "relation":"evaluates combatants and medicine",
-     "src_name":"Entity Lifecycle and World Management",
+     "relation":"constructs combatants and checks medicine catalogs",
+     "src_name":"Core Progression and State Storage",
      "dst_name":"Combat and Encounter Engine",
      "evidence":"",
      "src_id":"1.1",
      "dst_id":"1.2",
      "is_static":true,
-     "key_edges":[["NBC4eVoqVPuE","zoaAYZ-3yvDB","evaluates combatant status to plan auto-healing"]]
+     "key_edges":[
+      ["NBC4eVoqVPuE","zoaAYZ-3yvDB","Constructs battle combatant models for team healing routines"],
+      ["lx71lm3f4rC7","aMGKMlzZMmF1","Looks up potion definitions for autohealing planning"]
+     ]
     },
     {
-     "relation":"checks achievements and grants rewards",
-     "src_name":"Entity Lifecycle and World Management",
+     "relation":"evaluates milestones and awards rewards",
+     "src_name":"Core Progression and State Storage",
      "dst_name":"Trainer Progression and Challenges",
      "evidence":"",
      "src_id":"1.1",
      "dst_id":"1.3",
      "is_static":true,
-     "key_edges":[["5ZlS3jJZ3v9C","V0-mLskz_FMx","grants reward items found by buddy"]]
+     "key_edges":[
+      ["eTw0xsdmaAum","XtSWCIOdReyA","Verifies level 100 achievement after buddy walking steps are credited"],
+      ["5ZlS3jJZ3v9C","V0-mLskz_FMx","Grants find rewards discovered by the active buddy"]
+     ]
     },
     {
-     "relation":"retrieves movesets and name lookups",
-     "src_name":"Entity Lifecycle and World Management",
-     "dst_name":"Move Catalog and Team Sharing",
+     "relation":"retrieves move sets and egg moves",
+     "src_name":"Core Progression and State Storage",
+     "dst_name":"Move Sets and Team Configuration",
      "evidence":"",
      "src_id":"1.1",
      "dst_id":"1.4",
      "is_static":true,
-     "key_edges":[["eNYdhof7JXxd","YjmHb0LOaotn","assigns move sets when hatching eggs"]]
+     "key_edges":[
+      ["CwY-JuNjELku","YjmHb0LOaotn","Fetches battle moveset during breeding inheritance resolution"],
+      ["esJAcWeyIjuu","szB8FUZXfxWl","Retrieves egg moves to pass onto hatched offspring"]
+     ]
     },
     {
-     "relation":"queries database and manages economy",
+     "relation":"initializes ability seeding and descriptions",
+     "src_name":"Core Progression and State Storage",
+     "dst_name":"Passive Abilities and Battle Events",
+     "evidence":"",
+     "src_id":"1.1",
+     "dst_id":"1.5",
+     "is_static":true,
+     "key_edges":[
+      ["-MEtJ_JOSsut","fkgHnG3GqZ3v","Initializes background seeding of abilities on startup"],
+      ["JpiYhEGq5PQv","he7JF_1PWZ_J","Describes Pokémon ability details for trade summaries"]
+     ]
+    },
+    {
+     "relation":"queries database records and economy catalog",
      "src_name":"Combat and Encounter Engine",
-     "dst_name":"Entity Lifecycle and World Management",
+     "dst_name":"Core Progression and State Storage",
      "evidence":"",
      "src_id":"1.2",
      "dst_id":"1.1",
      "is_static":true,
-     "key_edges":[["P03sE1XHW-5E","bcZp-1qw6SKH","looks up item prices and availability for auto-catch"]]
+     "key_edges":[
+      ["P03sE1XHW-5E","k3PtKnIMXMOQ","Checks item buyability in catalog for auto-catch ball purchases"],
+      ["bGbtrdViHvl3","kWY6G5OSr4nI","Queries best owned IV total from database"]
+     ]
     },
     {
-     "relation":"updates achievements from battle results",
+     "relation":"triggers achievement checks and experience sharing",
      "src_name":"Combat and Encounter Engine",
      "dst_name":"Trainer Progression and Challenges",
      "evidence":"",
      "src_id":"1.2",
      "dst_id":"1.3",
      "is_static":true,
-     "key_edges":[["A6fd5rlBnQs1","XtSWCIOdReyA","verifies level 100 milestone achievements after battle victory"]]
+     "key_edges":[
+      ["emG_ZFTJRR7y","GT5UP8pBwjpy","Shares battle experience across team based on achievement unlocks"],
+      ["A6fd5rlBnQs1","XtSWCIOdReyA","Checks level milestones upon winning a battle"]
+     ]
     },
     {
-     "relation":"queries move data and damage stats",
+     "relation":"resolves combat movesets and move details",
      "src_name":"Combat and Encounter Engine",
-     "dst_name":"Move Catalog and Team Sharing",
+     "dst_name":"Move Sets and Team Configuration",
      "evidence":"",
      "src_id":"1.2",
      "dst_id":"1.4",
      "is_static":true,
-     "key_edges":[["480jPtUzyll7","YjmHb0LOaotn","initializes battle moves for combatants"]]
+     "key_edges":[
+      ["8W0hpxTXcHjj","tl0dGEUw0Vg6","Retrieves move properties to determine super-effective choices"],
+      ["480jPtUzyll7","YjmHb0LOaotn","Populates combatant moveset during combat initialization"]
+     ]
     },
     {
-     "relation":"triggers battle event notifications",
+     "relation":"dispatches battle events and triggers abilities",
      "src_name":"Combat and Encounter Engine",
-     "dst_name":"Battle Ability and Event Triggers",
+     "dst_name":"Passive Abilities and Battle Events",
      "evidence":"",
      "src_id":"1.2",
      "dst_id":"1.5",
      "is_static":true,
-     "key_edges":[["yBp472QWfzY0","UCcQb3JP-5Yz","dispatches battle event hooks for move outcomes"]]
+     "key_edges":[
+      ["HqCVdzdMd2n9","UCcQb3JP-5Yz","Emits battle event when an ability blocks status application"],
+      ["xnsDIzaFBlje","UCcQb3JP-5Yz","Emits battle event to evaluate damage multiplier abilities"]
+     ]
     },
     {
-     "relation":"queries database and user settings",
+     "relation":"persists progression and queries player records",
      "src_name":"Trainer Progression and Challenges",
-     "dst_name":"Entity Lifecycle and World Management",
+     "dst_name":"Core Progression and State Storage",
      "evidence":"",
      "src_id":"1.3",
      "dst_id":"1.1",
      "is_static":true,
-     "key_edges":[["XtSWCIOdReyA","9X3QEz1SNmJ-","persists achievement progress into the database"]]
+     "key_edges":[
+      ["RT-qLBOUQqMG","50YEdJijlA7l","Queries application settings from database for generation definitions"],
+      ["9Sh8D9S0ViTp","kWY6G5OSr4nI","Queries player database records for daily login streaks"]
+     ]
     },
     {
-     "relation":"localizes strings and coordinates PvP challenges",
+     "relation":"loads PvP team snapshots and translates text",
      "src_name":"Trainer Progression and Challenges",
      "dst_name":"Combat and Encounter Engine",
      "evidence":"",
      "src_id":"1.3",
      "dst_id":"1.2",
      "is_static":true,
-     "key_edges":[["caOU5qYLKeAz","azwMTqQug4TU","checks ongoing PvP challenges for trainer overview"]]
+     "key_edges":[
+      ["ugTw8ZbPa8Be","ylDHaj8ZAk-Y","Localizes achievement text definitions"],
+      ["CH1TInHYSyzx","GJ9-5I0NH8a1","Obtains combatant snapshots for user challenge team rendering"]
+     ]
     },
     {
-     "relation":"inspects move details and gym TMs",
+     "relation":"configures challenge movesets and rewards TMs",
      "src_name":"Trainer Progression and Challenges",
-     "dst_name":"Move Catalog and Team Sharing",
+     "dst_name":"Move Sets and Team Configuration",
      "evidence":"",
      "src_id":"1.3",
      "dst_id":"1.4",
      "is_static":true,
-     "key_edges":[["SikXQGE1IzTV","ifAUGlwtPQJs","retrieves technical machine rewards for gym completion"]]
+     "key_edges":[
+      ["4V7axSFcXGtY","YjmHb0LOaotn","Fills challenge trainer movesets with legal moves"],
+      ["SikXQGE1IzTV","ifAUGlwtPQJs","Looks up TM rewards awarded for gym completions"]
+     ]
     },
     {
-     "relation":"queries database for learnsets and species",
-     "src_name":"Move Catalog and Team Sharing",
-     "dst_name":"Entity Lifecycle and World Management",
+     "relation":"queries species metadata and lock settings",
+     "src_name":"Move Sets and Team Configuration",
+     "dst_name":"Core Progression and State Storage",
      "evidence":"",
      "src_id":"1.4",
      "dst_id":"1.1",
      "is_static":true,
-     "key_edges":[["3X_VzrCQo7ES","kWY6G5OSr4nI","queries database to verify Pokémon learnsets"]]
+     "key_edges":[
+      ["J_dEjcfLkpej","5ykJPOSoqAPI","Fetches display name for species when decoding team formats"],
+      ["MykpV4ZdlaQB","OrP3B7P4PspL","Checks player move lock status in database for TM allowance"]
+     ]
     },
     {
-     "relation":"resolves item attributes and localized text",
-     "src_name":"Move Catalog and Team Sharing",
+     "relation":"resolves held items and localized strings",
+     "src_name":"Move Sets and Team Configuration",
      "dst_name":"Combat and Encounter Engine",
      "evidence":"",
      "src_id":"1.4",
      "dst_id":"1.2",
      "is_static":true,
-     "key_edges":[["ynygMz2pEJW6","ylDHaj8ZAk-Y","translates TM labels into the active language"]]
+     "key_edges":[
+      ["5kkDr10WnyeQ","D5azOUx1T8Lx","Retrieves held item labels for team display formatting"],
+      ["ynygMz2pEJW6","ylDHaj8ZAk-Y","Translates localized names for TM items"]
+     ]
     },
     {
-     "relation":"verifies generational move limits",
-     "src_name":"Move Catalog and Team Sharing",
+     "relation":"verifies generation unlocked moves",
+     "src_name":"Move Sets and Team Configuration",
      "dst_name":"Trainer Progression and Challenges",
      "evidence":"",
      "src_id":"1.4",
      "dst_id":"1.3",
      "is_static":true,
-     "key_edges":[["MykpV4ZdlaQB","aaxP1Q9YR-MB","checks generation unlocked restrictions for technical machines"]]
+     "key_edges":[["MykpV4ZdlaQB","aaxP1Q9YR-MB","Inspects unlocked generations to validate TM availability"]]
     },
     {
-     "relation":"resolves ability metadata and labels",
-     "src_name":"Battle Ability and Event Triggers",
-     "dst_name":"Entity Lifecycle and World Management",
+     "relation":"resolves ability labels",
+     "src_name":"Move Sets and Team Configuration",
+     "dst_name":"Passive Abilities and Battle Events",
+     "evidence":"",
+     "src_id":"1.4",
+     "dst_id":"1.5",
+     "is_static":true,
+     "key_edges":[["Kaj0FwE4m8OE","VMcBMniwjviR","Fetches localized label for ability during team code formatting"]]
+    },
+    {
+     "relation":"persists seeded abilities in database",
+     "src_name":"Passive Abilities and Battle Events",
+     "dst_name":"Core Progression and State Storage",
      "evidence":"",
      "src_id":"1.5",
      "dst_id":"1.1",
      "is_static":true,
-     "key_edges":[["V1sMDKhRVg2k","6rLwopYVfKJ1","fetches ability definitions during event source collection"]]
+     "key_edges":[
+      ["-M9nn3x9NL43","9X3QEz1SNmJ-","Writes newly seeded ability rows into the database"],
+      ["rtIa1g2e7CiX","IacYUKud8kSS","Checks if PokeAPI endpoint is reachable before database seed"]
+     ]
     },
     {
-     "relation":"modifies battle stats and combatant status",
-     "src_name":"Battle Ability and Event Triggers",
+     "relation":"applies combat stat changes and healing",
+     "src_name":"Passive Abilities and Battle Events",
      "dst_name":"Combat and Encounter Engine",
      "evidence":"",
      "src_id":"1.5",
      "dst_id":"1.2",
      "is_static":true,
-     "key_edges":[["sZ8sL7rpcHD7","kqN3w93R9Tcc","modifies combatant stats based on ability trigger effects"]]
+     "key_edges":[
+      ["sZ8sL7rpcHD7","WqpFzwwUez1j","Applies healing in battle when an absorb ability activates"],
+      ["y8NGjqYYgF8p","UWZ1SSHsEZjL","Reads stat name during ability-triggered stat drop blocking"]
+     ]
     },
     {
-     "relation":"persists user credentials and accounts",
-     "src_name":"Authentication and Administration",
-     "dst_name":"Entity Lifecycle and World Management",
+     "relation":"looks up ability name translations",
+     "src_name":"Passive Abilities and Battle Events",
+     "dst_name":"Move Sets and Team Configuration",
+     "evidence":"",
+     "src_id":"1.5",
+     "dst_id":"1.4",
+     "is_static":true,
+     "key_edges":[["VMcBMniwjviR","MtMe9_luE1hX","Looks up translated names in localized name tables"]]
+    },
+    {
+     "relation":"persists and retrieves user credentials",
+     "src_name":"User Authentication and Administration",
+     "dst_name":"Core Progression and State Storage",
      "evidence":"",
      "src_id":"1.6",
      "dst_id":"1.1",
      "is_static":true,
-     "key_edges":[["nGGLXgB2KMKk","xvyscNOYvpFa","upserts authenticated user records in the database"]]
+     "key_edges":[["nGGLXgB2KMKk","xvyscNOYvpFa","Persists authenticated user record into database"]]
     },
     {
-     "relation":"configures localized request contexts",
-     "src_name":"Authentication and Administration",
+     "relation":"applies request language and localization",
+     "src_name":"User Authentication and Administration",
      "dst_name":"Combat and Encounter Engine",
      "evidence":"",
      "src_id":"1.6",
      "dst_id":"1.2",
      "is_static":true,
-     "key_edges":[["aeVuvcLgDVaL","KDdkbeQVFvJ2","sets language context for admin request handling"]]
+     "key_edges":[
+      ["aeVuvcLgDVaL","KDdkbeQVFvJ2","Sets localized request language for administrative endpoints"],
+      ["nGGLXgB2KMKk","mV_Rag_M0-gX","Parses accept language headers for user session localization"]
+     ]
     }
    ]
   },
   {
-   "name":"Game REST API Endpoints",
+   "name":"REST API Endpoints",
    "component_id":"2",
-   "description":"Exposes REST API endpoints for player authentication, encounters, team and box management, battles, trading, and Pokedex queries.",
-   "key_entities":[
-    {
-     "qualified_name":"pokemon_encounter.app.api.abilitydex.get_abilitydex",
-     "reference_file":"pokemon_encounter/app/api/abilitydex.py",
-     "reference_start_line":22,
-     "reference_end_line":55
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.api.encounters.finalize_catch",
-     "reference_file":"pokemon_encounter/app/api/encounters.py",
-     "reference_start_line":208,
-     "reference_end_line":292
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.api.encounters.consume_ball",
-     "reference_file":"pokemon_encounter/app/api/encounters.py",
-     "reference_start_line":342,
-     "reference_end_line":351
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.api.team.get_pokemon",
-     "reference_file":"pokemon_encounter/app/api/team.py",
-     "reference_start_line":229,
-     "reference_end_line":253
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.api.team.describe_owned",
-     "reference_file":"pokemon_encounter/app/api/team.py",
-     "reference_start_line":75,
-     "reference_end_line":141
-    },
-    {
-     "qualified_name":"pokemon_encounter.app.api.team.get_pokedex",
-     "reference_file":"pokemon_encounter/app/api/team.py",
-     "reference_start_line":145,
-     "reference_end_line":179
-    }
-   ],
+   "description":"FastAPI router endpoints handling client requests for gameplay, admin, encounters, and trading.",
+   "key_entities":[],
    "source_cluster_ids":["4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21"],
    "can_expand":true,
    "components":[
     {
-     "name":"Administrative Operations API",
+     "name":"Admin Panel API",
      "component_id":"2.1",
-     "description":"Provides administrative endpoints for spawning Pokemon, modifying player data, configuring settings, and managing raw database records.",
+     "description":"Provides administrative endpoints to spawn Pokémon, modify player save files, edit teams, and inspect raw database records.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.api.admin.PokemonPatch",
        "reference_file":"pokemon_encounter/app/api/admin.py",
-       "reference_start_line":137,
-       "reference_end_line":160
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.admin.SpawnIn",
-       "reference_file":"pokemon_encounter/app/api/admin.py",
-       "reference_start_line":123,
-       "reference_end_line":129
+       "reference_start_line":138,
+       "reference_end_line":161
       }
      ],
      "source_cluster_ids":["2.1"],
@@ -3497,33 +3614,21 @@
      "components_relations":[]
     },
     {
-     "name":"Pokemon Team Roster Management",
+     "name":"Team and Pokedex Management",
      "component_id":"2.2",
-     "description":"Handles routes for inspecting, ordering, modifying, and evolving Pokemon in the user's active team and box.",
+     "description":"Manages player parties, stored boxes, move assignments, level evolutions, and personal Pokédex catalog progress.",
      "key_entities":[
       {
-       "qualified_name":"pokemon_encounter.app.api.team.get_team",
+       "qualified_name":"pokemon_encounter.app.api.team.describe_owned",
        "reference_file":"pokemon_encounter/app/api/team.py",
-       "reference_start_line":343,
-       "reference_end_line":365
+       "reference_start_line":75,
+       "reference_end_line":141
       },
       {
-       "qualified_name":"pokemon_encounter.app.api.team.set_party",
+       "qualified_name":"pokemon_encounter.app.api.team.get_pokedex",
        "reference_file":"pokemon_encounter/app/api/team.py",
-       "reference_start_line":369,
-       "reference_end_line":410
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.team.evolve",
-       "reference_file":"pokemon_encounter/app/api/team.py",
-       "reference_start_line":276,
-       "reference_end_line":291
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.team.set_moves",
-       "reference_file":"pokemon_encounter/app/api/team.py",
-       "reference_start_line":257,
-       "reference_end_line":272
+       "reference_start_line":145,
+       "reference_end_line":179
       }
      ],
      "source_cluster_ids":["2.15"],
@@ -3575,10 +3680,23 @@
      "components_relations":[]
     },
     {
-     "name":"Game Settings Configuration",
+     "name":"Trigger and Settings Configuration",
      "component_id":"2.3",
-     "description":"Serves endpoints for reading and updating global game settings and player preferences.",
-     "key_entities":[],
+     "description":"Configures Home Assistant trigger entities, zone biomes, and global game balance settings.",
+     "key_entities":[
+      {
+       "qualified_name":"pokemon_encounter.app.api.config_routes.list_triggers",
+       "reference_file":"pokemon_encounter/app/api/config_routes.py",
+       "reference_start_line":105,
+       "reference_end_line":114
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.api.config_routes.patch_settings",
+       "reference_file":"pokemon_encounter/app/api/config_routes.py",
+       "reference_start_line":272,
+       "reference_end_line":298
+      }
+     ],
      "source_cluster_ids":["2.7"],
      "can_expand":false,
      "file_methods":[
@@ -3600,6 +3718,7 @@
       "0A5xGx6TWXNO",
       "WnN8du7gzr9q",
       "pflsKmRoZ7Ec",
+      "2N6OqipDSWET",
       "H_2KYAL0YOkf",
       "NjfI4N8kM2g5",
       "sl-QRezYY7RK",
@@ -3617,23 +3736,10 @@
      "components_relations":[]
     },
     {
-     "name":"User Profile Management",
+     "name":"User Account Management",
      "component_id":"2.4",
-     "description":"Exposes endpoints for user profile queries, household player listings, starter selection, and user preferences.",
-     "key_entities":[
-      {
-       "qualified_name":"pokemon_encounter.app.api.users.me",
-       "reference_file":"pokemon_encounter/app/api/users.py",
-       "reference_start_line":135,
-       "reference_end_line":170
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.users.profile",
-       "reference_file":"pokemon_encounter/app/api/users.py",
-       "reference_start_line":195,
-       "reference_end_line":210
-      }
-     ],
+     "description":"Handles user profile management, player preferences, and account registration.",
+     "key_entities":[],
      "source_cluster_ids":["2.17"],
      "can_expand":false,
      "file_methods":[
@@ -3676,9 +3782,9 @@
      "components_relations":[]
     },
     {
-     "name":"Authentication and Session Management",
+     "name":"Authentication and Session API",
      "component_id":"2.5",
-     "description":"Manages player login, authentication tokens, session verification, and logout routes.",
+     "description":"Manages player authentication, session validation, and login workflows.",
      "key_entities":[],
      "source_cluster_ids":["2.11"],
      "can_expand":false,
@@ -3702,9 +3808,9 @@
      "components_relations":[]
     },
     {
-     "name":"Wild Encounter Encounters",
+     "name":"Wild Encounter API",
      "component_id":"2.6",
-     "description":"Delivers endpoints for finding, capturing, and interacting with wild Pokemon encounters.",
+     "description":"Exposes endpoints for viewing, interacting with, and capturing active wild Pokémon encounters.",
      "key_entities":[],
      "source_cluster_ids":["2.8"],
      "can_expand":false,
@@ -3728,9 +3834,9 @@
      "components_relations":[]
     },
     {
-     "name":"Automated Catch Rules",
+     "name":"Encounter Automation Rules",
      "component_id":"2.7",
-     "description":"Provides endpoints for creating, updating, and evaluating automated encounter and catch rules.",
+     "description":"Provides endpoints to define and toggle automated encounter decision rules and limits.",
      "key_entities":[],
      "source_cluster_ids":["2.2"],
      "can_expand":false,
@@ -3754,9 +3860,9 @@
      "components_relations":[]
     },
     {
-     "name":"Player Trading System",
+     "name":"Player Trading API",
      "component_id":"2.8",
-     "description":"Manages trade offers, listing negotiations, and Pokemon exchange transactions between players.",
+     "description":"Coordinates peer-to-peer trade proposals, confirmations, and exchanges between players.",
      "key_entities":[],
      "source_cluster_ids":["2.16"],
      "can_expand":false,
@@ -3777,9 +3883,9 @@
      "components_relations":[]
     },
     {
-     "name":"Daycare Breeding Service",
+     "name":"Daycare and Breeding API",
      "component_id":"2.9",
-     "description":"Provides endpoints for placing Pokemon in the daycare, producing eggs, and hatching offspring.",
+     "description":"Manages Pokémon daycare deposits, egg production, and breeding mechanics.",
      "key_entities":[],
      "source_cluster_ids":["2.4"],
      "can_expand":false,
@@ -3799,9 +3905,9 @@
      "components_relations":[]
     },
     {
-     "name":"Gym League and Training",
+     "name":"Trainer League Battles",
      "component_id":"2.10",
-     "description":"Handles gym leader battles, sparring trainer matches, and achievement progression routes.",
+     "description":"Controls gym leader and trainer league progression and battle challenges.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.api.league.start_trainer_battle",
@@ -3817,9 +3923,9 @@
      "components_relations":[]
     },
     {
-     "name":"Player Versus Player Battles",
+     "name":"Player versus Player API",
      "component_id":"2.11",
-     "description":"Coordinates multiplayer matchmaking, battle invites, and turn actions for PVP combat.",
+     "description":"Handles player matchmaking, direct challenges, and live player-versus-player duels.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.api.pvp.challenge_user",
@@ -3835,35 +3941,10 @@
      "components_relations":[]
     },
     {
-     "name":"In Game Item Shop",
+     "name":"Item Shop API",
      "component_id":"2.12",
-     "description":"Offers endpoints for wallet balance inquiries, shop browsing, item purchasing, bag inventory, and using items on Pokemon.",
-     "key_entities":[
-      {
-       "qualified_name":"pokemon_encounter.app.api.shop.shop",
-       "reference_file":"pokemon_encounter/app/api/shop.py",
-       "reference_start_line":40,
-       "reference_end_line":81
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.shop.buy",
-       "reference_file":"pokemon_encounter/app/api/shop.py",
-       "reference_start_line":85,
-       "reference_end_line":89
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.shop.bag",
-       "reference_file":"pokemon_encounter/app/api/shop.py",
-       "reference_start_line":93,
-       "reference_end_line":136
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.shop.use_item",
-       "reference_file":"pokemon_encounter/app/api/shop.py",
-       "reference_start_line":140,
-       "reference_end_line":156
-      }
-     ],
+     "description":"Manages the in-game item shop catalog, purchases, and currency transactions.",
+     "key_entities":[],
      "source_cluster_ids":["2.14"],
      "can_expand":false,
      "file_methods":["iok6Ww54kdGO","_EenKUOYzaPQ","IF9dt7hA22Ih","588nTAvuitgB","cQrZZCjdzfWn","VhtOWbTOeZoB","UD577WL0X4lH","XqiscU-x-Qja"],
@@ -3871,15 +3952,21 @@
      "components_relations":[]
     },
     {
-     "name":"Shared Battle Service",
+     "name":"Active Battle Sessions",
      "component_id":"2.13",
-     "description":"Defines shared battle data structures and action routes for processing combat turns.",
+     "description":"Executes turn-by-turn battle actions, active encounter combat sessions, and battle history retrieval.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.api.battles.BattleTeamIn",
        "reference_file":"pokemon_encounter/app/api/battles.py",
        "reference_start_line":16,
        "reference_end_line":19
+      },
+      {
+       "qualified_name":"pokemon_encounter.app.api.battles.start_battle",
+       "reference_file":"pokemon_encounter/app/api/battles.py",
+       "reference_start_line":33,
+       "reference_end_line":38
       }
      ],
      "source_cluster_ids":["2.3"],
@@ -3889,9 +3976,9 @@
      "components_relations":[]
     },
     {
-     "name":"Buddy Companion System",
+     "name":"Buddy Pokemon System",
      "component_id":"2.14",
-     "description":"Handles assigning buddy Pokemon, tracking walking steps, and collecting companion rewards.",
+     "description":"Tracks buddy companion assignments, walked steps, and companion discovery rewards.",
      "key_entities":[],
      "source_cluster_ids":["2.5"],
      "can_expand":false,
@@ -3900,9 +3987,9 @@
      "components_relations":[]
     },
     {
-     "name":"Reference Compendiums and Challenges",
+     "name":"Reference Dex and Challenges",
      "component_id":"2.15",
-     "description":"Supplies reference catalogs for abilities and moves, daily challenge quests, and localization strings.",
+     "description":"Provides reference catalogs for moves and abilities, daily challenge quests, and localization strings.",
      "key_entities":[
       {
        "qualified_name":"pokemon_encounter.app.api.abilitydex.get_abilitydex",
@@ -3917,16 +4004,10 @@
        "reference_end_line":25
       },
       {
-       "qualified_name":"pokemon_encounter.app.api.movedex.get_movedex",
-       "reference_file":"pokemon_encounter/app/api/movedex.py",
-       "reference_start_line":21,
-       "reference_end_line":25
-      },
-      {
-       "qualified_name":"pokemon_encounter.app.api.i18n.get_catalog",
-       "reference_file":"pokemon_encounter/app/api/i18n.py",
-       "reference_start_line":16,
-       "reference_end_line":21
+       "qualified_name":"pokemon_encounter.app.api.challenges.start_challenge",
+       "reference_file":"pokemon_encounter/app/api/challenges.py",
+       "reference_start_line":29,
+       "reference_end_line":35
       }
      ],
      "source_cluster_ids":["2.0","2.6","2.9","2.12"],
@@ -3938,46 +4019,33 @@
    ],
    "components_relations":[
     {
-     "relation":"imports battle models",
-     "src_name":"Gym League and Training",
-     "dst_name":"Shared Battle Service",
+     "relation":"imports battle team schema from",
+     "src_name":"Trainer League Battles",
+     "dst_name":"Active Battle Sessions",
      "evidence":"",
      "src_id":"2.10",
      "dst_id":"2.13",
      "is_static":true,
-     "key_edges":[["lDxxB5BQU_an","cyaO85Nlc1NM","Receives the battle team configuration payload when initiating a trainer match"]]
+     "key_edges":[["lDxxB5BQU_an","cyaO85Nlc1NM","start_trainer_battle accepts BattleTeamIn to configure party line-up"]]
     },
     {
-     "relation":"imports battle models",
-     "src_name":"Player Versus Player Battles",
-     "dst_name":"Shared Battle Service",
+     "relation":"imports battle team schema from",
+     "src_name":"Player versus Player API",
+     "dst_name":"Active Battle Sessions",
      "evidence":"",
      "src_id":"2.11",
      "dst_id":"2.13",
      "is_static":true,
-     "key_edges":[["J7O_0o0BfBee","cyaO85Nlc1NM","Receives the battle team configuration payload when initiating a PVP challenge"]]
+     "key_edges":[["J7O_0o0BfBee","cyaO85Nlc1NM","challenge_user accepts BattleTeamIn to configure party line-up"]]
     }
    ]
   },
   {
-   "name":"Game Data Build Scripts",
+   "name":"Data Build Scripts",
    "component_id":"3",
-   "description":"Builds and synchronizes Pokemon catalog datasets, translations, learnsets, and UI assets from PokeAPI.",
-   "key_entities":[
-    {
-     "qualified_name":"scripts.build_ability_catalog.main",
-     "reference_file":"scripts/build_ability_catalog.py",
-     "reference_start_line":196,
-     "reference_end_line":211
-    },
-    {
-     "qualified_name":"scripts.build_ability_catalog.build",
-     "reference_file":"scripts/build_ability_catalog.py",
-     "reference_start_line":161,
-     "reference_end_line":193
-    }
-   ],
-   "source_cluster_ids":["66","67","68","69","70","71","72"],
+   "description":"Offline build and data scraping scripts generating Pokemon datasets, catalogs, and translations.",
+   "key_entities":[],
+   "source_cluster_ids":["67","68","69","70","71","72","73","74"],
    "can_expand":false,
    "file_methods":[
     "oT4sl59nZegs",
@@ -4019,9 +4087,9 @@
    "components_relations":[]
   },
   {
-   "name":"Container Startup Bootstrapper",
+   "name":"Container Entrypoint",
    "component_id":"4",
-   "description":"Validates environment variables and authentication configuration to bootstrap the Uvicorn web server process.",
+   "description":"Application container bootstrap script validating environment variables and launching the web server.",
    "key_entities":[
     {
      "qualified_name":"pokemon_encounter.entrypoint.main",
@@ -4030,19 +4098,13 @@
      "reference_end_line":105
     },
     {
-     "qualified_name":"pokemon_encounter.entrypoint.resolve_auth_mode",
-     "reference_file":"pokemon_encounter/entrypoint.py",
-     "reference_start_line":27,
-     "reference_end_line":31
-    },
-    {
      "qualified_name":"pokemon_encounter.entrypoint.config_problems",
      "reference_file":"pokemon_encounter/entrypoint.py",
      "reference_start_line":34,
      "reference_end_line":67
     }
    ],
-   "source_cluster_ids":["65"],
+   "source_cluster_ids":["66"],
    "can_expand":false,
    "file_methods":["4k6kBieylAHH","khYkQse4iKxl","MDmL72bT3SQA","mWyJNOEMYB23","zBq0YhfFbRXy","0X9IyDXELjKC"],
    "components":[],
@@ -4051,59 +4113,72 @@
  ],
  "components_relations":[
   {
-   "relation":"evaluates combatants and medicine",
-   "src_name":"Entity Lifecycle and World Management",
+   "relation":"constructs combatants and checks medicine catalogs",
+   "src_name":"Core Progression and State Storage",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"1.1",
    "dst_id":"1.2",
    "is_static":true,
    "key_edges":[
-    ["NBC4eVoqVPuE","zoaAYZ-3yvDB","Builds combatant models and inspects medicine catalogs for team healing"],
-    ["m8CeGNsv_ySi","ylDHaj8ZAk-Y","Translates autoheal messages for user notifications"]
+    ["NBC4eVoqVPuE","zoaAYZ-3yvDB","Constructs battle combatant models for team healing routines"],
+    ["lx71lm3f4rC7","aMGKMlzZMmF1","Looks up potion definitions for autohealing planning"]
    ]
   },
   {
-   "relation":"checks achievements and grants rewards",
-   "src_name":"Entity Lifecycle and World Management",
+   "relation":"evaluates milestones and awards rewards",
+   "src_name":"Core Progression and State Storage",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"1.1",
    "dst_id":"1.3",
    "is_static":true,
    "key_edges":[
-    ["5ZlS3jJZ3v9C","V0-mLskz_FMx","Grants rewards discovered by companion Pokémon"],
-    ["eTw0xsdmaAum","XtSWCIOdReyA","Checks milestone achievements during buddy walks and item usage"]
+    ["eTw0xsdmaAum","XtSWCIOdReyA","Verifies level 100 achievement after buddy walking steps are credited"],
+    ["5ZlS3jJZ3v9C","V0-mLskz_FMx","Grants find rewards discovered by the active buddy"]
    ]
   },
   {
-   "relation":"retrieves movesets and name lookups",
-   "src_name":"Entity Lifecycle and World Management",
-   "dst_name":"Move Catalog and Team Sharing",
+   "relation":"retrieves move sets and egg moves",
+   "src_name":"Core Progression and State Storage",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"1.1",
    "dst_id":"1.4",
    "is_static":true,
    "key_edges":[
-    ["eNYdhof7JXxd","YjmHb0LOaotn","Retrieves egg moves and movesets for newly hatched Pokémon"],
-    ["VMcBMniwjviR","MtMe9_luE1hX","Resolves localized ability names"]
+    ["CwY-JuNjELku","YjmHb0LOaotn","Fetches battle moveset during breeding inheritance resolution"],
+    ["esJAcWeyIjuu","szB8FUZXfxWl","Retrieves egg moves to pass onto hatched offspring"]
    ]
   },
   {
-   "relation":"queries database and manages economy",
+   "relation":"initializes ability seeding and descriptions",
+   "src_name":"Core Progression and State Storage",
+   "dst_name":"Passive Abilities and Battle Events",
+   "evidence":"",
+   "src_id":"1.1",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[
+    ["-MEtJ_JOSsut","fkgHnG3GqZ3v","Initializes background seeding of abilities on startup"],
+    ["JpiYhEGq5PQv","he7JF_1PWZ_J","Describes Pokémon ability details for trade summaries"]
+   ]
+  },
+  {
+   "relation":"queries database records and economy catalog",
    "src_name":"Combat and Encounter Engine",
-   "dst_name":"Entity Lifecycle and World Management",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"1.2",
    "dst_id":"1.1",
    "is_static":true,
    "key_edges":[
-    ["P03sE1XHW-5E","bcZp-1qw6SKH","Purchases capture items from the economy catalog"],
-    ["xb3CmZtw6N8b","PAtlnfdo9sJX","Queries database for Pokédex data and evolution records"]
+    ["P03sE1XHW-5E","k3PtKnIMXMOQ","Checks item buyability in catalog for auto-catch ball purchases"],
+    ["bGbtrdViHvl3","kWY6G5OSr4nI","Queries best owned IV total from database"]
    ]
   },
   {
-   "relation":"updates achievements from battle results",
+   "relation":"triggers achievement checks and experience sharing",
    "src_name":"Combat and Encounter Engine",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
@@ -4111,63 +4186,61 @@
    "dst_id":"1.3",
    "is_static":true,
    "key_edges":[
-    ["A6fd5rlBnQs1","XtSWCIOdReyA","Checks level cap achievements upon winning battles"],
-    ["emG_ZFTJRR7y","GT5UP8pBwjpy","Checks exp share achievement status during battle victory rewards"]
+    ["emG_ZFTJRR7y","GT5UP8pBwjpy","Shares battle experience across team based on achievement unlocks"],
+    ["A6fd5rlBnQs1","XtSWCIOdReyA","Checks level milestones upon winning a battle"]
    ]
   },
   {
-   "relation":"queries move data and damage stats",
+   "relation":"resolves combat movesets and move details",
    "src_name":"Combat and Encounter Engine",
-   "dst_name":"Move Catalog and Team Sharing",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"1.2",
    "dst_id":"1.4",
    "is_static":true,
    "key_edges":[
-    ["480jPtUzyll7","YjmHb0LOaotn","Populates combatant movesets for battle initialization"],
-    ["8W0hpxTXcHjj","tl0dGEUw0Vg6","Fetches move damage data to select optimal battle tactics"]
+    ["8W0hpxTXcHjj","tl0dGEUw0Vg6","Retrieves move properties to determine super-effective choices"],
+    ["480jPtUzyll7","YjmHb0LOaotn","Populates combatant moveset during combat initialization"]
    ]
   },
   {
-   "relation":"triggers battle event notifications",
+   "relation":"dispatches battle events and triggers abilities",
    "src_name":"Combat and Encounter Engine",
-   "dst_name":"Battle Ability and Event Triggers",
+   "dst_name":"Passive Abilities and Battle Events",
    "evidence":"",
    "src_id":"1.2",
    "dst_id":"1.5",
    "is_static":true,
    "key_edges":[
-    ["yBp472QWfzY0","UCcQb3JP-5Yz","dispatches battle event hooks for move outcomes"],
-    ["HqCVdzdMd2n9","UCcQb3JP-5Yz","Emits battle events to calculate ability modifiers and status blocks"],
-    ["JEp8cAVhX_hN","UCcQb3JP-5Yz","Emits battle events to apply ability defense multipliers"]
+    ["HqCVdzdMd2n9","UCcQb3JP-5Yz","Emits battle event when an ability blocks status application"],
+    ["xnsDIzaFBlje","UCcQb3JP-5Yz","Emits battle event to evaluate damage multiplier abilities"]
    ]
   },
   {
-   "relation":"triggers encounter catch workflows",
+   "relation":"calls catch logic",
    "src_name":"Combat and Encounter Engine",
-   "dst_name":"Wild Encounter Encounters",
+   "dst_name":"Wild Encounter API",
    "evidence":"",
    "src_id":"1.2",
    "dst_id":"2.6",
    "is_static":true,
-   "key_edges":[
-    ["ewPdwHIx3Kr-","VJZ-pRlmlURP","Completes encounter capture flow upon meeting automation rule criteria."],
-    ["JKg0JOw5o6Y5","WTeNwvoldjLJ","Consumes an item from player inventory during automated capture logic."],
-    ["ZQ1ov9AkMqQw","WTeNwvoldjLJ","Uses Poke Balls during in-battle capture attempts."]
-   ]
+   "key_edges":[["ewPdwHIx3Kr-","VJZ-pRlmlURP","Automated rules execute catch actions via API encounter helpers"]]
   },
   {
-   "relation":"queries database and user settings",
+   "relation":"persists progression and queries player records",
    "src_name":"Trainer Progression and Challenges",
-   "dst_name":"Entity Lifecycle and World Management",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"1.3",
    "dst_id":"1.1",
    "is_static":true,
-   "key_edges":[["XtSWCIOdReyA","9X3QEz1SNmJ-","persists achievement progress into the database"]]
+   "key_edges":[
+    ["RT-qLBOUQqMG","50YEdJijlA7l","Queries application settings from database for generation definitions"],
+    ["9Sh8D9S0ViTp","kWY6G5OSr4nI","Queries player database records for daily login streaks"]
+   ]
   },
   {
-   "relation":"localizes strings and coordinates PvP challenges",
+   "relation":"loads PvP team snapshots and translates text",
    "src_name":"Trainer Progression and Challenges",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
@@ -4175,110 +4248,132 @@
    "dst_id":"1.2",
    "is_static":true,
    "key_edges":[
-    ["caOU5qYLKeAz","azwMTqQug4TU","Fetches ongoing PvP battle summaries for quest overviews"],
-    ["ugTw8ZbPa8Be","ylDHaj8ZAk-Y","Translates achievement descriptions"]
+    ["ugTw8ZbPa8Be","ylDHaj8ZAk-Y","Localizes achievement text definitions"],
+    ["CH1TInHYSyzx","GJ9-5I0NH8a1","Obtains combatant snapshots for user challenge team rendering"]
    ]
   },
   {
-   "relation":"inspects move details and gym TMs",
+   "relation":"configures challenge movesets and rewards TMs",
    "src_name":"Trainer Progression and Challenges",
-   "dst_name":"Move Catalog and Team Sharing",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"1.3",
    "dst_id":"1.4",
    "is_static":true,
    "key_edges":[
-    ["SikXQGE1IzTV","ifAUGlwtPQJs","Retrieves gym reward TM configurations"],
-    ["PUiCVBPwIBfU","WP-4uG-coNd9","Looks up move details for trainer battle previews"]
+    ["4V7axSFcXGtY","YjmHb0LOaotn","Fills challenge trainer movesets with legal moves"],
+    ["SikXQGE1IzTV","ifAUGlwtPQJs","Looks up TM rewards awarded for gym completions"]
    ]
   },
   {
-   "relation":"queries database for learnsets and species",
-   "src_name":"Move Catalog and Team Sharing",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries species metadata and lock settings",
+   "src_name":"Move Sets and Team Configuration",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"1.4",
    "dst_id":"1.1",
    "is_static":true,
-   "key_edges":[["3X_VzrCQo7ES","kWY6G5OSr4nI","queries database to verify Pokémon learnsets"]]
+   "key_edges":[
+    ["J_dEjcfLkpej","5ykJPOSoqAPI","Fetches display name for species when decoding team formats"],
+    ["MykpV4ZdlaQB","OrP3B7P4PspL","Checks player move lock status in database for TM allowance"]
+   ]
   },
   {
-   "relation":"resolves item attributes and localized text",
-   "src_name":"Move Catalog and Team Sharing",
+   "relation":"resolves held items and localized strings",
+   "src_name":"Move Sets and Team Configuration",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"1.4",
    "dst_id":"1.2",
    "is_static":true,
    "key_edges":[
-    ["ynygMz2pEJW6","ylDHaj8ZAk-Y","translates TM labels into the active language"],
-    ["fV8L4NEjqcQB","hRc7IfNPxPh-","Retrieves held item definitions for team encoding"],
-    ["Bo0ARoKD26Jk","ylDHaj8ZAk-Y","Translates TM descriptions"]
+    ["5kkDr10WnyeQ","D5azOUx1T8Lx","Retrieves held item labels for team display formatting"],
+    ["ynygMz2pEJW6","ylDHaj8ZAk-Y","Translates localized names for TM items"]
    ]
   },
   {
-   "relation":"verifies generational move limits",
-   "src_name":"Move Catalog and Team Sharing",
+   "relation":"verifies generation unlocked moves",
+   "src_name":"Move Sets and Team Configuration",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"1.4",
    "dst_id":"1.3",
    "is_static":true,
-   "key_edges":[["MykpV4ZdlaQB","aaxP1Q9YR-MB","checks generation unlocked restrictions for technical machines"]]
+   "key_edges":[["MykpV4ZdlaQB","aaxP1Q9YR-MB","Inspects unlocked generations to validate TM availability"]]
   },
   {
-   "relation":"resolves ability metadata and labels",
-   "src_name":"Battle Ability and Event Triggers",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"resolves ability labels",
+   "src_name":"Move Sets and Team Configuration",
+   "dst_name":"Passive Abilities and Battle Events",
+   "evidence":"",
+   "src_id":"1.4",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[["Kaj0FwE4m8OE","VMcBMniwjviR","Fetches localized label for ability during team code formatting"]]
+  },
+  {
+   "relation":"persists seeded abilities in database",
+   "src_name":"Passive Abilities and Battle Events",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"1.5",
    "dst_id":"1.1",
    "is_static":true,
    "key_edges":[
-    ["V1sMDKhRVg2k","6rLwopYVfKJ1","Fetches ability records for battle event listeners"],
-    ["_vBC8OEuADJw","VMcBMniwjviR","Resolves ability names for event handlers"]
+    ["-M9nn3x9NL43","9X3QEz1SNmJ-","Writes newly seeded ability rows into the database"],
+    ["rtIa1g2e7CiX","IacYUKud8kSS","Checks if PokeAPI endpoint is reachable before database seed"]
    ]
   },
   {
-   "relation":"modifies battle stats and combatant status",
-   "src_name":"Battle Ability and Event Triggers",
+   "relation":"applies combat stat changes and healing",
+   "src_name":"Passive Abilities and Battle Events",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"1.5",
    "dst_id":"1.2",
    "is_static":true,
    "key_edges":[
-    ["sZ8sL7rpcHD7","kqN3w93R9Tcc","Modifies combatant stats based on active ability effects"],
-    ["sZ8sL7rpcHD7","WqpFzwwUez1j","Heals combatants when absorption abilities trigger"]
+    ["sZ8sL7rpcHD7","WqpFzwwUez1j","Applies healing in battle when an absorb ability activates"],
+    ["y8NGjqYYgF8p","UWZ1SSHsEZjL","Reads stat name during ability-triggered stat drop blocking"]
    ]
   },
   {
-   "relation":"persists user credentials and accounts",
-   "src_name":"Authentication and Administration",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"looks up ability name translations",
+   "src_name":"Passive Abilities and Battle Events",
+   "dst_name":"Move Sets and Team Configuration",
+   "evidence":"",
+   "src_id":"1.5",
+   "dst_id":"1.4",
+   "is_static":true,
+   "key_edges":[["VMcBMniwjviR","MtMe9_luE1hX","Looks up translated names in localized name tables"]]
+  },
+  {
+   "relation":"persists and retrieves user credentials",
+   "src_name":"User Authentication and Administration",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"1.6",
    "dst_id":"1.1",
    "is_static":true,
-   "key_edges":[["nGGLXgB2KMKk","xvyscNOYvpFa","Upserts authenticated user records in the database"]]
+   "key_edges":[["nGGLXgB2KMKk","xvyscNOYvpFa","Persists authenticated user record into database"]]
   },
   {
-   "relation":"configures localized request contexts",
-   "src_name":"Authentication and Administration",
+   "relation":"applies request language and localization",
+   "src_name":"User Authentication and Administration",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"1.6",
    "dst_id":"1.2",
    "is_static":true,
    "key_edges":[
-    ["aeVuvcLgDVaL","KDdkbeQVFvJ2","Sets request language context for administrative endpoints"],
-    ["nGGLXgB2KMKk","mV_Rag_M0-gX","Extracts user accept language header for localized responses"]
+    ["aeVuvcLgDVaL","KDdkbeQVFvJ2","Sets localized request language for administrative endpoints"],
+    ["nGGLXgB2KMKk","mV_Rag_M0-gX","Parses accept language headers for user session localization"]
    ]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Administrative Operations API",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.1",
    "dst_id":"1.1",
@@ -4286,8 +4381,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Administrative Operations API",
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.1",
@@ -4296,8 +4391,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Administrative Operations API",
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.1",
@@ -4306,9 +4401,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Administrative Operations API",
-   "dst_name":"Move Catalog and Team Sharing",
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"2.1",
    "dst_id":"1.4",
@@ -4316,9 +4411,19 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Administrative Operations API",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
+   "dst_name":"Passive Abilities and Battle Events",
+   "evidence":"",
+   "src_id":"2.1",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"queries domain logic",
+   "src_name":"Admin Panel API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.1",
    "dst_id":"1.6",
@@ -4326,8 +4431,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Gym League and Training",
+   "relation":"queries domain logic",
+   "src_name":"Trainer League Battles",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.10",
@@ -4336,9 +4441,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Gym League and Training",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Trainer League Battles",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.10",
    "dst_id":"1.6",
@@ -4346,18 +4451,18 @@
    "key_edges":[]
   },
   {
-   "relation":"imports battle models",
-   "src_name":"Gym League and Training",
-   "dst_name":"Shared Battle Service",
+   "relation":"imports battle team schema from",
+   "src_name":"Trainer League Battles",
+   "dst_name":"Active Battle Sessions",
    "evidence":"",
    "src_id":"2.10",
    "dst_id":"2.13",
    "is_static":true,
-   "key_edges":[["lDxxB5BQU_an","cyaO85Nlc1NM","Receives the battle team configuration payload when initiating a trainer match"]]
+   "key_edges":[["lDxxB5BQU_an","cyaO85Nlc1NM","start_trainer_battle accepts BattleTeamIn to configure party line-up"]]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Player Versus Player Battles",
+   "relation":"queries domain logic",
+   "src_name":"Player versus Player API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.11",
@@ -4366,9 +4471,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Player Versus Player Battles",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Player versus Player API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.11",
    "dst_id":"1.6",
@@ -4376,19 +4481,19 @@
    "key_edges":[]
   },
   {
-   "relation":"imports battle models",
-   "src_name":"Player Versus Player Battles",
-   "dst_name":"Shared Battle Service",
+   "relation":"imports battle team schema from",
+   "src_name":"Player versus Player API",
+   "dst_name":"Active Battle Sessions",
    "evidence":"",
    "src_id":"2.11",
    "dst_id":"2.13",
    "is_static":true,
-   "key_edges":[["J7O_0o0BfBee","cyaO85Nlc1NM","Receives the battle team configuration payload when initiating a PVP challenge"]]
+   "key_edges":[["J7O_0o0BfBee","cyaO85Nlc1NM","challenge_user accepts BattleTeamIn to configure party line-up"]]
   },
   {
-   "relation":"delegates requests to core services",
-   "src_name":"In Game Item Shop",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Item Shop API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.12",
    "dst_id":"1.1",
@@ -4396,8 +4501,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"In Game Item Shop",
+   "relation":"queries domain logic",
+   "src_name":"Item Shop API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.12",
@@ -4406,8 +4511,8 @@
    "key_edges":[]
   },
   {
-   "relation":"delegates requests to core services",
-   "src_name":"In Game Item Shop",
+   "relation":"queries domain logic",
+   "src_name":"Item Shop API",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.12",
@@ -4416,9 +4521,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"In Game Item Shop",
-   "dst_name":"Move Catalog and Team Sharing",
+   "relation":"queries domain logic",
+   "src_name":"Item Shop API",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"2.12",
    "dst_id":"1.4",
@@ -4426,9 +4531,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"In Game Item Shop",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Item Shop API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.12",
    "dst_id":"1.6",
@@ -4436,9 +4541,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Shared Battle Service",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Active Battle Sessions",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.13",
    "dst_id":"1.1",
@@ -4446,8 +4551,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Shared Battle Service",
+   "relation":"queries domain logic",
+   "src_name":"Active Battle Sessions",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.13",
@@ -4456,8 +4561,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Shared Battle Service",
+   "relation":"queries domain logic",
+   "src_name":"Active Battle Sessions",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.13",
@@ -4466,9 +4571,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Shared Battle Service",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Active Battle Sessions",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.13",
    "dst_id":"1.6",
@@ -4476,9 +4581,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Buddy Companion System",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Buddy Pokemon System",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.14",
    "dst_id":"1.1",
@@ -4486,8 +4591,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Buddy Companion System",
+   "relation":"queries domain logic",
+   "src_name":"Buddy Pokemon System",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.14",
@@ -4496,9 +4601,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Buddy Companion System",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Buddy Pokemon System",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.14",
    "dst_id":"1.6",
@@ -4506,21 +4611,18 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Reference Compendiums and Challenges",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.15",
    "dst_id":"1.1",
    "is_static":true,
-   "key_edges":[
-    ["_p0lW1_U7uX0","fU_POSzDN-0Q","Queries ability catalogs to serve abilitydex API requests."],
-    ["_p0lW1_U7uX0","kWY6G5OSr4nI","Executes database queries to fetch data for API responses."]
-   ]
+   "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Reference Compendiums and Challenges",
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.15",
@@ -4529,8 +4631,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Reference Compendiums and Challenges",
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.15",
@@ -4539,9 +4641,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Reference Compendiums and Challenges",
-   "dst_name":"Move Catalog and Team Sharing",
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"2.15",
    "dst_id":"1.4",
@@ -4549,19 +4651,29 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Reference Compendiums and Challenges",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
+   "dst_name":"Passive Abilities and Battle Events",
+   "evidence":"",
+   "src_id":"2.15",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[["_p0lW1_U7uX0","fU_POSzDN-0Q","API routers invoke core domain services, ability queries, and database persistence"]]
+  },
+  {
+   "relation":"queries domain logic",
+   "src_name":"Reference Dex and Challenges",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.15",
    "dst_id":"1.6",
    "is_static":true,
-   "key_edges":[["_p0lW1_U7uX0","nGGLXgB2KMKk","Validates authentication credentials for API requests."]]
+   "key_edges":[]
   },
   {
-   "relation":"invokes core game logic and storage",
-   "src_name":"Pokemon Team Roster Management",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Team and Pokedex Management",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.2",
    "dst_id":"1.1",
@@ -4569,8 +4681,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Pokemon Team Roster Management",
+   "relation":"queries domain logic",
+   "src_name":"Team and Pokedex Management",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.2",
@@ -4579,9 +4691,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Pokemon Team Roster Management",
-   "dst_name":"Move Catalog and Team Sharing",
+   "relation":"queries domain logic",
+   "src_name":"Team and Pokedex Management",
+   "dst_name":"Move Sets and Team Configuration",
    "evidence":"",
    "src_id":"2.2",
    "dst_id":"1.4",
@@ -4589,9 +4701,19 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Pokemon Team Roster Management",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Team and Pokedex Management",
+   "dst_name":"Passive Abilities and Battle Events",
+   "evidence":"",
+   "src_id":"2.2",
+   "dst_id":"1.5",
+   "is_static":true,
+   "key_edges":[]
+  },
+  {
+   "relation":"queries domain logic",
+   "src_name":"Team and Pokedex Management",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.2",
    "dst_id":"1.6",
@@ -4599,9 +4721,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Game Settings Configuration",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Trigger and Settings Configuration",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.3",
    "dst_id":"1.1",
@@ -4609,8 +4731,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Game Settings Configuration",
+   "relation":"queries domain logic",
+   "src_name":"Trigger and Settings Configuration",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.3",
@@ -4619,9 +4741,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Game Settings Configuration",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Trigger and Settings Configuration",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.3",
    "dst_id":"1.6",
@@ -4629,9 +4751,9 @@
    "key_edges":[]
   },
   {
-   "relation":"delegates requests to core services",
-   "src_name":"User Profile Management",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"User Account Management",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.4",
    "dst_id":"1.1",
@@ -4639,8 +4761,8 @@
    "key_edges":[]
   },
   {
-   "relation":"delegates requests to core services",
-   "src_name":"User Profile Management",
+   "relation":"queries domain logic",
+   "src_name":"User Account Management",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.4",
@@ -4649,8 +4771,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"User Profile Management",
+   "relation":"queries domain logic",
+   "src_name":"User Account Management",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.4",
@@ -4659,9 +4781,9 @@
    "key_edges":[]
   },
   {
-   "relation":"delegates requests to core services",
-   "src_name":"User Profile Management",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"User Account Management",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.4",
    "dst_id":"1.6",
@@ -4669,9 +4791,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Authentication and Session Management",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Authentication and Session API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.5",
    "dst_id":"1.1",
@@ -4679,8 +4801,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Authentication and Session Management",
+   "relation":"queries domain logic",
+   "src_name":"Authentication and Session API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.5",
@@ -4689,9 +4811,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Authentication and Session Management",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Authentication and Session API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.5",
    "dst_id":"1.6",
@@ -4699,9 +4821,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Wild Encounter Encounters",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Wild Encounter API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.6",
    "dst_id":"1.1",
@@ -4709,8 +4831,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Wild Encounter Encounters",
+   "relation":"queries domain logic",
+   "src_name":"Wild Encounter API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.6",
@@ -4719,8 +4841,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Wild Encounter Encounters",
+   "relation":"queries domain logic",
+   "src_name":"Wild Encounter API",
    "dst_name":"Trainer Progression and Challenges",
    "evidence":"",
    "src_id":"2.6",
@@ -4729,9 +4851,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Wild Encounter Encounters",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Wild Encounter API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.6",
    "dst_id":"1.6",
@@ -4739,8 +4861,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Automated Catch Rules",
+   "relation":"queries domain logic",
+   "src_name":"Encounter Automation Rules",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.7",
@@ -4749,9 +4871,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Automated Catch Rules",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Encounter Automation Rules",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.7",
    "dst_id":"1.6",
@@ -4759,9 +4881,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Player Trading System",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Player Trading API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.8",
    "dst_id":"1.1",
@@ -4769,9 +4891,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Player Trading System",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Player Trading API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.8",
    "dst_id":"1.6",
@@ -4779,9 +4901,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Daycare Breeding Service",
-   "dst_name":"Entity Lifecycle and World Management",
+   "relation":"queries domain logic",
+   "src_name":"Daycare and Breeding API",
+   "dst_name":"Core Progression and State Storage",
    "evidence":"",
    "src_id":"2.9",
    "dst_id":"1.1",
@@ -4789,8 +4911,8 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Daycare Breeding Service",
+   "relation":"queries domain logic",
+   "src_name":"Daycare and Breeding API",
    "dst_name":"Combat and Encounter Engine",
    "evidence":"",
    "src_id":"2.9",
@@ -4799,9 +4921,9 @@
    "key_edges":[]
   },
   {
-   "relation":"dispatches requests to game logic",
-   "src_name":"Daycare Breeding Service",
-   "dst_name":"Authentication and Administration",
+   "relation":"queries domain logic",
+   "src_name":"Daycare and Breeding API",
+   "dst_name":"User Authentication and Administration",
    "evidence":"",
    "src_id":"2.9",
    "dst_id":"1.6",
@@ -4810,8 +4932,12 @@
   }
  ],
  "edges":[
+  ["ANjqpgoXdN6b","kWY6G5OSr4nI",[[183,15]]],
+  ["-M9nn3x9NL43","9X3QEz1SNmJ-",[[153,13]]],
+  ["rtIa1g2e7CiX","IacYUKud8kSS",[[255,22]]],
   ["VMcBMniwjviR","MtMe9_luE1hX",[[105,29]]],
-  ["_vBC8OEuADJw","VMcBMniwjviR",[[19,22]]],
+  ["XMyQ3xCZHc4r","PAtlnfdo9sJX",[[176,14]]],
+  ["19muhTRU3zds","AJ1zM8ledBDK",[[220,12]]],
   ["sZ8sL7rpcHD7","WqpFzwwUez1j",[[240,25]]],
   ["sZ8sL7rpcHD7","kqN3w93R9Tcc",[[244,16]]],
   ["y8NGjqYYgF8p","UWZ1SSHsEZjL",[[152,53]]],
@@ -4869,116 +4995,116 @@
   ["_p0lW1_U7uX0","VH4nLedvAzDM",[[51,42]]],
   ["_p0lW1_U7uX0","nGGLXgB2KMKk",[[22,49]]],
   ["_p0lW1_U7uX0","kWY6G5OSr4nI",[[25,19],[39,23]]],
-  ["APf4-yPhej3L","Yzr8ysyDOWxf",[[299,33]]],
-  ["APf4-yPhej3L","7LpWOn0Nh1k6",[[303,62],[305,62]]],
-  ["uhQg1M2zel1y","7LpWOn0Nh1k6",[[260,58]]],
-  ["JjTsF8pOhW6E","7LpWOn0Nh1k6",[[248,58]]],
-  ["w1DLuPmeGTyN","7LpWOn0Nh1k6",[[368,58],[378,33],[386,66],[390,58]]],
-  ["fPJib5XfUB0X","7LpWOn0Nh1k6",[[1106,62],[1122,42]]],
-  ["g0NDP34R76Rk","F06G2Athh3Tj",[[327,18]]],
-  ["g0NDP34R76Rk","xmXVKqH1tAWc",[[343,25]]],
-  ["g0NDP34R76Rk","dc8EPgVRmoBH",[[328,19]]],
-  ["g0NDP34R76Rk","OgYtKa3jVnCE",[[340,42]]],
-  ["ewmrdJ2qZDgz","kWY6G5OSr4nI",[[351,39]]],
-  ["LusxZ6g-xEgZ","I-baGMyGdtek",[[453,21]]],
-  ["ynmK-a0iejEt","OgYtKa3jVnCE",[[321,29]]],
-  ["32hFB4bcdUy4","fU_POSzDN-0Q",[[311,29]]],
-  ["32hFB4bcdUy4","PAtlnfdo9sJX",[[311,45]]],
-  ["-f1XMLJ0qu34","MBxU53DNyWCW",[[290,34]]],
-  ["IjRNUB2bMNl3","AJ1zM8ledBDK",[[458,8]]],
-  ["Ctt1otZNw2Fz","7zxoR_YaBQ_7",[[276,19]]],
-  ["LYB_M77Uz9nO","7LpWOn0Nh1k6",[[267,62],[269,62]]],
-  ["hNjUrgZyl-UD","PAtlnfdo9sJX",[[229,14]]],
-  ["hNjUrgZyl-UD","7LpWOn0Nh1k6",[[231,58]]],
-  ["SMdb45ecpZzu","kWY6G5OSr4nI",[[1098,21]]],
-  ["XrgZ4s0jkCqN","7LpWOn0Nh1k6",[[1086,58]]],
-  ["898qAKO51jIg","9X3QEz1SNmJ-",[[1071,13]]],
-  ["nhWKpRiTdSG4","7LpWOn0Nh1k6",[[1131,58],[1134,58]]],
-  ["W3bj5LW0tgtS","9X3QEz1SNmJ-",[[1140,17]]],
-  ["W3bj5LW0tgtS","7LpWOn0Nh1k6",[[1144,58]]],
-  ["hTXX0u0XNVML","bv-hVVDBOP4R",[[1025,41]]],
-  ["hTXX0u0XNVML","ugTw8ZbPa8Be",[[1017,49]]],
-  ["hTXX0u0XNVML","zpKCja1whA9j",[[1027,41]]],
-  ["hTXX0u0XNVML","9X3QEz1SNmJ-",[[1029,21]]],
-  ["hTXX0u0XNVML","hZEbHzYCrfaj",[[1017,64]]],
-  ["hTXX0u0XNVML","7LpWOn0Nh1k6",[[1020,58]]],
-  ["XoE61hFxWMKU","JGDKTyhFWkt9",[[659,18]]],
-  ["7jLNArCySUFN","PAtlnfdo9sJX",[[215,18]]],
-  ["7jLNArCySUFN","7LpWOn0Nh1k6",[[217,58]]],
-  ["UMaemC6pc3WT","WQNoSNHVhEDi",[[222,15]]],
-  ["UMaemC6pc3WT","7LpWOn0Nh1k6",[[224,58]]],
-  ["2dItB4s6l8wM","aWevIG-P0-W2",[[243,40]]],
-  ["OuIkd8dJ2FKp","9X3QEz1SNmJ-",[[986,13]]],
-  ["OuIkd8dJ2FKp","kWY6G5OSr4nI",[[981,44],[984,23]]],
-  ["6oOJUPkTAxwb","QKCTu5fqNpz9",[[1413,42]]],
-  ["6oOJUPkTAxwb","2uasKfLGizas",[[1413,19]]],
-  ["3IpzaU5ewJdB","ugTw8ZbPa8Be",[[1011,31]]],
-  ["3IpzaU5ewJdB","QFjUqTFLuLlW",[[1008,25]]],
-  ["3IpzaU5ewJdB","aeVuvcLgDVaL",[[1003,59]]],
-  ["3IpzaU5ewJdB","OXC4x8lpMO4_",[[1011,72]]],
-  ["7ZKLgymADdTl","kWY6G5OSr4nI",[[917,15]]],
-  ["wmpQPKMqlKPf","kWY6G5OSr4nI",[[817,23],[825,23],[831,20]]],
-  ["AIyXzKXlPjP1","MBxU53DNyWCW",[[775,20]]],
-  ["AIyXzKXlPjP1","AJ1zM8ledBDK",[[766,19]]],
-  ["AIyXzKXlPjP1","TzR0NgMpgu4h",[[779,24]]],
-  ["AIyXzKXlPjP1","eyvupzcEeHpj",[[764,21]]],
-  ["AIyXzKXlPjP1","AlVG4yu7HyCA",[[761,28]]],
-  ["mjZu_XVYCoMD","Y_w_wl7E1kKj",[[808,44]]],
-  ["mjZu_XVYCoMD","kWY6G5OSr4nI",[[796,15]]],
-  ["VRXSZMM7Bo3C","fU_POSzDN-0Q",[[506,44]]],
-  ["VRXSZMM7Bo3C","SqJzhnLIrBqp",[[513,37]]],
-  ["VRXSZMM7Bo3C","50YEdJijlA7l",[[478,28]]],
-  ["VRXSZMM7Bo3C","kWY6G5OSr4nI",[[481,39]]],
-  ["VRXSZMM7Bo3C","bcZp-1qw6SKH",[[479,23]]],
-  ["VRXSZMM7Bo3C","Yzr8ysyDOWxf",[[512,45]]],
-  ["VRXSZMM7Bo3C","x9freGIKQvW9",[[510,45]]],
-  ["VRXSZMM7Bo3C","1nwAyNhC10kI",[[502,42]]],
-  ["zKoI_GwugAT4","F06G2Athh3Tj",[[1293,22]]],
-  ["zKoI_GwugAT4","MBxU53DNyWCW",[[1308,33]]],
-  ["zKoI_GwugAT4","9X3QEz1SNmJ-",[[1372,13]]],
-  ["zKoI_GwugAT4","dc8EPgVRmoBH",[[1295,23]]],
-  ["zKoI_GwugAT4","hRc7IfNPxPh-",[[1338,44]]],
-  ["zKoI_GwugAT4","7LpWOn0Nh1k6",[[1334,62],[1339,62],[1345,62],[1347,62]]],
-  ["zKoI_GwugAT4","1nwAyNhC10kI",[[1343,64]]],
-  ["WJJg7T7HcQ-u","Y_w_wl7E1kKj",[[847,65]]],
-  ["WJJg7T7HcQ-u","AJ1zM8ledBDK",[[859,8]]],
-  ["WJJg7T7HcQ-u","WQNoSNHVhEDi",[[856,40],[862,36]]],
-  ["WJJg7T7HcQ-u","7LpWOn0Nh1k6",[[848,58],[853,42]]],
-  ["O1D-xLCE5jNF","7LpWOn0Nh1k6",[[550,58]]],
-  ["O1D-xLCE5jNF","rLkPi4Vm1LT_",[[548,21]]],
-  ["npK-iPlGYfuk","9X3QEz1SNmJ-",[[1220,13]]],
-  ["npK-iPlGYfuk","7LpWOn0Nh1k6",[[1219,58],[1224,58]]],
-  ["smPAarPVzc8a","7LpWOn0Nh1k6",[[1204,58]]],
-  ["U-OqDR60xjMj","kWY6G5OSr4nI",[[1174,20]]],
-  ["U-OqDR60xjMj","PAtlnfdo9sJX",[[1173,21]]],
-  ["GWZOeNJHedlX","PAtlnfdo9sJX",[[1153,21]]],
-  ["WcyCcsdjo1uM","7LpWOn0Nh1k6",[[1194,58]]],
-  ["vnk175AFm6tI","9X3QEz1SNmJ-",[[1400,13]]],
-  ["_If6l089rQhz","qPVS5Lw6aloV",[[704,16]]],
-  ["_If6l089rQhz","7LpWOn0Nh1k6",[[700,62]]],
-  ["SSjJRbbKdAko","9X3QEz1SNmJ-",[[874,13]]],
-  ["rnE97xSBCZon","kWY6G5OSr4nI",[[524,19],[526,19],[530,19]]],
-  ["wT7PGmXQgm2s","9X3QEz1SNmJ-",[[967,13]]],
-  ["wT7PGmXQgm2s","PAtlnfdo9sJX",[[970,37]]],
-  ["9t02d3kzu2y2","AJ1zM8ledBDK",[[897,12],[901,12]]],
-  ["9t02d3kzu2y2","7LpWOn0Nh1k6",[[894,42]]],
-  ["kRcmLjxI_Cd6","aeVuvcLgDVaL",[[713,63]]],
-  ["kRcmLjxI_Cd6","AJ1zM8ledBDK",[[742,8]]],
-  ["kRcmLjxI_Cd6","PAtlnfdo9sJX",[[740,14]]],
-  ["kRcmLjxI_Cd6","7LpWOn0Nh1k6",[[732,25]]],
-  ["kRcmLjxI_Cd6","86kbo3P7pCYT",[[737,26]]],
-  ["1P6bAgo6YZNj","he7JF_1PWZ_J",[[623,30]]],
-  ["1P6bAgo6YZNj","kWY6G5OSr4nI",[[578,23],[590,21],[626,27],[632,22]]],
-  ["1P6bAgo6YZNj","PAtlnfdo9sJX",[[637,25],[640,29]]],
-  ["1P6bAgo6YZNj","rsDmYdYW-ZgG",[[604,34]]],
-  ["1P6bAgo6YZNj","TbmjruI104G2",[[608,28]]],
-  ["1P6bAgo6YZNj","efpnc1dnKN_Z",[[598,35]]],
-  ["1P6bAgo6YZNj","2Cpn2ZzDBAHh",[[566,19]]],
-  ["1P6bAgo6YZNj","nDFTueVhRVXe",[[567,26]]],
-  ["1P6bAgo6YZNj","hDX_XcrF8rWF",[[568,30]]],
-  ["1P6bAgo6YZNj","flBGZqVcvCGV",[[575,20],[577,15]]],
-  ["wUihrUd8m0WR","PAtlnfdo9sJX",[[571,19]]],
-  ["nwXEJfuCWQqH","9X3QEz1SNmJ-",[[1243,13]]],
+  ["APf4-yPhej3L","Yzr8ysyDOWxf",[[300,33]]],
+  ["APf4-yPhej3L","7LpWOn0Nh1k6",[[304,62],[306,62]]],
+  ["uhQg1M2zel1y","7LpWOn0Nh1k6",[[261,58]]],
+  ["JjTsF8pOhW6E","7LpWOn0Nh1k6",[[249,58]]],
+  ["w1DLuPmeGTyN","7LpWOn0Nh1k6",[[369,58],[379,33],[387,66],[391,58]]],
+  ["fPJib5XfUB0X","7LpWOn0Nh1k6",[[1108,62],[1124,42]]],
+  ["g0NDP34R76Rk","F06G2Athh3Tj",[[328,18]]],
+  ["g0NDP34R76Rk","xmXVKqH1tAWc",[[344,25]]],
+  ["g0NDP34R76Rk","dc8EPgVRmoBH",[[329,19]]],
+  ["g0NDP34R76Rk","OgYtKa3jVnCE",[[341,42]]],
+  ["ewmrdJ2qZDgz","kWY6G5OSr4nI",[[352,39]]],
+  ["LusxZ6g-xEgZ","I-baGMyGdtek",[[454,21]]],
+  ["ynmK-a0iejEt","OgYtKa3jVnCE",[[322,29]]],
+  ["32hFB4bcdUy4","fU_POSzDN-0Q",[[312,29]]],
+  ["32hFB4bcdUy4","PAtlnfdo9sJX",[[312,45]]],
+  ["-f1XMLJ0qu34","MBxU53DNyWCW",[[291,34]]],
+  ["IjRNUB2bMNl3","AJ1zM8ledBDK",[[459,8]]],
+  ["Ctt1otZNw2Fz","7zxoR_YaBQ_7",[[277,19]]],
+  ["LYB_M77Uz9nO","7LpWOn0Nh1k6",[[268,62],[270,62]]],
+  ["hNjUrgZyl-UD","PAtlnfdo9sJX",[[230,14]]],
+  ["hNjUrgZyl-UD","7LpWOn0Nh1k6",[[232,58]]],
+  ["SMdb45ecpZzu","kWY6G5OSr4nI",[[1100,21]]],
+  ["XrgZ4s0jkCqN","7LpWOn0Nh1k6",[[1088,58]]],
+  ["898qAKO51jIg","9X3QEz1SNmJ-",[[1073,13]]],
+  ["nhWKpRiTdSG4","7LpWOn0Nh1k6",[[1133,58],[1136,58]]],
+  ["W3bj5LW0tgtS","9X3QEz1SNmJ-",[[1142,17]]],
+  ["W3bj5LW0tgtS","7LpWOn0Nh1k6",[[1146,58]]],
+  ["hTXX0u0XNVML","bv-hVVDBOP4R",[[1027,41]]],
+  ["hTXX0u0XNVML","ugTw8ZbPa8Be",[[1019,49]]],
+  ["hTXX0u0XNVML","zpKCja1whA9j",[[1029,41]]],
+  ["hTXX0u0XNVML","9X3QEz1SNmJ-",[[1031,21]]],
+  ["hTXX0u0XNVML","hZEbHzYCrfaj",[[1019,64]]],
+  ["hTXX0u0XNVML","7LpWOn0Nh1k6",[[1022,58]]],
+  ["XoE61hFxWMKU","JGDKTyhFWkt9",[[660,18]]],
+  ["7jLNArCySUFN","PAtlnfdo9sJX",[[216,18]]],
+  ["7jLNArCySUFN","7LpWOn0Nh1k6",[[218,58]]],
+  ["UMaemC6pc3WT","WQNoSNHVhEDi",[[223,15]]],
+  ["UMaemC6pc3WT","7LpWOn0Nh1k6",[[225,58]]],
+  ["2dItB4s6l8wM","aWevIG-P0-W2",[[244,40]]],
+  ["OuIkd8dJ2FKp","9X3QEz1SNmJ-",[[988,13]]],
+  ["OuIkd8dJ2FKp","kWY6G5OSr4nI",[[983,44],[986,23]]],
+  ["6oOJUPkTAxwb","QKCTu5fqNpz9",[[1415,42]]],
+  ["6oOJUPkTAxwb","2uasKfLGizas",[[1415,19]]],
+  ["3IpzaU5ewJdB","ugTw8ZbPa8Be",[[1013,31]]],
+  ["3IpzaU5ewJdB","QFjUqTFLuLlW",[[1010,25]]],
+  ["3IpzaU5ewJdB","aeVuvcLgDVaL",[[1005,59]]],
+  ["3IpzaU5ewJdB","OXC4x8lpMO4_",[[1013,72]]],
+  ["7ZKLgymADdTl","kWY6G5OSr4nI",[[919,15]]],
+  ["wmpQPKMqlKPf","kWY6G5OSr4nI",[[819,23],[827,23],[833,20]]],
+  ["AIyXzKXlPjP1","MBxU53DNyWCW",[[777,20]]],
+  ["AIyXzKXlPjP1","AJ1zM8ledBDK",[[768,19]]],
+  ["AIyXzKXlPjP1","TzR0NgMpgu4h",[[781,24]]],
+  ["AIyXzKXlPjP1","eyvupzcEeHpj",[[766,21]]],
+  ["AIyXzKXlPjP1","AlVG4yu7HyCA",[[763,28]]],
+  ["mjZu_XVYCoMD","Y_w_wl7E1kKj",[[810,44]]],
+  ["mjZu_XVYCoMD","kWY6G5OSr4nI",[[798,15]]],
+  ["VRXSZMM7Bo3C","fU_POSzDN-0Q",[[507,44]]],
+  ["VRXSZMM7Bo3C","SqJzhnLIrBqp",[[514,37]]],
+  ["VRXSZMM7Bo3C","50YEdJijlA7l",[[479,28]]],
+  ["VRXSZMM7Bo3C","kWY6G5OSr4nI",[[482,39]]],
+  ["VRXSZMM7Bo3C","bcZp-1qw6SKH",[[480,23]]],
+  ["VRXSZMM7Bo3C","Yzr8ysyDOWxf",[[513,45]]],
+  ["VRXSZMM7Bo3C","x9freGIKQvW9",[[511,45]]],
+  ["VRXSZMM7Bo3C","1nwAyNhC10kI",[[503,42]]],
+  ["zKoI_GwugAT4","F06G2Athh3Tj",[[1295,22]]],
+  ["zKoI_GwugAT4","MBxU53DNyWCW",[[1310,33]]],
+  ["zKoI_GwugAT4","9X3QEz1SNmJ-",[[1374,13]]],
+  ["zKoI_GwugAT4","dc8EPgVRmoBH",[[1297,23]]],
+  ["zKoI_GwugAT4","hRc7IfNPxPh-",[[1340,44]]],
+  ["zKoI_GwugAT4","7LpWOn0Nh1k6",[[1336,62],[1341,62],[1347,62],[1349,62]]],
+  ["zKoI_GwugAT4","1nwAyNhC10kI",[[1345,64]]],
+  ["WJJg7T7HcQ-u","Y_w_wl7E1kKj",[[849,65]]],
+  ["WJJg7T7HcQ-u","AJ1zM8ledBDK",[[861,8]]],
+  ["WJJg7T7HcQ-u","WQNoSNHVhEDi",[[858,40],[864,36]]],
+  ["WJJg7T7HcQ-u","7LpWOn0Nh1k6",[[850,58],[855,42]]],
+  ["O1D-xLCE5jNF","7LpWOn0Nh1k6",[[551,58]]],
+  ["O1D-xLCE5jNF","rLkPi4Vm1LT_",[[549,21]]],
+  ["npK-iPlGYfuk","9X3QEz1SNmJ-",[[1222,13]]],
+  ["npK-iPlGYfuk","7LpWOn0Nh1k6",[[1221,58],[1226,58]]],
+  ["smPAarPVzc8a","7LpWOn0Nh1k6",[[1206,58]]],
+  ["U-OqDR60xjMj","kWY6G5OSr4nI",[[1176,20]]],
+  ["U-OqDR60xjMj","PAtlnfdo9sJX",[[1175,21]]],
+  ["GWZOeNJHedlX","PAtlnfdo9sJX",[[1155,21]]],
+  ["WcyCcsdjo1uM","7LpWOn0Nh1k6",[[1196,58]]],
+  ["vnk175AFm6tI","9X3QEz1SNmJ-",[[1402,13]]],
+  ["_If6l089rQhz","qPVS5Lw6aloV",[[706,16]]],
+  ["_If6l089rQhz","7LpWOn0Nh1k6",[[702,62]]],
+  ["SSjJRbbKdAko","9X3QEz1SNmJ-",[[876,13]]],
+  ["rnE97xSBCZon","kWY6G5OSr4nI",[[525,19],[527,19],[531,19]]],
+  ["wT7PGmXQgm2s","9X3QEz1SNmJ-",[[969,13]]],
+  ["wT7PGmXQgm2s","PAtlnfdo9sJX",[[972,37]]],
+  ["9t02d3kzu2y2","AJ1zM8ledBDK",[[899,12],[903,12]]],
+  ["9t02d3kzu2y2","7LpWOn0Nh1k6",[[896,42]]],
+  ["kRcmLjxI_Cd6","aeVuvcLgDVaL",[[715,63]]],
+  ["kRcmLjxI_Cd6","AJ1zM8ledBDK",[[744,8]]],
+  ["kRcmLjxI_Cd6","PAtlnfdo9sJX",[[742,14]]],
+  ["kRcmLjxI_Cd6","7LpWOn0Nh1k6",[[734,25]]],
+  ["kRcmLjxI_Cd6","86kbo3P7pCYT",[[739,26]]],
+  ["1P6bAgo6YZNj","he7JF_1PWZ_J",[[624,30]]],
+  ["1P6bAgo6YZNj","kWY6G5OSr4nI",[[579,23],[591,21],[627,27],[633,22]]],
+  ["1P6bAgo6YZNj","PAtlnfdo9sJX",[[638,25],[641,29]]],
+  ["1P6bAgo6YZNj","rsDmYdYW-ZgG",[[605,34]]],
+  ["1P6bAgo6YZNj","TbmjruI104G2",[[609,28]]],
+  ["1P6bAgo6YZNj","efpnc1dnKN_Z",[[599,35]]],
+  ["1P6bAgo6YZNj","2Cpn2ZzDBAHh",[[567,19]]],
+  ["1P6bAgo6YZNj","nDFTueVhRVXe",[[568,26]]],
+  ["1P6bAgo6YZNj","hDX_XcrF8rWF",[[569,30]]],
+  ["1P6bAgo6YZNj","flBGZqVcvCGV",[[576,20],[578,15]]],
+  ["wUihrUd8m0WR","PAtlnfdo9sJX",[[572,19]]],
+  ["nwXEJfuCWQqH","9X3QEz1SNmJ-",[[1245,13]]],
   ["_Bqk8FdqRhm_","ylDHaj8ZAk-Y",[[41,58]]],
   ["qolomQ4Drojc","nGGLXgB2KMKk",[[73,55]]],
   ["qolomQ4Drojc","gba_evqSqBh8",[[76,23]]],
@@ -5069,22 +5195,22 @@
   ["xH61g-KowuNj","caOU5qYLKeAz",[[25,22]]],
   ["VMNuxc-L_mO3","nGGLXgB2KMKk",[[31,34]]],
   ["VMNuxc-L_mO3","NWllMoGDQAvA",[[35,22]]],
-  ["FleMbN7FTzi4","7LpWOn0Nh1k6",[[399,49]]],
-  ["X7JJFTiCjJcW","bcZp-1qw6SKH",[[362,49]]],
-  ["X7JJFTiCjJcW","7LpWOn0Nh1k6",[[359,45],[369,62]]],
-  ["KvdMGczeYJ-y","7LpWOn0Nh1k6",[[350,45]]],
-  ["25K0VFixMQ1m","50YEdJijlA7l",[[409,40]]],
-  ["25K0VFixMQ1m","7LpWOn0Nh1k6",[[415,29],[419,25]]],
-  ["sl-QRezYY7RK","7LpWOn0Nh1k6",[[332,58]]],
-  ["IdfhH91dxPhj","50YEdJijlA7l",[[428,40]]],
-  ["IdfhH91dxPhj","7LpWOn0Nh1k6",[[433,45],[437,25]]],
-  ["NjfI4N8kM2g5","7LpWOn0Nh1k6",[[324,41]]],
-  ["-ACGWmjsac1o","7LpWOn0Nh1k6",[[340,41]]],
-  ["H_2KYAL0YOkf","50YEdJijlA7l",[[306,40]]],
-  ["H_2KYAL0YOkf","7LpWOn0Nh1k6",[[311,45],[315,25]]],
-  ["H_2KYAL0YOkf","hPRsOnRBpv9X",[[303,20]]],
-  ["qkO4HE5jFbQC","50YEdJijlA7l",[[377,40]]],
-  ["qkO4HE5jFbQC","7LpWOn0Nh1k6",[[384,29],[387,41]]],
+  ["FleMbN7FTzi4","7LpWOn0Nh1k6",[[407,49]]],
+  ["X7JJFTiCjJcW","bcZp-1qw6SKH",[[370,49]]],
+  ["X7JJFTiCjJcW","7LpWOn0Nh1k6",[[367,45],[377,62]]],
+  ["KvdMGczeYJ-y","7LpWOn0Nh1k6",[[358,45]]],
+  ["25K0VFixMQ1m","50YEdJijlA7l",[[417,40]]],
+  ["25K0VFixMQ1m","7LpWOn0Nh1k6",[[423,29],[427,25]]],
+  ["sl-QRezYY7RK","7LpWOn0Nh1k6",[[340,58]]],
+  ["IdfhH91dxPhj","50YEdJijlA7l",[[436,40]]],
+  ["IdfhH91dxPhj","7LpWOn0Nh1k6",[[441,45],[445,25]]],
+  ["NjfI4N8kM2g5","7LpWOn0Nh1k6",[[332,41]]],
+  ["-ACGWmjsac1o","7LpWOn0Nh1k6",[[348,41]]],
+  ["H_2KYAL0YOkf","50YEdJijlA7l",[[314,40]]],
+  ["H_2KYAL0YOkf","7LpWOn0Nh1k6",[[319,45],[323,25]]],
+  ["H_2KYAL0YOkf","hPRsOnRBpv9X",[[311,20]]],
+  ["qkO4HE5jFbQC","50YEdJijlA7l",[[385,40]]],
+  ["qkO4HE5jFbQC","7LpWOn0Nh1k6",[[392,29],[395,41]]],
   ["0pSnWekDcyy9","aeVuvcLgDVaL",[[145,54]]],
   ["0pSnWekDcyy9","9X3QEz1SNmJ-",[[149,13]]],
   ["R3tyC_iox-HD","aeVuvcLgDVaL",[[205,63]]],
@@ -5111,18 +5237,18 @@
   ["tqUZMV7adOOE","xyqsvZ9mD46Y",[[113,46]]],
   ["XvObC3ZBmXAb","kWY6G5OSr4nI",[[231,15]]],
   ["pflsKmRoZ7Ec","aeVuvcLgDVaL",[[271,50]]],
-  ["pflsKmRoZ7Ec","JGDKTyhFWkt9",[[297,15]]],
-  ["pflsKmRoZ7Ec","qPVS5Lw6aloV",[[296,12]]],
+  ["pflsKmRoZ7Ec","JGDKTyhFWkt9",[[298,15]]],
+  ["pflsKmRoZ7Ec","qPVS5Lw6aloV",[[297,12]]],
   ["pflsKmRoZ7Ec","7LpWOn0Nh1k6",[[276,58],[281,29]]],
-  ["26GbwegI0Ql3","cjyTAWQ0Qy9A",[[478,28],[479,50]]],
-  ["26GbwegI0Ql3","ixjrN7kOhERU",[[478,28]]],
-  ["26GbwegI0Ql3","39wUM0KqAdOP",[[479,50]]],
-  ["LgzhUmb0KEit","nGGLXgB2KMKk",[[444,41]]],
-  ["LgzhUmb0KEit","5ga2xseOMMGE",[[470,25]]],
-  ["LgzhUmb0KEit","kWY6G5OSr4nI",[[450,23],[471,28]]],
-  ["LgzhUmb0KEit","PAtlnfdo9sJX",[[459,18],[461,14]]],
-  ["LgzhUmb0KEit","cjyTAWQ0Qy9A",[[466,26]]],
-  ["LgzhUmb0KEit","39wUM0KqAdOP",[[466,26]]],
+  ["26GbwegI0Ql3","cjyTAWQ0Qy9A",[[486,28],[487,50]]],
+  ["26GbwegI0Ql3","ixjrN7kOhERU",[[486,28]]],
+  ["26GbwegI0Ql3","39wUM0KqAdOP",[[487,50]]],
+  ["LgzhUmb0KEit","nGGLXgB2KMKk",[[452,41]]],
+  ["LgzhUmb0KEit","5ga2xseOMMGE",[[478,25]]],
+  ["LgzhUmb0KEit","kWY6G5OSr4nI",[[458,23],[479,28]]],
+  ["LgzhUmb0KEit","PAtlnfdo9sJX",[[467,18],[469,14]]],
+  ["LgzhUmb0KEit","cjyTAWQ0Qy9A",[[474,26]]],
+  ["LgzhUmb0KEit","39wUM0KqAdOP",[[474,26]]],
   ["Cb0SVQLrq6Gi","HE4dyinWhwaf",[[120,28]]],
   ["Cb0SVQLrq6Gi","dW87vz7xuN_g",[[131,35]]],
   ["SQYKFnNcyyca","aeVuvcLgDVaL",[[135,54]]],
@@ -5556,83 +5682,86 @@
   ["lx71lm3f4rC7","aMGKMlzZMmF1",[[33,40]]],
   ["m8CeGNsv_ySi","ylDHaj8ZAk-Y",[[145,38],[147,38],[180,27],[182,27],[184,27],[186,27],[189,27]]],
   ["m8CeGNsv_ySi","AoCY9_gE_Hpr",[[157,30]]],
-  ["480jPtUzyll7","YjmHb0LOaotn",[[317,36]]],
-  ["emaExQhKt5NS","5ykJPOSoqAPI",[[329,19]]],
-  ["mpuJsV8nXRHE","YjmHb0LOaotn",[[357,32]]],
-  ["HqCVdzdMd2n9","UCcQb3JP-5Yz",[[446,12]]],
-  ["xnsDIzaFBlje","UCcQb3JP-5Yz",[[492,12]]],
-  ["JEp8cAVhX_hN","UCcQb3JP-5Yz",[[500,12]]],
-  ["yBp472QWfzY0","UCcQb3JP-5Yz",[[1096,11]]],
-  ["KdYJ9iZIM6eP","UCcQb3JP-5Yz",[[453,12]]],
-  ["n1H1PNibr3xO","UCcQb3JP-5Yz",[[1278,5]]],
-  ["z_R2Hcq5el-y","UCcQb3JP-5Yz",[[438,12]]],
-  ["F43jh-yzwJzM","tl0dGEUw0Vg6",[[907,23]]],
-  ["I4B3ckxIDfcv","AJ1zM8ledBDK",[[592,8]]],
-  ["I4B3ckxIDfcv","PAtlnfdo9sJX",[[581,16]]],
-  ["kqN3w93R9Tcc","UCcQb3JP-5Yz",[[1002,19],[1016,9]]],
-  ["GcT3yKYaK02l","hZEbHzYCrfaj",[[1787,15]]],
-  ["emG_ZFTJRR7y","GT5UP8pBwjpy",[[1693,48]]],
-  ["ek5DqTXkR8w6","MtMe9_luE1hX",[[76,25]]],
-  ["zC8x2AAHHLC0","PAtlnfdo9sJX",[[380,18]]],
-  ["zC8x2AAHHLC0","bfy0AYWOv21t",[[384,23]]],
-  ["YwFpqjgNXxYU","PAtlnfdo9sJX",[[395,18]]],
-  ["YwFpqjgNXxYU","YjmHb0LOaotn",[[400,30]]],
-  ["YwFpqjgNXxYU","OgYtKa3jVnCE",[[398,31]]],
-  ["GEySESt7QMxE","he7JF_1PWZ_J",[[1578,35]]],
-  ["GEySESt7QMxE","WP-4uG-coNd9",[[1585,26]]],
-  ["owyz-F8MWQeE","PAtlnfdo9sJX",[[606,14]]],
-  ["UCJvDcttwuRW","UCcQb3JP-5Yz",[[472,11]]],
-  ["P1w5TQvzVOSN","UCcQb3JP-5Yz",[[1451,5]]],
-  ["pVQXYUIWPzk9","tl0dGEUw0Vg6",[[827,22]]],
-  ["sxR4kVnQm_Oy","PAtlnfdo9sJX",[[1679,26]]],
-  ["sxR4kVnQm_Oy","zkzsgSsXS4oW",[[1680,50]]],
-  ["sxR4kVnQm_Oy","tl0dGEUw0Vg6",[[1677,62]]],
-  ["LZihg8Ju59XG","PAtlnfdo9sJX",[[632,14]]],
-  ["eE-MoWPqOkq0","MtMe9_luE1hX",[[799,25]]],
-  ["A6fd5rlBnQs1","XtSWCIOdReyA",[[1715,37]]],
-  ["A6fd5rlBnQs1","PAtlnfdo9sJX",[[1725,18]]],
-  ["A6fd5rlBnQs1","Ar0Sabs41Z1U",[[1728,30]]],
-  ["A6fd5rlBnQs1","3UqA8edKLEHs",[[1729,64]]],
-  ["JhrXu-tbjGZ2","kWY6G5OSr4nI",[[1759,38]]],
-  ["JhrXu-tbjGZ2","rbqHO-a095Cg",[[1754,13]]],
-  ["ndbS4qAdE7pE","kWY6G5OSr4nI",[[1740,15]]],
-  ["ndbS4qAdE7pE","rbqHO-a095Cg",[[1739,13]]],
-  ["pN4Z4lTnzGIu","tl0dGEUw0Vg6",[[1069,29],[1070,27]]],
-  ["e1z9XODM2TXP","AJ1zM8ledBDK",[[1603,12]]],
-  ["UFHiLso7ZOVD","PAtlnfdo9sJX",[[1768,14]]],
-  ["_BSPdsRaPK0v","hZEbHzYCrfaj",[[711,30]]],
-  ["bPeoSQfk9by-","VMcBMniwjviR",[[1232,48]]],
-  ["bPeoSQfk9by-","UCcQb3JP-5Yz",[[1205,14],[1251,9],[1269,20]]],
-  ["bPeoSQfk9by-","1nwAyNhC10kI",[[1135,70]]],
-  ["bPeoSQfk9by-","tl0dGEUw0Vg6",[[1103,22]]],
-  ["FI9v7LJ8GqKd","ylDHaj8ZAk-Y",[[85,41]]],
-  ["V1sMDKhRVg2k","6rLwopYVfKJ1",[[111,25]]],
-  ["7LedMJqisb-h","0DbXxqo8KUrQ",[[474,20]]],
-  ["7LedMJqisb-h","6ww5x30BJNog",[[470,17]]],
-  ["94FkdVN8ozYM","PAtlnfdo9sJX",[[194,20],[223,18]]],
-  ["94FkdVN8ozYM","hZEbHzYCrfaj",[[198,47],[232,51],[246,17]]],
+  ["480jPtUzyll7","YjmHb0LOaotn",[[318,36]]],
+  ["emaExQhKt5NS","5ykJPOSoqAPI",[[330,19]]],
+  ["mpuJsV8nXRHE","YjmHb0LOaotn",[[358,32]]],
+  ["HqCVdzdMd2n9","UCcQb3JP-5Yz",[[447,12]]],
+  ["xnsDIzaFBlje","UCcQb3JP-5Yz",[[493,12]]],
+  ["JEp8cAVhX_hN","UCcQb3JP-5Yz",[[501,12]]],
+  ["yBp472QWfzY0","UCcQb3JP-5Yz",[[1101,11]]],
+  ["KdYJ9iZIM6eP","UCcQb3JP-5Yz",[[454,12]]],
+  ["n1H1PNibr3xO","UCcQb3JP-5Yz",[[1298,5]]],
+  ["z_R2Hcq5el-y","UCcQb3JP-5Yz",[[439,12]]],
+  ["F43jh-yzwJzM","tl0dGEUw0Vg6",[[912,23]]],
+  ["I4B3ckxIDfcv","AJ1zM8ledBDK",[[595,8]]],
+  ["I4B3ckxIDfcv","PAtlnfdo9sJX",[[584,16]]],
+  ["kqN3w93R9Tcc","UCcQb3JP-5Yz",[[1007,19],[1021,9]]],
+  ["GcT3yKYaK02l","hZEbHzYCrfaj",[[1807,15]]],
+  ["emG_ZFTJRR7y","GT5UP8pBwjpy",[[1713,48]]],
+  ["ek5DqTXkR8w6","MtMe9_luE1hX",[[75,25]]],
+  ["6c4i5rEUvbgH","UCcQb3JP-5Yz",[[531,21]]],
+  ["zC8x2AAHHLC0","PAtlnfdo9sJX",[[381,18]]],
+  ["zC8x2AAHHLC0","bfy0AYWOv21t",[[385,23]]],
+  ["YwFpqjgNXxYU","PAtlnfdo9sJX",[[396,18]]],
+  ["YwFpqjgNXxYU","YjmHb0LOaotn",[[401,30]]],
+  ["YwFpqjgNXxYU","OgYtKa3jVnCE",[[399,31]]],
+  ["GEySESt7QMxE","he7JF_1PWZ_J",[[1598,35]]],
+  ["GEySESt7QMxE","WP-4uG-coNd9",[[1605,26]]],
+  ["owyz-F8MWQeE","PAtlnfdo9sJX",[[609,14]]],
+  ["UCJvDcttwuRW","UCcQb3JP-5Yz",[[473,11]]],
+  ["P1w5TQvzVOSN","UCcQb3JP-5Yz",[[1471,5]]],
+  ["pVQXYUIWPzk9","tl0dGEUw0Vg6",[[832,22]]],
+  ["sxR4kVnQm_Oy","PAtlnfdo9sJX",[[1699,26]]],
+  ["sxR4kVnQm_Oy","zkzsgSsXS4oW",[[1700,50]]],
+  ["sxR4kVnQm_Oy","tl0dGEUw0Vg6",[[1697,62]]],
+  ["B-nUj5ULQcL7","HwrazNBc5uzE",[[104,20]]],
+  ["LZihg8Ju59XG","PAtlnfdo9sJX",[[635,14]]],
+  ["eE-MoWPqOkq0","MtMe9_luE1hX",[[804,25]]],
+  ["A6fd5rlBnQs1","XtSWCIOdReyA",[[1735,37]]],
+  ["A6fd5rlBnQs1","PAtlnfdo9sJX",[[1745,18]]],
+  ["A6fd5rlBnQs1","Ar0Sabs41Z1U",[[1748,30]]],
+  ["A6fd5rlBnQs1","3UqA8edKLEHs",[[1749,64]]],
+  ["JhrXu-tbjGZ2","kWY6G5OSr4nI",[[1779,38]]],
+  ["JhrXu-tbjGZ2","rbqHO-a095Cg",[[1774,13]]],
+  ["ndbS4qAdE7pE","kWY6G5OSr4nI",[[1760,15]]],
+  ["ndbS4qAdE7pE","rbqHO-a095Cg",[[1759,13]]],
+  ["pN4Z4lTnzGIu","tl0dGEUw0Vg6",[[1074,29],[1075,27]]],
+  ["e1z9XODM2TXP","AJ1zM8ledBDK",[[1623,12]]],
+  ["UFHiLso7ZOVD","PAtlnfdo9sJX",[[1788,14]]],
+  ["_BSPdsRaPK0v","hZEbHzYCrfaj",[[714,30]]],
+  ["bPeoSQfk9by-","VMcBMniwjviR",[[1237,48]]],
+  ["bPeoSQfk9by-","UCcQb3JP-5Yz",[[1210,14],[1256,9],[1274,20],[1279,17]]],
+  ["bPeoSQfk9by-","1nwAyNhC10kI",[[1140,70]]],
+  ["bPeoSQfk9by-","tl0dGEUw0Vg6",[[1108,22]]],
+  ["FI9v7LJ8GqKd","ylDHaj8ZAk-Y",[[88,41]]],
+  ["7LedMJqisb-h","0DbXxqo8KUrQ",[[493,20]]],
+  ["7LedMJqisb-h","6ww5x30BJNog",[[489,17]]],
+  ["94FkdVN8ozYM","PAtlnfdo9sJX",[[201,20],[231,18]]],
+  ["94FkdVN8ozYM","hZEbHzYCrfaj",[[205,47],[240,51],[256,17]]],
   ["lxSaMyaLTQSo","AJ1zM8ledBDK",[[131,8]]],
-  ["Y-YaCeyTLZGq","AJ1zM8ledBDK",[[259,8]]],
-  ["ZQ1ov9AkMqQw","XtSWCIOdReyA",[[426,33]]],
-  ["ZQ1ov9AkMqQw","WTeNwvoldjLJ",[[408,27]]],
-  ["ZQ1ov9AkMqQw","VJZ-pRlmlURP",[[431,32]]],
+  ["SzNt1x-qDgYL","pIp6nCwsW9qn",[[337,20]]],
+  ["SzNt1x-qDgYL","50YEdJijlA7l",[[336,15],[337,56]]],
+  ["Y-YaCeyTLZGq","AJ1zM8ledBDK",[[269,8]]],
+  ["ZQ1ov9AkMqQw","XtSWCIOdReyA",[[445,33]]],
+  ["ZQ1ov9AkMqQw","WTeNwvoldjLJ",[[427,27]]],
+  ["ZQ1ov9AkMqQw","VJZ-pRlmlURP",[[450,32]]],
   ["_umDpg7SmsCg","WQNoSNHVhEDi",[[75,15]]],
-  ["-GZHLP3OQupE","kWY6G5OSr4nI",[[273,23]]],
-  ["ldaB-chG89G6","PAtlnfdo9sJX",[[489,22],[536,22],[537,24]]],
-  ["ldaB-chG89G6","hZEbHzYCrfaj",[[491,67],[493,67],[496,51]]],
+  ["-GZHLP3OQupE","kWY6G5OSr4nI",[[283,23]]],
+  ["ldaB-chG89G6","PAtlnfdo9sJX",[[508,22],[555,22],[556,24]]],
+  ["ldaB-chG89G6","hZEbHzYCrfaj",[[510,67],[512,67],[515,51]]],
   ["s8XSJP8Z4d0g","AJ1zM8ledBDK",[[107,8]]],
   ["_QVXzbAVKmts","hZEbHzYCrfaj",[[93,30],[100,26]]],
-  ["l0xjB9S5W2q6","PAtlnfdo9sJX",[[303,18]]],
-  ["l0xjB9S5W2q6","hZEbHzYCrfaj",[[305,63],[307,63]]],
+  ["l0xjB9S5W2q6","PAtlnfdo9sJX",[[313,18]]],
+  ["l0xjB9S5W2q6","hZEbHzYCrfaj",[[315,63],[317,63]]],
   ["7-6viXbUzbIO","PAtlnfdo9sJX",[[59,15]]],
   ["pqFyKMOdPS97","PAtlnfdo9sJX",[[67,15]]],
   ["z4P44d0zdxjz","50YEdJijlA7l",[[114,24]]],
   ["z4P44d0zdxjz","kWY6G5OSr4nI",[[121,27]]],
-  ["241d9ehNGrQa","9X3QEz1SNmJ-",[[360,17]]],
-  ["241d9ehNGrQa","AJ1zM8ledBDK",[[375,25]]],
-  ["241d9ehNGrQa","pQPL9ECs2sXO",[[340,15],[342,15]]],
-  ["241d9ehNGrQa","PAtlnfdo9sJX",[[329,24],[380,22],[382,16]]],
-  ["241d9ehNGrQa","hZEbHzYCrfaj",[[326,15]]],
+  ["241d9ehNGrQa","9X3QEz1SNmJ-",[[378,17]]],
+  ["241d9ehNGrQa","AJ1zM8ledBDK",[[394,25]]],
+  ["241d9ehNGrQa","pQPL9ECs2sXO",[[358,15],[360,15]]],
+  ["241d9ehNGrQa","PAtlnfdo9sJX",[[347,24],[399,22],[401,16]]],
+  ["241d9ehNGrQa","hZEbHzYCrfaj",[[344,15]]],
   ["CwY-JuNjELku","YjmHb0LOaotn",[[378,35]]],
   ["esJAcWeyIjuu","szB8FUZXfxWl",[[386,38]]],
   ["p6pmKpJycwGI","F06G2Athh3Tj",[[339,23],[339,49]]],
@@ -5667,7 +5796,7 @@
   ["NWllMoGDQAvA","hZEbHzYCrfaj",[[231,15]]],
   ["NWllMoGDQAvA","ylDHaj8ZAk-Y",[[233,58],[241,62],[243,62]]],
   ["NWllMoGDQAvA","GyBQcz95kBqL",[[244,20]]],
-  ["mUSDDbTagtEA","OgYtKa3jVnCE",[[1441,31]]],
+  ["mUSDDbTagtEA","OgYtKa3jVnCE",[[1449,31]]],
   ["DNdiHFbpmVTi","hB-PsMi83OgW",[[363,28]]],
   ["DNdiHFbpmVTi","7zxoR_YaBQ_7",[[364,30],[366,30]]],
   ["itcQhKLAfGWU","vw_hWex9BV0f",[[77,54]]],
@@ -5686,17 +5815,17 @@
   ["Npf93ZPHnjcz","AJ1zM8ledBDK",[[111,8]]],
   ["gyeB2eijzn4A","AJ1zM8ledBDK",[[155,12],[165,8]]],
   ["gyeB2eijzn4A","PAtlnfdo9sJX",[[148,14]]],
-  ["32eM6ki3D30C","hB-PsMi83OgW",[[642,18]]],
-  ["32eM6ki3D30C","7zxoR_YaBQ_7",[[644,22],[646,22]]],
-  ["32eM6ki3D30C","xmXVKqH1tAWc",[[692,29]]],
-  ["32eM6ki3D30C","ylDHaj8ZAk-Y",[[666,46],[674,42]]],
-  ["HN0YlXsajSRp","OgYtKa3jVnCE",[[531,18]]],
-  ["G40AMBAhCG_o","ylDHaj8ZAk-Y",[[775,38]]],
-  ["Vwj9jRjvZBAx","MBxU53DNyWCW",[[736,20]]],
-  ["Vwj9jRjvZBAx","7zxoR_YaBQ_7",[[758,21]]],
-  ["GpOgLl3fK_hX","ylDHaj8ZAk-Y",[[823,38],[825,38]]],
-  ["foSNJThFeQmd","ylDHaj8ZAk-Y",[[790,38],[806,42],[807,38]]],
-  ["foSNJThFeQmd","MtMe9_luE1hX",[[792,31]]],
+  ["32eM6ki3D30C","hB-PsMi83OgW",[[641,18]]],
+  ["32eM6ki3D30C","7zxoR_YaBQ_7",[[643,22],[645,22]]],
+  ["32eM6ki3D30C","xmXVKqH1tAWc",[[691,29]]],
+  ["32eM6ki3D30C","ylDHaj8ZAk-Y",[[665,46],[673,42]]],
+  ["HN0YlXsajSRp","OgYtKa3jVnCE",[[530,18]]],
+  ["G40AMBAhCG_o","ylDHaj8ZAk-Y",[[774,38]]],
+  ["Vwj9jRjvZBAx","MBxU53DNyWCW",[[735,20]]],
+  ["Vwj9jRjvZBAx","7zxoR_YaBQ_7",[[757,21]]],
+  ["GpOgLl3fK_hX","ylDHaj8ZAk-Y",[[822,38],[824,38]]],
+  ["foSNJThFeQmd","ylDHaj8ZAk-Y",[[789,38],[805,42],[806,38]]],
+  ["foSNJThFeQmd","MtMe9_luE1hX",[[791,31]]],
   ["vO48yT0JXC5_","PAtlnfdo9sJX",[[209,14]]],
   ["mClQdxttXtLb","9X3QEz1SNmJ-",[[269,13]]],
   ["mClQdxttXtLb","PAtlnfdo9sJX",[[239,16],[247,16],[249,18]]],
@@ -5716,6 +5845,7 @@
   ["6v4LDVwH8vT7","7zxoR_YaBQ_7",[[38,12]]],
   ["Fy37yRmk5X5i","_z1gKzmysNWM",[[72,60]]],
   ["D5azOUx1T8Lx","MtMe9_luE1hX",[[90,25]]],
+  ["-MEtJ_JOSsut","fkgHnG3GqZ3v",[[83,15]]],
   ["-MEtJ_JOSsut","psy-LHc4u0qV",[[90,9]]],
   ["NdmxlNtp9p90","9X3QEz1SNmJ-",[[112,13]]],
   ["MoCRzM1AeC1j","PAtlnfdo9sJX",[[118,14]]],
@@ -5732,7 +5862,7 @@
   ["AoCY9_gE_Hpr","hNOVHjCp3K0t",[[145,16]]],
   ["QYrEkW4vJngi","PAtlnfdo9sJX",[[94,14]]],
   ["JGy5y4EblLey","kWY6G5OSr4nI",[[160,33]]],
-  ["bLZiKbVw5oeO","VzEN2QpTYAwY",[[132,32]]],
+  ["bLZiKbVw5oeO","VzEN2QpTYAwY",[[136,32]]],
   ["ECCN9ivmGrZ3","PAtlnfdo9sJX",[[41,14]]],
   ["YUmvohebkrH7","kWY6G5OSr4nI",[[61,15]]],
   ["wCjkd_ixhWR0","kWY6G5OSr4nI",[[24,15]]],
@@ -5829,6 +5959,7 @@
   ["jv5MBM06Vp5d","ylDHaj8ZAk-Y",[[280,41],[284,41],[289,58],[298,25],[304,25],[310,25],[316,25],[340,29],[354,25]]],
   ["K4AxwWAoaG8U","PAtlnfdo9sJX",[[240,18]]],
   ["K4AxwWAoaG8U","BO_F5jM1idy0",[[233,21]]],
+  ["JpiYhEGq5PQv","he7JF_1PWZ_J",[[155,35]]],
   ["JpiYhEGq5PQv","hRc7IfNPxPh-",[[156,38]]],
   ["76p93FE_NwbP","ylDHaj8ZAk-Y",[[65,58]]],
   ["D5YXyrHji4dv","AJ1zM8ledBDK",[[237,8]]],

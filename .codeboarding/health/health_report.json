@@ -1,17 +1,17 @@
 {
   "repository_name": ".codeboarding-target",
-  "timestamp": "2026-12-15T07:13:25.145624+00:00",
-  "overall_score": 0.9524940617577197,
+  "timestamp": "2026-12-26T22:09:03.001965+00:00",
+  "overall_score": 0.9545810493343775,
   "check_summaries": [
     {
       "check_name": "function_size",
       "description": "Checks that functions/methods do not exceed line count thresholds",
       "languages": [],
       "check_type": "standard",
-      "total_entities_checked": 1204,
+      "total_entities_checked": 1220,
       "findings_count": 1,
       "warning_count": 1,
-      "score": 0.9991694352159468,
+      "score": 0.9991803278688525,
       "finding_groups": [
         {
           "severity": "warning",
@@ -21,9 +21,9 @@
             {
               "entity_name": "pokemon_encounter.app.battle.use_move",
               "file_path": "pokemon_encounter/app/battle.py",
-              "line_start": 1102,
-              "line_end": 1273,
-              "metric_value": 171
+              "line_start": 1107,
+              "line_end": 1293,
+              "metric_value": 186
             }
           ]
         }
@@ -45,9 +45,9 @@
       "description": "Detects unused imports, variables, functions, and dead code via LSP diagnostics",
       "languages": [],
       "check_type": "standard",
-      "total_entities_checked": 59,
-      "findings_count": 59,
-      "warning_count": 26,
+      "total_entities_checked": 57,
+      "findings_count": 57,
+      "warning_count": 28,
       "score": 0.0,
       "finding_groups": [
         {
@@ -217,6 +217,27 @@
               "metric_value": 0.0
             },
             {
+              "entity_name": "[unused_variable] \"_crit_immune\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 289,
+              "line_end": 289,
+              "metric_value": 0.0
+            },
+            {
+              "entity_name": "[unused_variable] \"_mummy\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 295,
+              "line_end": 295,
+              "metric_value": 0.0
+            },
+            {
+              "entity_name": "[unused_variable] \"_parental_bond\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 314,
+              "line_end": 314,
+              "metric_value": 0.0
+            },
+            {
               "entity_name": "[unused_variable] \"_dev_fallback_allowed\" is not accessed",
               "file_path": "pokemon_encounter/app/auth.py",
               "line_start": 76,
@@ -224,66 +245,17 @@
               "metric_value": 0.0
             },
             {
-              "entity_name": "[unused_variable] \"encounter\" is not accessed",
-              "file_path": "pokemon_encounter/app/battle_session.py",
-              "line_start": 447,
-              "line_end": 447,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"_level\" is not accessed",
-              "file_path": "pokemon_encounter/app/challenge.py",
-              "line_start": 119,
-              "line_end": 119,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"app\" is not accessed",
-              "file_path": "pokemon_encounter/app/main.py",
-              "line_start": 62,
-              "line_end": 62,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"region_key\" is not accessed",
-              "file_path": "pokemon_encounter/app/rewards.py",
-              "line_start": 73,
-              "line_end": 73,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"math\" is not accessed",
-              "file_path": "pokemon_encounter/app/spawn.py",
-              "line_start": 21,
-              "line_end": 21,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"_level\" is not accessed",
-              "file_path": "pokemon_encounter/app/trainer_battle.py",
-              "line_start": 435,
-              "line_end": 435,
-              "metric_value": 0.0
-            },
-            {
-              "entity_name": "[unused_variable] \"current_user\" is not accessed",
-              "file_path": "pokemon_encounter/app/api/buddy.py",
-              "line_start": 73,
-              "line_end": 73,
-              "metric_value": 0.0
-            },
-            {
               "entity_name": "[unused_variable] \"ability_effects\" is not accessed",
               "file_path": "pokemon_encounter/app/battle.py",
-              "line_start": 1829,
-              "line_end": 1829,
+              "line_start": 1849,
+              "line_end": 1849,
               "metric_value": 0.0
             },
             {
               "entity_name": "[unused_variable] \"winner\" is not accessed",
               "file_path": "pokemon_encounter/app/battle.py",
-              "line_start": 570,
-              "line_end": 570,
+              "line_start": 573,
+              "line_end": 573,
               "metric_value": 0.0
             }
           ]
@@ -455,6 +427,27 @@
               "metric_value": 0.0
             },
             {
+              "entity_name": "[unused_function] Function \"_crit_immune\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 289,
+              "line_end": 289,
+              "metric_value": 0.0
+            },
+            {
+              "entity_name": "[unused_function] Function \"_mummy\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 295,
+              "line_end": 295,
+              "metric_value": 0.0
+            },
+            {
+              "entity_name": "[unused_function] Function \"_parental_bond\" is not accessed",
+              "file_path": "pokemon_encounter/app/ability_effects.py",
+              "line_start": 314,
+              "line_end": 314,
+              "metric_value": 0.0
+            },
+            {
               "entity_name": "[unused_function] Function \"_dev_fallback_allowed\" is not accessed",
               "file_path": "pokemon_encounter/app/auth.py",
               "line_start": 76,
@@ -469,17 +462,10 @@
           "description": "Unused import statements that should be removed",
           "entities": [
             {
-              "entity_name": "[unused_import] Import \"math\" is not accessed",
-              "file_path": "pokemon_encounter/app/spawn.py",
-              "line_start": 21,
-              "line_end": 21,
-              "metric_value": 0.0
-            },
-            {
               "entity_name": "[unused_import] Import \"ability_effects\" is not accessed",
               "file_path": "pokemon_encounter/app/battle.py",
-              "line_start": 1829,
-              "line_end": 1829,
+              "line_start": 1849,
+              "line_end": 1849,
               "metric_value": 0.0
             }
           ]
@@ -490,8 +476,8 @@
   "file_summaries": [
     {
       "file_path": "pokemon_encounter/app/ability_effects.py",
-      "total_findings": 46,
-      "warning_findings": 23,
+      "total_findings": 52,
+      "warning_findings": 26,
       "composite_risk_score": 100.0
     },
     {
@@ -505,48 +491,6 @@
       "total_findings": 2,
       "warning_findings": 1,
       "composite_risk_score": 25.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/spawn.py",
-      "total_findings": 2,
-      "warning_findings": 1,
-      "composite_risk_score": 25.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/battle_session.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/challenge.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/main.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/rewards.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/trainer_battle.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
-    },
-    {
-      "file_path": "pokemon_encounter/app/api/buddy.py",
-      "total_findings": 1,
-      "warning_findings": 0,
-      "composite_risk_score": 10.0
     }
   ]
 }
