@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.5.5-beta
+
+Day/night from Home Assistant, game weather, three new battle abilities and faster browsing, all by **@vicdilou** – thank you!
+
+- Day and night now follow Home Assistant's `sun.sun` entity (Dusk Ball, day/night evolutions);
+  without it the local clock is used as before.
+- New game weather setting (Admin > Game settings): off, from a Home Assistant `weather.*` entity
+  (new add-on option `weather_entity`) or random. Off by default; the weather has no effect on
+  battles yet.
+- Abilities: Shell Armor blocks critical hits, Mummy passes to physical attackers, Parental Bond
+  adds a second, weaker hit.
+- Pokémon and Pokédex windows: previous/next arrows (also with the ← and → keys), following the
+  displayed order.
+- Fix: the search field in the battle team picker keeps its focus while typing.
+- Fix: French ability descriptions no longer show a literal "\n".
+
 ## 1.5.4-beta
 
 Attack lock, TM generation filter and evolution card improvements, all by **@vicdilou** – thank you!
