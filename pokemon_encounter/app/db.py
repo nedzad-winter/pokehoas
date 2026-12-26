@@ -587,6 +587,14 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "ev_max_per_stat": 252,
     "ev_max_total": 510,
     "ev_battle_gain_enabled": True,
+    # Meteo du jeu (app/daytime.py): off / ha (entite weather.*) / random.
+    "weather_mode": "off",
+    "weather_per_fight": False,
+}
+
+# Reglages a choix fixe (valeurs acceptees, dans cet ordre).
+SETTING_CHOICES: dict[str, tuple[str, ...]] = {
+    "weather_mode": ("off", "ha", "random"),
 }
 
 

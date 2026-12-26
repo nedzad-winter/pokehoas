@@ -292,9 +292,17 @@ def patch_settings(payload: dict[str, Any]) -> dict[str, Any]:
     _validate_wild_levels(payload)
     _validate_ev_limits(payload)
     _validate_generation_perks(payload)
+    _validate_choices(payload)
     for key, value in payload.items():
         db.set_setting(key, value)
     return db.all_settings()
+
+
+def _validate_choices(payload: dict[str, Any]) -> None:
+    for key, choices in db.SETTING_CHOICES.items():
+        if key in payload and payload[key] not in choices:
+            raise HTTPException(status_code=400,
+                                detail=f"{key} must be one of: {', '.join(choices)}")
 
 
 def _validate_rarity_weights(payload: dict[str, Any]) -> None:

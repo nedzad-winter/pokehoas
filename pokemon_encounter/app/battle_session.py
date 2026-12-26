@@ -146,6 +146,7 @@ def _to_state(b: battle.Battle, extra: dict[str, Any] | None = None) -> dict[str
         "needs_switch": b.needs_switch,
         "fought": b.fought,
         "turn": b.turn,
+        "weather": b.weather,
         "outcome": b.outcome,
         "log": b.log[-LOG_LIMIT:],
         "choice_locks": {
@@ -243,6 +244,7 @@ def _load(session: dict[str, Any]) -> tuple[battle.Battle, dict[str, Any], dict[
         log=list(state.get("log", [])), participants=set(state.get("participants", [])),
         needs_switch=bool(state.get("needs_switch")), fought=bool(state.get("fought")),
         outcome=state.get("outcome"), mega_used=bool(state.get("mega_used")),
+        weather=state.get("weather"),
         lang=db.user_language(session["user_id"]),
     )
     return b, state, encounter
@@ -319,6 +321,14 @@ def current_view(user_id: str) -> dict[str, Any] | None:
 
 # ------------------------------------------------------------- Start
 
+def _roll_weather() -> str | None:
+    """Meteo du combat, figee a sa creation (voir daytime.py)."""
+    from . import daytime
+
+    mode = db.get_setting("weather_mode", "off")
+    return daytime.weather_for(mode, per_fight=bool(db.get_setting("weather_per_fight", False)))
+
+
 def start(encounter_id: int, user_id: str,
           team_ids: list[int] | None = None) -> dict[str, Any]:
     """`team_ids` (optional): fight with exactly these owned Pokemon instead of
@@ -368,7 +378,8 @@ def start(encounter_id: int, user_id: str,
             raise HTTPException(status_code=409, detail=i18n.t(lang, "error.someone_else_faster"))
 
         wild = battle.combatant_from_encounter(encounter)
-        b = battle.Battle(wild=wild, team=team, active=alive[0], lang=lang)
+        b = battle.Battle(wild=wild, team=team, active=alive[0], lang=lang,
+                          weather=_roll_weather())
         b.fought = encounter["current_hp"] is not None
         battle.start_log(b)
         now = _now().isoformat()

@@ -18,6 +18,11 @@ if bashio::config.has_value 'admin_users'; then
   export POKEMON_ADMIN_USERS="$(bashio::config 'admin_users')"
 fi
 
+# Wetter-Entitaet (z.B. weather.maison). Leer = keine Wetter-Quelle.
+if bashio::config.has_value 'weather_entity'; then
+  export POKEMON_WEATHER_ENTITY="$(bashio::config 'weather_entity')"
+fi
+
 # Im Add-on kommt die Identitaet immer ueber Ingress-Header (siehe app/auth.py).
 export POKEMON_AUTH_MODE="ingress"
 

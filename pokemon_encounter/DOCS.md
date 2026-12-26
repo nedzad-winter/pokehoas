@@ -48,6 +48,7 @@ Together with the starter each player also picks their **region lock** (see
 | `admin_users` | Additional admins (HA username or user ID), see *Admin panel* |
 | `http_port` | Port of the web app; irrelevant when using Ingress |
 | `trigger_categories` | Which entity categories automatically become triggers (multi-select, see below) |
+| `weather_entity` | Optional `weather.*` entity used as weather source (empty = none) |
 | `extra_entities` | Additional entity IDs that should always be triggers |
 | `exclude_entities` | Entity IDs (wildcards `*`/`?` allowed) that never automatically become triggers |
 

@@ -19,6 +19,8 @@ class Settings:
     poll_interval_minutes: int
     log_level: str
     http_port: int
+    # Entite meteo (weather.*) optionnelle, vide = aucune.
+    weather_entity: str = ""
 
     @property
     def db_path(self) -> Path:
@@ -47,6 +49,7 @@ def load_settings() -> Settings:
         poll_interval_minutes=int(os.getenv("POKEMON_POLL_INTERVAL_MINUTES", "5")),
         log_level=os.getenv("POKEMON_LOG_LEVEL", "info"),
         http_port=int(os.getenv("POKEMON_HTTP_PORT", "8099")),
+        weather_entity=os.getenv("POKEMON_WEATHER_ENTITY", "").strip(),
     )
 
 
