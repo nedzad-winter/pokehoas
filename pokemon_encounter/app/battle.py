@@ -868,7 +868,8 @@ def available_moves(combatant: Combatant) -> list[str]:
 STATUS_MOVE_AI_VALUE = 45.0  # Utility value of pure status moves for AI selection below.
 
 
-def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> float:
+def expected_damage(attacker: Combatant, defender: Combatant, move_key: str,
+                    weather: str | None = None) -> float:
     """Deterministic damage expectation (for AI, without randomness/critical hits).
 
     For self-healing (e.g., Rest) returns the expected healed HP amount (0 if
@@ -944,8 +945,10 @@ def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> 
     base *= _item_damage_multiplier(attacker, move)
     base *= _ability_damage_multiplier(attacker, move)
     base *= _ability_defense_multiplier(attacker, defender, move, effectiveness)
+    base *= _weather_damage_multiplier(weather, move, defender)
     base *= 0.925
-    accuracy = move["accuracy"] if move["accuracy"] is not None else 100
+    accuracy = _weather_accuracy(weather, move_key, move["accuracy"])
+    accuracy = 100 if accuracy is None else accuracy
     expected = min(base, defender.current_hp) * accuracy / 100
     if move.get("recoil"):
         expected *= 0.95
@@ -954,14 +957,15 @@ def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> 
     return expected
 
 
-def ai_choose_move(attacker: Combatant, defender: Combatant) -> str:
+def ai_choose_move(attacker: Combatant, defender: Combatant,
+                   weather: str | None = None) -> str:
     """AI: the move with the highest expected damage. In case of a tie (e.g.
     both deal enough for a KO) the one with higher priority wins."""
     options = available_moves(attacker)
     return max(
         options,
         key=lambda key: (
-            round(expected_damage(attacker, defender, key), 3),
+            round(expected_damage(attacker, defender, key, weather=weather), 3),
             moves_mod.get(key).get("priority", 0),
             -options.index(key),
         ),
@@ -1089,7 +1093,7 @@ def _status_prevents_action(b: Battle, c: Combatant) -> bool:
         b.log.append(i18n.t(b.lang, "battle.log.frozen_cant_move", who=who(c, b.lang)))
         return True
     if c.status == "sleep":
-        if c.status_counter <= 0:
+        if c.status_counter <= 0 and not (b.weather == "snow" and random.random() < 0.5):
             c.status = None
             b.log.append(i18n.t(b.lang, "battle.log.wakes_up", who=who(c, b.lang)))
             return False
@@ -1310,7 +1314,10 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
 
     status = move.get("status")
     if status and dealt > 0 and not defender.fainted:
-        if random.random() * 100 < move.get("status_chance", 100):
+        chance = move.get("status_chance", 100)
+        if status == "freeze" and b.weather == "snow":
+            chance = min(100, chance * 1.5)
+        if random.random() * 100 < chance:
             inflict_status(b, defender, status)
 
     stat_changes = move.get("stat_changes")
