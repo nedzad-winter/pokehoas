@@ -972,13 +972,14 @@ def ai_choose_move(attacker: Combatant, defender: Combatant,
     )
 
 
-def wild_choose_move(wild: Combatant, target: Combatant) -> str:
+def wild_choose_move(wild: Combatant, target: Combatant,
+                     weather: str | None = None) -> str:
     """Wild Pokemon mostly play optimally, but not always (25% random).
     Trainer Pokemon always play optimally."""
     options = available_moves(wild)
     if not wild.trainer and len(options) > 1 and random.random() < 0.25:
         return random.choice(options)
-    return ai_choose_move(wild, target)
+    return ai_choose_move(wild, target, weather=weather)
 
 
 def _heal(combatant: Combatant, amount: int) -> int:
@@ -1492,7 +1493,7 @@ def run_turn(b: Battle, player_move: str | None) -> None:
     # (the player decides for themselves, see mega_evolve).
     ai_mega_evolve(b)
     b.turn += 1
-    wild_move = wild_choose_move(wild, player)
+    wild_move = wild_choose_move(wild, player, weather=b.weather)
     if player_move is None:
         order = [(wild, player, wild_move)]
     else:
@@ -1917,7 +1918,7 @@ def auto_battle(
         # Ohne Spielerentscheidung: megaentwickeln, sobald es geht.
         if can_mega_evolve(b, b.active_mon):
             mega_evolve(b, b.active_mon)
-        run_turn(b, ai_choose_move(b.active_mon, wild))
+        run_turn(b, ai_choose_move(b.active_mon, wild, weather=b.weather))
 
     reward = None
     if b.outcome == "won":
