@@ -1727,6 +1727,7 @@
   "weather.fx.sun.changes": "Thunder and Hurricane: 50% accuracy.\nSynthesis, Moonlight, Morning Sun: heal 2/3 of max HP.",
   "weather.fx.sun.types": "Fire-type moves: power +50%.\nWater-type moves: power -50%.",
   "weather.sheet_changes": "Changes",
+  "weather.sheet_list": "Mögliches Wetter",
   "weather.sheet_none": "No effect on battles.",
   "weather.sheet_random": "The weather is drawn at random at the start of each battle, among the weather possible at this time of day (no sun at night).",
   "weather.sheet_types": "Type effects",

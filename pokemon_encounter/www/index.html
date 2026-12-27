@@ -4278,11 +4278,14 @@ function openEnemySummary(w) {
 
 // Fiche meteo : effets sur les types et modifications. 'random' = explication seule.
 const WEATHER_FX_KEYS = ['sun', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
+const WEATHER_LIST_KEYS = ['clear', 'sun', 'cloudy', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
 function openWeatherSheet(key) {
   const overlay = $('#enemyOverlay');
   const isRandom = key === 'random';
   const body = isRandom
-    ? `<div class="card">${esc(tr('weather.sheet_random'))}</div>`
+    ? `<div class="card">${esc(tr('weather.sheet_random'))}</div>
+       <div class="card"><h3>${tr('weather.sheet_list')}</h3>${WEATHER_LIST_KEYS.map(k =>
+         `<div>${WEATHER_ICONS[k]} ${esc(tr('battle.weather.' + k))}</div>`).join('')}</div>`
     : WEATHER_FX_KEYS.includes(key)
       ? `<div class="card"><h3>${tr('weather.sheet_types')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.types'))}</div></div>
          <div class="card"><h3>${tr('weather.sheet_changes')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.changes'))}</div></div>`

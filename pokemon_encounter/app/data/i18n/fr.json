@@ -1727,6 +1727,7 @@
   "weather.fx.sun.changes": "Foudre et Ouragan : précision 50 %.\nSynthèse, Lune, Aurore : soin 2/3 des PV max.",
   "weather.fx.sun.types": "Capacités de type Feu : puissance +50 %.\nCapacités de type Eau : puissance -50 %.",
   "weather.sheet_changes": "Modifications",
+  "weather.sheet_list": "Météos possibles",
   "weather.sheet_none": "Aucun effet sur les combats.",
   "weather.sheet_random": "La météo est tirée au hasard au début de chaque combat, parmi les météos possibles à cette heure (pas de soleil la nuit).",
   "weather.sheet_types": "Effets sur les types",
