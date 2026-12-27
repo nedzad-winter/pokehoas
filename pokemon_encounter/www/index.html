@@ -3631,6 +3631,13 @@ const typeIconUrl = t => `${BASE}/static/img/types/${encodeURIComponent(t)}.png`
 const typePill = t => t
   ? `<img class="type-icon" src="${typeIconUrl(t)}" alt="${esc(typeLabel(t))}" title="${esc(typeLabel(t))}">`
   : '';
+// En-tete de la confirmation: icone, ou 'Aleatoire' si tire a chaque combat.
+const weatherHeadHtml = () => {
+  const w = battleConfirmWeather;
+  if (!w) return '';
+  if (w.mode === 'random' && w.per_fight) return `<span class="muted">${esc(tr('battle.weather_random'))}</span>`;
+  return weatherBadge(w.current);
+};
 // Icone de la meteo du combat (vide si aucune meteo ou meteo 'off').
 const WEATHER_ICONS = { clear: '🌤️', sun: '☀️', cloudy: '☁️', rain: '🌧️', storm: '⛈️',
   snow: '🌨️', hail: '🌨️', sand: '🏜️', fog: '🌫️' };
@@ -3795,6 +3802,7 @@ async function openBattle(encounterId) {
 // passende Konfliktfehler vom startFn gezeigt) statt die Bestaetigung zu
 // zeigen - waehrenddessen ist das Team ohnehin gesperrt.
 let battleConfirmParty = null;
+let battleConfirmWeather = null;
 let battleConfirmStart = null;
 let battleConfirmPersistParty = true;
 let battleConfirmOpponent = null;
@@ -3835,6 +3843,7 @@ async function openBattleConfirm(startFn, opponentFn, persistParty = true) {
     battleConfirmBox = t.box;
     battleConfirmPartySize = t.party_size - (t.party_eggs || []).length;
     battleConfirmPicker = false;
+    battleConfirmWeather = await api('/api/weather').catch(() => null);
     if (opponentFn) { try { battleConfirmOpponent = await opponentFn(); } catch (e) { /* preview is optional */ } }
     battleError = '';
     $('#battleResume').classList.add('hidden');
@@ -3910,7 +3919,7 @@ function renderBattleConfirm() {
   el.innerHTML = `
     <div class="battle">
       <div class="row battle-confirm-head">
-        <strong class="grow">${tr('battle.confirm_team_title')}</strong>
+        <strong class="grow">${tr('battle.confirm_team_title')} ${weatherHeadHtml()}</strong>
         <button class="ghost action" id="bConfirmPickTeam">${tr('battle.confirm_pick_team')}</button>
         <button class="ghost action" id="bConfirmCancel">${tr('battle.confirm_cancel')}</button>
         <button class="action" id="bConfirmFight" ${party.length ? '' : 'disabled'}>${tr('battle.confirm_fight')}</button>

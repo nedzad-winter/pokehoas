@@ -721,6 +721,7 @@
   "battle.title": "Walka z {opponent} · Runda {turn}",
   "battle.trainer_lost": "Przegrana z {title} {name}.",
   "battle.trainer_won": "Wygrana! Pokonałeś {title} {name}.",
+  "battle.weather_random": "Losowa",
   "battle.wild_caught": "Złapany! {name} jest teraz Twój (drużyna lub pudełko).",
   "battle.wild_escaped": "{name} uciekł i zniknął z Twojej kolejki.",
   "battle.wild_lost": "Twój Pokémon został pokonany. {name} ucieka i znika z kolejki – ulecz drużynę w zakładce Drużyna.",

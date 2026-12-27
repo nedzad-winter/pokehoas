@@ -721,6 +721,7 @@
   "battle.title": "{opponent}과(와)의 배틀 · {turn}턴",
   "battle.trainer_lost": "{title} {name}에게 졌습니다.",
   "battle.trainer_won": "승리! {title} {name}을(를) 이겼습니다.",
+  "battle.weather_random": "무작위",
   "battle.wild_caught": "포획 성공! {name}이(가) 이제 당신의 것입니다(팀 또는 박스).",
   "battle.wild_escaped": "{name}이(가) 도망쳐서 대기열에서 사라졌습니다.",
   "battle.wild_lost": "포켓몬이 쓰러졌습니다. {name}은(는) 도망쳐 대기열에서 사라졌습니다 – 팀 탭에서 팀을 회복하세요.",

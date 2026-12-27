@@ -721,6 +721,7 @@
   "battle.title": "Combate contra {opponent} · Turno {turn}",
   "battle.trainer_lost": "Derrota contra {title} {name}.",
   "battle.trainer_won": "¡Victoria! Has derrotado a {title} {name}.",
+  "battle.weather_random": "Aleatorio",
   "battle.wild_caught": "¡Capturado! {name} ya es tuyo (equipo o caja).",
   "battle.wild_escaped": "{name} escapó y ya no está en tu cola.",
   "battle.wild_lost": "Tu Pokémon se debilitó. {name} huye y desaparece de tu cola – cura a tu equipo en la pestaña Equipo.",

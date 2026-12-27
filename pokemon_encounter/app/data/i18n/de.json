@@ -721,6 +721,7 @@
   "battle.title": "Kampf gegen {opponent} · Runde {turn}",
   "battle.trainer_lost": "Verloren gegen {title} {name}.",
   "battle.trainer_won": "Gewonnen! Du hast {title} {name} besiegt.",
+  "battle.weather_random": "Zufällig",
   "battle.wild_caught": "Gefangen! {name} gehört jetzt dir (Team oder Box).",
   "battle.wild_escaped": "{name} ist entkommen und aus deiner Warteschlange verschwunden.",
   "battle.wild_lost": "Dein Pokémon ist kampfunfähig. {name} flieht und ist aus deiner Warteschlange verschwunden – heile dein Team im Team-Tab.",

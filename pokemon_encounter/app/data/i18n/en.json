@@ -721,6 +721,7 @@
   "battle.title": "Battle vs {opponent} · Round {turn}",
   "battle.trainer_lost": "Lost against {title} {name}.",
   "battle.trainer_won": "Won! You defeated {title} {name}.",
+  "battle.weather_random": "Random",
   "battle.wild_caught": "Caught! {name} is now yours (team or box).",
   "battle.wild_escaped": "{name} escaped and is gone from your queue.",
   "battle.wild_lost": "Your Pokémon fainted. {name} flees and is gone from your queue – heal your team in the Team tab.",

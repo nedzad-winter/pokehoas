@@ -721,6 +721,7 @@
   "battle.title": "Combat contre {opponent} · Tour {turn}",
   "battle.trainer_lost": "Défaite contre {title} {name}.",
   "battle.trainer_won": "Victoire ! Vous avez battu {title} {name}.",
+  "battle.weather_random": "Aléatoire",
   "battle.wild_caught": "Capturé ! {name} est maintenant à vous (équipe ou boîte).",
   "battle.wild_escaped": "{name} s'est échappé et a disparu de votre file.",
   "battle.wild_lost": "Votre Pokémon est K.O. {name} s'enfuit et disparaît de votre file – soignez votre équipe dans l'onglet Équipe.",
