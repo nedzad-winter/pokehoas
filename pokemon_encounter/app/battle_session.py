@@ -294,6 +294,8 @@ def _view(
         "over": b.outcome is not None,
         "outcome": b.outcome,
         "turn": b.turn,
+        "weather": b.weather,
+        "weather_turns": b.weather_turns,
         "needs_switch": b.needs_switch,
         "fought": b.fought,
         "wild": wild,

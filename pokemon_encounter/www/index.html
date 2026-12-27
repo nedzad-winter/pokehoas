@@ -3631,6 +3631,12 @@ const typeIconUrl = t => `${BASE}/static/img/types/${encodeURIComponent(t)}.png`
 const typePill = t => t
   ? `<img class="type-icon" src="${typeIconUrl(t)}" alt="${esc(typeLabel(t))}" title="${esc(typeLabel(t))}">`
   : '';
+// Icone de la meteo du combat (vide si aucune meteo ou meteo 'off').
+const WEATHER_ICONS = { clear: '🌤️', sun: '☀️', cloudy: '☁️', rain: '🌧️', storm: '⛈️',
+  snow: '🌨️', hail: '🌨️', sand: '🏜️', fog: '🌫️' };
+const weatherBadge = w => WEATHER_ICONS[w]
+  ? `<span class="pill weather-pill" title="${esc(w)}">${WEATHER_ICONS[w]}</span>`
+  : '';
 const statusPill = status => status
   ? `<span class="pill status-pill status-${esc(status)}" title="${esc(statusLabel(status))}">${esc(statusLabel(status))}</span>`
   : '';
@@ -4295,7 +4301,7 @@ function renderBattle() {
         <div class="battle-side" id="bEnemyInfo" style="cursor:pointer" title="${esc(tr('battle.enemy_summary_hint'))}">
           <div class="battle-info">
             <strong>${esc(battleName(w))}</strong> ${w.shiny ? shinyMark() : ''} <span class="muted">${tr('common.level_short', { level: w.level })}</span>
-            <div>${(w.types || []).map(typePill).join('')}${megaPill(w)}${statusPill(w.status)}${abilityPill(w.ability_info)}</div>
+            <div>${(w.types || []).map(typePill).join('')}${megaPill(w)}${statusPill(w.status)}${abilityPill(w.ability_info)}${weatherBadge(v.weather)}</div>
             <div>${statStagePills(w.stat_stages)}</div>
             ${hpBar(w.current_hp, w.max_hp, true)}
             ${isTrainerBattle(v)
