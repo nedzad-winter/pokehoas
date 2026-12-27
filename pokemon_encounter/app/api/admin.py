@@ -110,7 +110,7 @@ SETTING_GROUPS: dict[str, tuple[str, ...]] = {
         "ev_max_per_stat", "ev_max_total", "ev_battle_gain_enabled",
     ),
     "activity": ("buddy_steps_per_level", "buddy_find_chance", "buddy_find_pool", "daycare_egg_minutes", "egg_passive_steps_per_hour"),
-    "weather": ("weather_mode", "weather_per_fight"),
+    "weather": ("weather_mode", "weather_per_fight", "weather_duration_turns"),
 }
 OTHER_SETTINGS_GROUP = "other"
 
