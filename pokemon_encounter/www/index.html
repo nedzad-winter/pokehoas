@@ -3640,7 +3640,7 @@ const typePill = t => t
   ? `<img class="type-icon" src="${typeIconUrl(t)}" alt="${esc(typeLabel(t))}" title="${esc(typeLabel(t))}">`
   : '';
 // En-tete de la confirmation: icone, ou 'Aleatoire' si tire a chaque combat.
-const weatherChip = (icon, label, key) => `<span class="weather-chip" onclick="openWeatherSheet('${key}')">${icon} ${esc(label)}</span>`;
+const weatherChip = (icon, label, key) => `<span class="weather-chip" title="${esc(tr('weather.show_effects'))}" onclick="openWeatherSheet('${key}')">${icon} ${esc(label)}</span>`;
 const weatherChipHtml = () => {
   const w = battleConfirmWeather;
   if (!w) return '';
@@ -3651,7 +3651,7 @@ const weatherChipHtml = () => {
 // Ligne meteo au-dessus du nom du Pokemon adverse, meme style que le niveau.
 // stopPropagation : le clic ouvre la fiche meteo, pas la fiche du Pokemon.
 const weatherLineHtml = key => key && WEATHER_ICONS[key]
-  ? `<div class="muted weather-line" onclick="event.stopPropagation();openWeatherSheet('${key}')">${WEATHER_ICONS[key]} ${esc(tr('battle.weather.' + key))}</div>`
+  ? `<div class="muted weather-line" title="${esc(tr('weather.show_effects'))}" onclick="event.stopPropagation();openWeatherSheet('${key}')">${WEATHER_ICONS[key]} ${esc(tr('battle.weather.' + key))}</div>`
   : '';
 // Icone de la meteo du combat (vide si aucune meteo ou meteo 'off').
 const WEATHER_ICONS = { clear: '🌤️', sun: '☀️', cloudy: '☁️', rain: '🌧️', storm: '⛈️',
@@ -4279,6 +4279,7 @@ function openEnemySummary(w) {
 // Fiche meteo : effets sur les types et modifications. 'random' = explication seule.
 const WEATHER_FX_KEYS = ['sun', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
 const WEATHER_LIST_KEYS = ['clear', 'sun', 'cloudy', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
+const fxHtml = s => esc(s).replace(/\[\[(\w+)\]\]/g, (_, t) => typePill(t));
 function openWeatherSheet(key) {
   const overlay = $('#enemyOverlay');
   const isRandom = key === 'random';
@@ -4287,8 +4288,8 @@ function openWeatherSheet(key) {
        <div class="card"><h3>${tr('weather.sheet_list')}</h3>${WEATHER_LIST_KEYS.map(k =>
          `<div>${WEATHER_ICONS[k]} ${esc(tr('battle.weather.' + k))}</div>`).join('')}</div>`
     : WEATHER_FX_KEYS.includes(key)
-      ? `<div class="card"><h3>${tr('weather.sheet_types')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.types'))}</div></div>
-         <div class="card"><h3>${tr('weather.sheet_changes')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.changes'))}</div></div>`
+      ? `<div class="card"><h3>${tr('weather.sheet_types')}</h3><div style="white-space:pre-line">${fxHtml(tr('weather.fx.' + key + '.types'))}</div></div>
+         <div class="card"><h3>${tr('weather.sheet_changes')}</h3><div style="white-space:pre-line">${fxHtml(tr('weather.fx.' + key + '.changes'))}</div></div>`
       : `<div class="card">${esc(tr('weather.sheet_none'))}</div>`;
   const title = isRandom ? tr('battle.weather_random') : tr('battle.weather.' + key);
   const icon = isRandom ? '🎲' : (WEATHER_ICONS[key] || '');
