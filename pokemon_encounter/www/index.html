@@ -211,6 +211,7 @@
   .weather-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
     border: 2px solid var(--ink); border-radius: var(--radius); background: var(--panel);
     font-weight: 600; white-space: nowrap; }
+  .weather-chip, .weather-line { cursor: pointer; }
   @media (max-width: 600px) {
     .battle-confirm-head .weather-chip { order: 1; width: 100%; justify-content: center; }
     .battle-confirm-head .head-late { order: 2; }
@@ -3639,17 +3640,18 @@ const typePill = t => t
   ? `<img class="type-icon" src="${typeIconUrl(t)}" alt="${esc(typeLabel(t))}" title="${esc(typeLabel(t))}">`
   : '';
 // En-tete de la confirmation: icone, ou 'Aleatoire' si tire a chaque combat.
-const weatherChip = (icon, label) => `<span class="weather-chip">${icon} ${esc(label)}</span>`;
+const weatherChip = (icon, label, key) => `<span class="weather-chip" onclick="openWeatherSheet('${key}')">${icon} ${esc(label)}</span>`;
 const weatherChipHtml = () => {
   const w = battleConfirmWeather;
   if (!w) return '';
-  if (w.mode === 'random' && w.per_fight) return weatherChip('🎲', tr('battle.weather_random'));
+  if (w.mode === 'random' && w.per_fight) return weatherChip('🎲', tr('battle.weather_random'), 'random');
   if (!w.current) return '';
-  return weatherChip(WEATHER_ICONS[w.current] || '', tr('battle.weather.' + w.current));
+  return weatherChip(WEATHER_ICONS[w.current] || '', tr('battle.weather.' + w.current), w.current);
 };
 // Ligne meteo au-dessus du nom du Pokemon adverse, meme style que le niveau.
+// stopPropagation : le clic ouvre la fiche meteo, pas la fiche du Pokemon.
 const weatherLineHtml = key => key && WEATHER_ICONS[key]
-  ? `<div class="muted">${WEATHER_ICONS[key]} ${esc(tr('battle.weather.' + key))}</div>`
+  ? `<div class="muted weather-line" onclick="event.stopPropagation();openWeatherSheet('${key}')">${WEATHER_ICONS[key]} ${esc(tr('battle.weather.' + key))}</div>`
   : '';
 // Icone de la meteo du combat (vide si aucune meteo ou meteo 'off').
 const WEATHER_ICONS = { clear: '🌤️', sun: '☀️', cloudy: '☁️', rain: '🌧️', storm: '⛈️',
@@ -4269,6 +4271,30 @@ function openEnemySummary(w) {
       <div>${(w.types || []).map(typePill).join('')}</div>
     </div>
     <div class="card"><h3>${tr('type_matchup.title')}</h3>${typeMatchupHtml(w.types)}</div>
+  </div>`;
+  overlay.classList.remove('hidden');
+  $('#closeEnemySummary').onclick = closeEnemySummary;
+}
+
+// Fiche meteo : effets sur les types et modifications. 'random' = explication seule.
+const WEATHER_FX_KEYS = ['sun', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
+function openWeatherSheet(key) {
+  const overlay = $('#enemyOverlay');
+  const isRandom = key === 'random';
+  const body = isRandom
+    ? `<div class="card">${esc(tr('weather.sheet_random'))}</div>`
+    : WEATHER_FX_KEYS.includes(key)
+      ? `<div class="card"><h3>${tr('weather.sheet_types')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.types'))}</div></div>
+         <div class="card"><h3>${tr('weather.sheet_changes')}</h3><div style="white-space:pre-line">${esc(tr('weather.fx.' + key + '.changes'))}</div></div>`
+      : `<div class="card">${esc(tr('weather.sheet_none'))}</div>`;
+  const title = isRandom ? tr('battle.weather_random') : tr('battle.weather.' + key);
+  const icon = isRandom ? '🎲' : (WEATHER_ICONS[key] || '');
+  overlay.innerHTML = `<div class="pokemon-detail">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+      <h2>${icon} ${esc(title)}</h2>
+      <button class="ghost action" id="closeEnemySummary">${tr('common.close')}</button>
+    </div>
+    ${body}
   </div>`;
   overlay.classList.remove('hidden');
   $('#closeEnemySummary').onclick = closeEnemySummary;
