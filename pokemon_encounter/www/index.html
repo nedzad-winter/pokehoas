@@ -208,6 +208,14 @@
   @media (prefers-reduced-motion: reduce) {
     .battle-sprite.anim-enter, .battle-sprite.anim-faint, .battle-sprite.anim-hit { animation: none; }
   }
+  .weather-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border: 2px solid var(--ink); border-radius: var(--radius); background: var(--panel);
+    font-weight: 600; white-space: nowrap; }
+  .weather-chip, .weather-line { cursor: pointer; }
+  @media (max-width: 600px) {
+    .battle-confirm-head .weather-chip { order: 1; width: 100%; justify-content: center; }
+    .battle-confirm-head .head-late { order: 2; }
+  }
   /* Double-framed text box from the games. */
   .battle-log { background: var(--panel); border: 3px solid var(--ink); border-radius: var(--radius);
     box-shadow: inset 0 0 0 2px var(--panel), inset 0 0 0 4px var(--line);
@@ -3631,6 +3639,26 @@ const typeIconUrl = t => `${BASE}/static/img/types/${encodeURIComponent(t)}.png`
 const typePill = t => t
   ? `<img class="type-icon" src="${typeIconUrl(t)}" alt="${esc(typeLabel(t))}" title="${esc(typeLabel(t))}">`
   : '';
+// En-tete de la confirmation: icone, ou 'Aleatoire' si tire a chaque combat.
+const weatherChip = (icon, label, key) => `<span class="weather-chip" title="${esc(tr('weather.show_effects'))}" onclick="openWeatherSheet('${key}')">${icon} ${esc(label)}</span>`;
+const weatherChipHtml = () => {
+  const w = battleConfirmWeather;
+  if (!w) return '';
+  if (w.mode === 'random' && w.per_fight) return weatherChip('🎲', tr('battle.weather_random'), 'random');
+  if (!w.current) return '';
+  return weatherChip(WEATHER_ICONS[w.current] || '', tr('battle.weather.' + w.current), w.current);
+};
+// Ligne meteo au-dessus du nom du Pokemon adverse, meme style que le niveau.
+// stopPropagation : le clic ouvre la fiche meteo, pas la fiche du Pokemon.
+const weatherLineHtml = key => key && WEATHER_ICONS[key]
+  ? `<div class="muted weather-line" title="${esc(tr('weather.show_effects'))}" onclick="event.stopPropagation();openWeatherSheet('${key}')">${WEATHER_ICONS[key]} ${esc(tr('battle.weather.' + key))}</div>`
+  : '';
+// Icone de la meteo du combat (vide si aucune meteo ou meteo 'off').
+const WEATHER_ICONS = { clear: '🌤️', sun: '☀️', cloudy: '☁️', rain: '🌧️', storm: '⛈️',
+  snow: '🌨️', hail: '🌨️', sand: '🏜️', fog: '🌫️' };
+const weatherBadge = w => WEATHER_ICONS[w]
+  ? `<span class="pill weather-pill" title="${esc(w)}">${WEATHER_ICONS[w]}</span>`
+  : '';
 const statusPill = status => status
   ? `<span class="pill status-pill status-${esc(status)}" title="${esc(statusLabel(status))}">${esc(statusLabel(status))}</span>`
   : '';
@@ -3789,6 +3817,7 @@ async function openBattle(encounterId) {
 // passende Konfliktfehler vom startFn gezeigt) statt die Bestaetigung zu
 // zeigen - waehrenddessen ist das Team ohnehin gesperrt.
 let battleConfirmParty = null;
+let battleConfirmWeather = null;
 let battleConfirmStart = null;
 let battleConfirmPersistParty = true;
 let battleConfirmOpponent = null;
@@ -3829,6 +3858,7 @@ async function openBattleConfirm(startFn, opponentFn, persistParty = true) {
     battleConfirmBox = t.box;
     battleConfirmPartySize = t.party_size - (t.party_eggs || []).length;
     battleConfirmPicker = false;
+    battleConfirmWeather = await api('/api/weather').catch(() => null);
     if (opponentFn) { try { battleConfirmOpponent = await opponentFn(); } catch (e) { /* preview is optional */ } }
     battleError = '';
     $('#battleResume').classList.add('hidden');
@@ -3905,9 +3935,10 @@ function renderBattleConfirm() {
     <div class="battle">
       <div class="row battle-confirm-head">
         <strong class="grow">${tr('battle.confirm_team_title')}</strong>
+        ${weatherChipHtml()}
         <button class="ghost action" id="bConfirmPickTeam">${tr('battle.confirm_pick_team')}</button>
-        <button class="ghost action" id="bConfirmCancel">${tr('battle.confirm_cancel')}</button>
-        <button class="action" id="bConfirmFight" ${party.length ? '' : 'disabled'}>${tr('battle.confirm_fight')}</button>
+        <button class="ghost action" class="ghost action head-late" id="bConfirmCancel">${tr('battle.confirm_cancel')}</button>
+        <button class="action" class="action head-late" id="bConfirmFight" ${party.length ? '' : 'disabled'}>${tr('battle.confirm_fight')}</button>
       </div>
       <div class="battle-confirm">
         ${battleConfirmOpponent && battleConfirmOpponent.team.length ? `<div class="card">
@@ -4245,6 +4276,34 @@ function openEnemySummary(w) {
   $('#closeEnemySummary').onclick = closeEnemySummary;
 }
 
+// Fiche meteo : effets sur les types et modifications. 'random' = explication seule.
+const WEATHER_FX_KEYS = ['sun', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
+const WEATHER_LIST_KEYS = ['clear', 'sun', 'cloudy', 'rain', 'storm', 'snow', 'hail', 'sand', 'fog'];
+const fxHtml = s => esc(s).replace(/\[\[(\w+)\]\]/g, (_, t) => typePill(t));
+function openWeatherSheet(key) {
+  const overlay = $('#enemyOverlay');
+  const isRandom = key === 'random';
+  const body = isRandom
+    ? `<div class="card">${esc(tr('weather.sheet_random'))}</div>
+       <div class="card"><h3>${tr('weather.sheet_list')}</h3>${WEATHER_LIST_KEYS.map(k =>
+         `<div>${WEATHER_ICONS[k]} ${esc(tr('battle.weather.' + k))}</div>`).join('')}</div>`
+    : WEATHER_FX_KEYS.includes(key)
+      ? `<div class="card"><h3>${tr('weather.sheet_types')}</h3><div style="white-space:pre-line">${fxHtml(tr('weather.fx.' + key + '.types'))}</div></div>
+         <div class="card"><h3>${tr('weather.sheet_changes')}</h3><div style="white-space:pre-line">${fxHtml(tr('weather.fx.' + key + '.changes'))}</div></div>`
+      : `<div class="card">${esc(tr('weather.sheet_none'))}</div>`;
+  const title = isRandom ? tr('battle.weather_random') : tr('battle.weather.' + key);
+  const icon = isRandom ? '🎲' : (WEATHER_ICONS[key] || '');
+  overlay.innerHTML = `<div class="pokemon-detail">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+      <h2>${icon} ${esc(title)}</h2>
+      <button class="ghost action" id="closeEnemySummary">${tr('common.close')}</button>
+    </div>
+    ${body}
+  </div>`;
+  overlay.classList.remove('hidden');
+  $('#closeEnemySummary').onclick = closeEnemySummary;
+}
+
 function closeEnemySummary() {
   $('#enemyOverlay').classList.add('hidden');
 }
@@ -4294,6 +4353,7 @@ function renderBattle() {
       <div class="battle-field">
         <div class="battle-side" id="bEnemyInfo" style="cursor:pointer" title="${esc(tr('battle.enemy_summary_hint'))}">
           <div class="battle-info">
+            ${weatherLineHtml(v.weather)}
             <strong>${esc(battleName(w))}</strong> ${w.shiny ? shinyMark() : ''} <span class="muted">${tr('common.level_short', { level: w.level })}</span>
             <div>${(w.types || []).map(typePill).join('')}${megaPill(w)}${statusPill(w.status)}${abilityPill(w.ability_info)}</div>
             <div>${statStagePills(w.stat_stages)}</div>

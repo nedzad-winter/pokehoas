@@ -850,7 +850,7 @@ def _run_catch(row: dict[str, Any], user_id: str, actions: Actions, facts: Facts
         if attacking:
             if battle.can_mega_evolve(b, b.active_mon):
                 battle.mega_evolve(b, b.active_mon)
-            battle.run_turn(b, battle.ai_choose_move(b.active_mon, wild))
+            battle.run_turn(b, battle.ai_choose_move(b.active_mon, wild, weather=b.weather))
             continue
         ctx = battle.catch_context(
             wild, user_id, turn=b.turn,

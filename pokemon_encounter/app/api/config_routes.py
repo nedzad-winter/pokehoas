@@ -485,3 +485,17 @@ async def poll_now() -> dict[str, Any]:
     """Manuell pollen - praktisch beim Einrichten, um nicht 5 Minuten zu warten."""
     created = await poller.run_once()
     return {"created": created, "poller": poller.status()}
+
+
+@router.get("/weather")
+def weather_preview(current_user: dict = Depends(get_current_user)) -> dict[str, Any]:
+    """Meteo du prochain combat, pour l'en-tete de la confirmation.
+    current = None : rien a afficher (off, ou aleatoire par combat)."""
+    from .. import daytime
+
+    mode = db.get_setting("weather_mode", "off")
+    per_fight = bool(db.get_setting("weather_per_fight", False))
+    current = None
+    if mode != "off" and not (mode == "random" and per_fight):
+        current = daytime.weather_for(mode, per_fight=False)
+    return {"mode": mode, "per_fight": per_fight, "current": current}

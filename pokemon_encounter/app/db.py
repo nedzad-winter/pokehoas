@@ -590,6 +590,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     # Meteo du jeu (app/daytime.py): off / ha (entite weather.*) / random.
     "weather_mode": "off",
     "weather_per_fight": False,
+    # Duree de la meteo en tours (0 = toute la bataille).
+    "weather_duration_turns": 0,
 }
 
 # Reglages a choix fixe (valeurs acceptees, dans cet ordre).

@@ -511,8 +511,58 @@ def _crit_stage(attacker: Combatant, move: dict[str, Any]) -> int:
     return min(stage, len(CRIT_CHANCE) - 1)
 
 
+WEATHER_HEAL_MOVES = frozenset({"synthesis", "moonlight", "morning_sun"})
+
+
+def _weather_damage_multiplier(weather: str | None, move: dict[str, Any], defender: "Combatant") -> float:
+    """Meteo: Soleil/Pluie/Orage changent la puissance par type, Sable/Neige
+    reduisent les degats contre Roche (spe.) / Glace (phys.) (x2/3)."""
+    if not weather:
+        return 1.0
+    kind = move.get("type")
+    category = move.get("category")
+    if weather == "sun":
+        return {"fire": 1.5, "water": 0.5}.get(kind, 1.0)
+    if weather in ("rain", "storm"):
+        if weather == "storm" and kind == "electric":
+            return 1.5
+        return {"water": 1.5, "fire": 0.5}.get(kind, 1.0)
+    if weather == "sand" and category == "special" and "rock" in defender.types:
+        return 2 / 3
+    if weather == "snow" and category == "physical" and "ice" in defender.types:
+        return 2 / 3
+    return 1.0
+
+
+def _weather_accuracy(weather: str | None, move_key: str, accuracy: float | None) -> float | None:
+    """Precision sous meteo. None = l'attaque ne rate jamais."""
+    if accuracy is None:
+        return None
+    if weather in ("rain", "storm") and move_key in ("thunder", "hurricane"):
+        return None
+    if weather == "hail" and move_key == "blizzard":
+        return None
+    if weather == "sun" and move_key in ("thunder", "hurricane"):
+        return 50
+    if weather == "fog":
+        return accuracy * 0.9
+    return accuracy
+
+
+def _weather_heal_fraction(move_key: str, weather: str | None, default: Any) -> Any:
+    """Soin de Synthese / Lune / Aurore selon la meteo."""
+    if move_key not in WEATHER_HEAL_MOVES:
+        return default
+    if weather == "sun":
+        return 2 / 3
+    if weather in ("rain", "storm", "sand", "hail", "fog"):
+        return 0.25
+    return default
+
+
 def calc_damage(
-    attacker: Combatant, defender: Combatant, move: dict[str, Any]
+    attacker: Combatant, defender: Combatant, move: dict[str, Any],
+    weather: str | None = None,
 ) -> tuple[int, float, bool]:
     """Mainline formula with real move. Returns (damage, effectiveness, critical_hit).
 
@@ -542,6 +592,7 @@ def calc_damage(
     base *= _item_damage_multiplier(attacker, move)
     base *= _ability_damage_multiplier(attacker, move)
     base *= _ability_defense_multiplier(attacker, defender, move, effectiveness)
+    base *= _weather_damage_multiplier(weather, move, defender)
     base *= random.uniform(0.85, 1.0)
 
     return max(1, int(base)), effectiveness, critical
@@ -770,6 +821,8 @@ class Battle:
     lang: str = "en"
     # Meteo du combat (daytime.py), figee a la creation du combat.
     weather: str | None = None
+    # Restdauer der Meteo in Runden, 0 = ganze Kampf.
+    weather_turns: int = 0
     # EXP breakdown per team member of the LAST settled battle (see
     # grant_exp/award_battle_exp) - for the battle history. Filled in the same
     # request and written away, therefore intentionally not in the saved session
@@ -815,7 +868,8 @@ def available_moves(combatant: Combatant) -> list[str]:
 STATUS_MOVE_AI_VALUE = 45.0  # Utility value of pure status moves for AI selection below.
 
 
-def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> float:
+def expected_damage(attacker: Combatant, defender: Combatant, move_key: str,
+                    weather: str | None = None) -> float:
     """Deterministic damage expectation (for AI, without randomness/critical hits).
 
     For self-healing (e.g., Rest) returns the expected healed HP amount (0 if
@@ -891,8 +945,10 @@ def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> 
     base *= _item_damage_multiplier(attacker, move)
     base *= _ability_damage_multiplier(attacker, move)
     base *= _ability_defense_multiplier(attacker, defender, move, effectiveness)
+    base *= _weather_damage_multiplier(weather, move, defender)
     base *= 0.925
-    accuracy = move["accuracy"] if move["accuracy"] is not None else 100
+    accuracy = _weather_accuracy(weather, move_key, move["accuracy"])
+    accuracy = 100 if accuracy is None else accuracy
     expected = min(base, defender.current_hp) * accuracy / 100
     if move.get("recoil"):
         expected *= 0.95
@@ -901,27 +957,29 @@ def expected_damage(attacker: Combatant, defender: Combatant, move_key: str) -> 
     return expected
 
 
-def ai_choose_move(attacker: Combatant, defender: Combatant) -> str:
+def ai_choose_move(attacker: Combatant, defender: Combatant,
+                   weather: str | None = None) -> str:
     """AI: the move with the highest expected damage. In case of a tie (e.g.
     both deal enough for a KO) the one with higher priority wins."""
     options = available_moves(attacker)
     return max(
         options,
         key=lambda key: (
-            round(expected_damage(attacker, defender, key), 3),
+            round(expected_damage(attacker, defender, key, weather=weather), 3),
             moves_mod.get(key).get("priority", 0),
             -options.index(key),
         ),
     )
 
 
-def wild_choose_move(wild: Combatant, target: Combatant) -> str:
+def wild_choose_move(wild: Combatant, target: Combatant,
+                     weather: str | None = None) -> str:
     """Wild Pokemon mostly play optimally, but not always (25% random).
     Trainer Pokemon always play optimally."""
     options = available_moves(wild)
     if not wild.trainer and len(options) > 1 and random.random() < 0.25:
         return random.choice(options)
-    return ai_choose_move(wild, target)
+    return ai_choose_move(wild, target, weather=weather)
 
 
 def _heal(combatant: Combatant, amount: int) -> int:
@@ -1036,7 +1094,7 @@ def _status_prevents_action(b: Battle, c: Combatant) -> bool:
         b.log.append(i18n.t(b.lang, "battle.log.frozen_cant_move", who=who(c, b.lang)))
         return True
     if c.status == "sleep":
-        if c.status_counter <= 0:
+        if c.status_counter <= 0 and not (b.weather == "snow" and random.random() < 0.5):
             c.status = None
             b.log.append(i18n.t(b.lang, "battle.log.wakes_up", who=who(c, b.lang)))
             return False
@@ -1119,7 +1177,7 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
     if held_items.effect_of(attacker.held_item) == "choice" and not attacker.choice_lock:
         attacker.choice_lock = move_key
 
-    accuracy = move["accuracy"]
+    accuracy = _weather_accuracy(b.weather, move_key, move["accuracy"])
     if accuracy is not None and random.random() * 100 >= accuracy:
         b.log.append(i18n.t(b.lang, "battle.log.move_missed"))
         return
@@ -1148,7 +1206,7 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
                 1 if "dragon" in attacker.types else 0)
             b.log.append(i18n.t(b.lang, "battle.log.crit_boosted", who=who(attacker, b.lang)))
             return
-        heal_fraction = move.get("heal")
+        heal_fraction = _weather_heal_fraction(move_key, b.weather, move.get("heal"))
         if heal_fraction:
             healed = _heal(attacker, max(1, int(attacker.max_hp * float(heal_fraction))))
             if healed:
@@ -1200,7 +1258,7 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
         inflict_status(b, defender, move["status"])
         return
 
-    dealt, effectiveness, critical = calc_damage(attacker, defender, move)
+    dealt, effectiveness, critical = calc_damage(attacker, defender, move, weather=b.weather)
     if effectiveness == 0:
         _move_had_no_effect(b, attacker, defender, move)
         return
@@ -1257,7 +1315,10 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
 
     status = move.get("status")
     if status and dealt > 0 and not defender.fainted:
-        if random.random() * 100 < move.get("status_chance", 100):
+        chance = move.get("status_chance", 100)
+        if status == "freeze" and b.weather == "snow":
+            chance = min(100, chance * 1.5)
+        if random.random() * 100 < chance:
             inflict_status(b, defender, status)
 
     stat_changes = move.get("stat_changes")
@@ -1282,7 +1343,8 @@ def use_move(b: Battle, attacker: Combatant, defender: Combatant, move_key: str)
             if defender.current_hp <= 0 or attacker.current_hp <= 0:
                 break
             second, _, _ = calc_damage(attacker, defender,
-                                       dict(move, power=max(1, int(move["power"] * 0.25))))
+                                       dict(move, power=max(1, int(move["power"] * 0.25))),
+                                       weather=b.weather)
             second = min(second, defender.current_hp)
             if second <= 0:
                 break
@@ -1298,7 +1360,39 @@ def _try_ability_cure_status(b: Battle, c: Combatant) -> None:
     emit(Event.END_OF_TURN, c, battle=b)
 
 
+WEATHER_DAMAGE_EXEMPT = {
+    "sand": ({"rock", "ground", "steel"}, {"sand_veil", "sand_force", "sand_rush", "magic_guard", "overcoat"}),
+    "hail": ({"ice"}, {"snow_cloak", "ice_body", "magic_guard", "overcoat"}),
+}
+
+
+def _tick_weather(b: Battle, c: Combatant) -> None:
+    """Sable / Grele: 1/16 PV par tour, sauf types, capacites et Lunettes Filtre."""
+    if c.fainted or b.weather not in WEATHER_DAMAGE_EXEMPT:
+        return
+    types, abilities_ok = WEATHER_DAMAGE_EXEMPT[b.weather]
+    if set(c.types) & types or c.ability in abilities_ok or c.held_item == "safety_goggles":
+        return
+    dealt = max(1, c.max_hp // 16)
+    _hurt(c, dealt)
+    key = "battle.log.weather_damage_sand" if b.weather == "sand" else "battle.log.weather_damage_hail"
+    b.log.append(i18n.t(b.lang, key, who=who(c, b.lang), amount=dealt))
+
+
+def _weather_countdown(b: Battle) -> None:
+    """Decompte de la duree meteo; 0 = toute la bataille."""
+    if not b.weather or b.weather_turns <= 0:
+        return
+    b.weather_turns -= 1
+    if b.weather_turns == 0:
+        b.weather = None
+        b.log.append(i18n.t(b.lang, "battle.log.weather_fades"))
+
+
 def end_of_turn(b: Battle) -> None:
+    for combatant in (b.active_mon, b.wild):
+        _tick_weather(b, combatant)
+    _weather_countdown(b)
     for combatant in (b.active_mon, b.wild):
         if combatant.volatile.get("taunt"):
             combatant.volatile["taunt"] -= 1
@@ -1399,7 +1493,7 @@ def run_turn(b: Battle, player_move: str | None) -> None:
     # (the player decides for themselves, see mega_evolve).
     ai_mega_evolve(b)
     b.turn += 1
-    wild_move = wild_choose_move(wild, player)
+    wild_move = wild_choose_move(wild, player, weather=b.weather)
     if player_move is None:
         order = [(wild, player, wild_move)]
     else:
@@ -1824,7 +1918,7 @@ def auto_battle(
         # Ohne Spielerentscheidung: megaentwickeln, sobald es geht.
         if can_mega_evolve(b, b.active_mon):
             mega_evolve(b, b.active_mon)
-        run_turn(b, ai_choose_move(b.active_mon, wild))
+        run_turn(b, ai_choose_move(b.active_mon, wild, weather=b.weather))
 
     reward = None
     if b.outcome == "won":

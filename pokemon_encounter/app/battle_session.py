@@ -147,6 +147,7 @@ def _to_state(b: battle.Battle, extra: dict[str, Any] | None = None) -> dict[str
         "fought": b.fought,
         "turn": b.turn,
         "weather": b.weather,
+        "weather_turns": b.weather_turns,
         "outcome": b.outcome,
         "log": b.log[-LOG_LIMIT:],
         "choice_locks": {
@@ -253,6 +254,7 @@ def _load(session: dict[str, Any]) -> tuple[battle.Battle, dict[str, Any], dict[
         needs_switch=bool(state.get("needs_switch")), fought=bool(state.get("fought")),
         outcome=state.get("outcome"), mega_used=bool(state.get("mega_used")),
         weather=state.get("weather"),
+        weather_turns=int(state.get("weather_turns", 0) or 0),
         lang=db.user_language(session["user_id"]),
     )
     return b, state, encounter
@@ -292,6 +294,8 @@ def _view(
         "over": b.outcome is not None,
         "outcome": b.outcome,
         "turn": b.turn,
+        "weather": b.weather,
+        "weather_turns": b.weather_turns,
         "needs_switch": b.needs_switch,
         "fought": b.fought,
         "wild": wild,
@@ -387,7 +391,8 @@ def start(encounter_id: int, user_id: str,
 
         wild = battle.combatant_from_encounter(encounter)
         b = battle.Battle(wild=wild, team=team, active=alive[0], lang=lang,
-                          weather=_roll_weather())
+                          weather=_roll_weather(),
+                          weather_turns=int(db.get_setting("weather_duration_turns", 0) or 0))
         b.fought = encounter["current_hp"] is not None
         battle.start_log(b)
         now = _now().isoformat()

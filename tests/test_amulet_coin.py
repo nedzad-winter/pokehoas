@@ -111,14 +111,14 @@ team_with = [battle.combatant_from_owned(db.query_one("SELECT * FROM owned_pokem
 team_without = [battle.combatant_from_owned(db.query_one("SELECT * FROM owned_pokemon WHERE id = ?", (plain_id,)))]
 
 enc2 = spawn.create_encounter(karp, source_entity="test.trigger")
-db.execute("UPDATE encounter SET level = 20 WHERE id = ?", (enc2,))
+db.execute("UPDATE encounter SET level = 20, shiny = 0 WHERE id = ?", (enc2,))
 b_without = battle.Battle(wild=battle.Combatant(species=karp, level=20, ivs=dict(IVS), is_wild=True),
                           team=team_without, participants={0})
 b_without.wild.current_hp = 0
 result_without = battle.on_battle_won("alice", b_without, encounter_id=enc2)
 
 enc3 = spawn.create_encounter(karp, source_entity="test.trigger")
-db.execute("UPDATE encounter SET level = 20 WHERE id = ?", (enc3,))
+db.execute("UPDATE encounter SET level = 20, shiny = 0 WHERE id = ?", (enc3,))
 b_with = battle.Battle(wild=battle.Combatant(species=karp, level=20, ivs=dict(IVS), is_wild=True),
                        team=team_with, participants={0})
 b_with.wild.current_hp = 0
